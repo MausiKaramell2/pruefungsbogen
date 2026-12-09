@@ -218,5 +218,17 @@ create policy "dateien hochladen" on storage.objects for insert
 create policy "dateien loeschen" on storage.objects for delete
   using (bucket_id = 'unterlagen' and ((storage.foldername(name))[1] = auth.uid()::text or public.ist_admin()));
 
+
+-- ---------- Zugriff für die App (Data API) ----------
+-- Nötig, wenn "Grant API access to new tables automatically" beim Erstellen aus war.
+-- Was jemand sehen/ändern darf, regeln trotzdem die RLS-Regeln oben.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on
+  public.profiles, public.lernstand, public.fortschritt, public.logins,
+  public.unterlagen, public.termine, public.kudos
+  to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on function public.ist_freigegeben(), public.ist_admin() to authenticated;
+
 -- Fertig! Optional: Admin von Hand setzen (falls nötig):
 -- update public.profiles set rolle = 'admin', status = 'freigegeben' where benutzername = 'Azra Taskesen';
