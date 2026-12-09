@@ -9,8 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="Prüfungsbogen">
 <meta name="theme-color" content="#05272F">
 <title>Prüfungsbogen</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23B4EB28'/%3E%3Cpath d='M30 52l14 14 27-30' stroke='%2305272F' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23B4EB28'/%3E%3Cpath d='M30 52l14 14 27-30' stroke='%2305272F' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <style>
@@ -255,6 +256,135 @@ button.zeile:active,a.zeile:active,.zeile.klick:active{background:var(--fill)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:700px){.grosstitel{margin-top:14px}}
 @media (max-width:380px){.raster3{grid-template-columns:1fr 1fr}.ringkarte{flex-direction:column;align-items:flex-start}}
+
+/* ---------- Seitenleiste & Desktop ---------- */
+#inhalt:focus{outline:none}
+.seitenleiste{display:none}
+.lernuhr{position:fixed;right:16px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--blue);color:var(--onaccent);border:0;border-radius:22px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:var(--schatten);cursor:pointer;display:flex;gap:8px;align-items:center}
+.zwei-spalten{display:block}
+@media (min-width:900px){
+ .tabbar{display:none}
+ .seitenleiste{display:flex;flex-direction:column;gap:2px;position:fixed;left:0;top:0;bottom:0;width:250px;z-index:35;background:var(--card2);border-right:.5px solid var(--sep);padding:calc(18px + env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}
+ .seitenleiste .marke{display:flex;align-items:center;gap:10px;padding:2px 10px 18px;font-weight:700;font-size:19px}
+ .seitenleiste .marke img{width:42px;height:42px;border-radius:11px}
+ .seitenleiste button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--label2);padding:10px 12px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;text-align:left;position:relative}
+ .seitenleiste button svg{width:22px;height:22px;flex:none}
+ .seitenleiste button .sym{width:22px;text-align:center;font-size:17px;flex:none}
+ .seitenleiste button:hover{background:var(--fill)}
+ .seitenleiste button[aria-selected="true"]{background:var(--fill2);color:var(--blue)}
+ .seitenleiste .trenner{height:.5px;background:var(--sep);margin:10px 8px}
+ .seitenleiste .badge{position:static;margin-left:auto}
+ .seitenleiste .wer{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--label)}
+ .app{max-width:none;margin-left:250px;padding-bottom:48px}
+ .navbar{padding-left:20px;padding-right:20px}
+ .navbar .mitte{max-width:40vw}
+ #inhalt{max-width:1040px;margin:0 auto;padding:0 20px}
+ .app.breit #inhalt{max-width:1560px}
+ .grosstitel{margin-top:18px}
+ .eingabe{bottom:0}
+ .vorschlaege{flex-wrap:wrap;overflow:visible}
+ .lernuhr{bottom:24px;right:28px}
+ .sheet{top:50%;bottom:auto;left:calc(50% + 125px);right:auto;width:min(700px,calc(100vw - 310px));transform:translate(-50%,-46%);opacity:0;pointer-events:none;border-radius:16px;max-height:88vh;max-height:88dvh;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+ .sheet.offen{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+ .toast{left:calc(50% + 125px)}
+ .zwei-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;align-items:start}
+ .blase{max-width:72%}
+}
+@media (min-width:1400px){.zwei-spalten.drei{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- Profil (wie Duolingo) ---------- */
+.profil-kopf{position:relative;height:190px;margin:0 16px 14px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.profil-kopf .gross-avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:72px;background:rgba(255,255,255,.18);overflow:hidden}
+.profil-kopf .gross-avatar img{width:100%;height:100%;object-fit:cover}
+.profil-kopf .stift{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(5,39,47,.65);color:#fff;font-size:18px;cursor:pointer}
+.profil-name{margin:0 16px;font-size:26px;font-weight:700}
+.profil-sub{margin:2px 16px 12px;color:var(--label2);font-size:15px}
+.profil-zahlen{display:flex;margin:0 16px 14px;border:.5px solid var(--sep);border-radius:14px;background:var(--card)}
+.profil-zahlen button{flex:1;background:none;border:0;color:var(--label);padding:12px 6px;cursor:pointer;border-right:.5px solid var(--sep)}
+.profil-zahlen button:last-child{border-right:0}
+.profil-zahlen b{display:block;font-size:20px}
+.profil-zahlen small{color:var(--label2);font-size:13px}
+.statgitter{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 16px 22px}
+.statgitter .karte{margin:0;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.statgitter .sym{font-size:24px}
+.statgitter b{display:block;font-size:20px}
+.statgitter small{color:var(--label2);font-size:13px}
+@media (min-width:900px){.statgitter{grid-template-columns:repeat(3,1fr)}}
+.abzeichen{display:flex;gap:14px;align-items:center;padding:12px 16px;border-bottom:.5px solid var(--sep)}
+.abzeichen:last-child{border-bottom:0}
+.abzeichen .sym{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex:none;background:var(--fill)}
+.abzeichen.hat .sym{background:linear-gradient(160deg,var(--green),var(--teal))}
+.abzeichen .txt{flex:1;min-width:0}
+.balken{height:8px;border-radius:4px;background:var(--fill2);overflow:hidden;margin-top:6px}
+.balken i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.abzeichen.hat .balken i{background:var(--green)}
+.emoji-wahl{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 16px 14px}
+.emoji-wahl button{font-size:26px;padding:6px 0;border-radius:10px;border:2px solid transparent;background:var(--card);cursor:pointer}
+.emoji-wahl button[aria-pressed="true"]{border-color:var(--blue)}
+.farb-wahl{display:flex;gap:10px;flex-wrap:wrap;margin:0 16px 14px}
+.farb-wahl button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.farb-wahl button[aria-pressed="true"]{border-color:var(--label)}
+
+/* ---------- Notizbuch ---------- */
+.nb-raster{display:block}
+.nb-baum{margin:0 16px 20px}
+.nb-bereich{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden;border:.5px solid rgba(14,85,98,.6)}
+.nb-bereich>header{display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:600;border-left:6px solid var(--blue)}
+.nb-knoten{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--label);padding:9px 12px;text-align:left;cursor:pointer;font-size:15px;border-radius:8px}
+.nb-knoten:hover{background:var(--fill)}
+.nb-knoten[aria-current="true"]{background:var(--fill2);color:var(--blue);font-weight:600}
+.nb-knoten .txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-mehr{background:none;border:0;color:var(--label2);cursor:pointer;font-size:18px;padding:2px 8px;border-radius:8px}
+.nb-mehr:hover{background:var(--fill)}
+.nb-editor{margin:0 16px 30px}
+.nb-titel{width:100%;background:none;border:0;border-bottom:.5px solid var(--sep);font-size:26px;font-weight:700;padding:6px 0;outline:none}
+.nb-leiste{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;position:sticky;top:calc(48px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg);padding:6px 0}
+.nb-leiste button{min-width:38px;height:36px;border-radius:9px;border:.5px solid var(--sep);background:var(--card);color:var(--label);cursor:pointer;font-size:15px;padding:0 10px}
+.nb-leiste button:hover{background:var(--fill2)}
+.nb-inhalt{min-height:50vh;background:var(--card);border-radius:14px;padding:16px 18px;outline:none;line-height:1.55;font-size:16px;border:.5px solid rgba(14,85,98,.6);overflow-wrap:anywhere}
+.nb-inhalt:focus{border-color:var(--blue)}
+.nb-inhalt:empty::before{content:"Hier schreiben … Bilder und PDFs fügst du oben ein.";color:var(--label3)}
+.nb-inhalt img{max-width:min(100%,680px);max-height:70vh;object-fit:contain;border-radius:10px;margin:6px 0;display:block;cursor:zoom-in;min-height:40px;background:var(--fill)}
+.nb-inhalt h2{font-size:22px;margin:14px 0 6px}.nb-inhalt h3{font-size:18px;margin:12px 0 4px}
+.nb-inhalt blockquote{border-left:3px solid var(--blue);margin:8px 0;padding:2px 12px;color:var(--label2)}
+.nb-datei{display:inline-flex;align-items:center;gap:6px;background:var(--fill2);border-radius:10px;padding:6px 12px;margin:4px 0;color:var(--label)!important;cursor:pointer;font-weight:500}
+@media (min-width:900px){
+ .nb-raster{display:grid;grid-template-columns:300px minmax(0,1fr);gap:8px;align-items:start}
+ .nb-baum{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));max-height:calc(100vh - 80px);overflow-y:auto;margin-right:0}
+}
+
+/* ---------- Lernplan-Kalender ---------- */
+.plan-raster{display:block}
+.plan-themen{margin:0 16px 20px}
+.plan-chip{display:flex;align-items:center;gap:8px;background:var(--card);border:.5px solid var(--sep);border-radius:12px;padding:8px 10px;margin-bottom:6px;cursor:grab;font-size:14px;user-select:none;width:100%;color:var(--label);text-align:left}
+.plan-chip[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.plan-chip.fertig{opacity:.65}
+.plan-chip .txt{flex:1;min-width:0}
+.plan-chip small{display:block;color:var(--label2);font-size:12px}
+.plan-chip .punkt{width:8px;height:8px;border-radius:50%;flex:none}
+.plan-ablage{min-height:60px;border:1.5px dashed var(--sep);border-radius:14px;padding:8px}
+.plan-ablage.ueber,.kal-tag.ueber{border-color:var(--blue);background:rgba(180,235,40,.08)}
+.kal{margin:0 16px 20px}
+.kal-kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.kal-kopf b{font-size:18px}
+.kal-gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kal-wt{font-size:12px;color:var(--label2);text-align:center;padding:2px 0}
+.kal-tag{min-height:64px;background:var(--card);border:1.5px solid transparent;border-radius:10px;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;color:var(--label);text-align:left}
+.kal-tag.anders{opacity:.4}
+.kal-tag.heute{border-color:var(--teal)}
+.kal-tag .nr{font-size:12px;font-weight:600;display:flex;justify-content:space-between;gap:4px}
+.kal-tag .mini{font-size:11px;background:var(--fill2);border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+.kal-tag .mini.fertig{text-decoration:line-through;opacity:.7}
+.kal-tag .std{font-size:10px;color:var(--label2);margin-top:auto}
+.kal-tag .pruef{font-size:10px;color:var(--red);font-weight:700}
+@media (min-width:900px){
+ .plan-raster{display:grid;grid-template-columns:320px minmax(0,1fr);gap:8px;align-items:start}
+ .plan-themen{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));max-height:calc(100vh - 80px);overflow-y:auto;margin-right:0}
+ .kal-tag{min-height:104px}
+ .kal-tag .mini{font-size:12px}
+}
+@media (max-width:600px){.kal-tag{min-height:54px}.kal-tag .mini{font-size:9px;padding:1px 3px}}
+.wahl-zeile{display:flex;gap:6px;flex-wrap:wrap;margin:0 16px 14px}
 </style>
 </head>
 <body>
@@ -951,7 +1081,7 @@ const ALTE_TESTS_ERGEBNIS={
 };
 
 /* =========================================================
-   DATEN: Fahrschule – schnelle Multiple-Choice-Fragen
+   DATEN: Quick Check – schnelle Multiple-Choice-Fragen
    r = Index der richtigen Antwort (0–3)
    ========================================================= */
 const FRAGEN_BASIS=[
@@ -1650,7 +1780,7 @@ const icon=(farbe,txt)=>`<span class="ikon" style="background:${farbe}" aria-hid
 /* =====================================================================
    ZUSTAND
    ===================================================================== */
-const leerState=()=>({topics:{},exams:{},plan:{},lern:{},kiPlan:null,probe:[],projekt:[],meinPlan:{themen:[],ziel:""},wdh:{},ki:{punkt:null,notiz:""},tests:[],fahr:[],ankGelesen:"",importiert:{}});
+const leerState=()=>({topics:{},exams:{},plan:{},lern:{},kiPlan:null,probe:[],projekt:[],meinPlan:{themen:[],ziel:"",tage:{},std:{}},tage:[],zeit:{},zeitLog:[],uhr:null,wdh:{},ki:{punkt:null,notiz:""},tests:[],fahr:[],ankGelesen:"",importiert:{}});
 let S=leerState();
 let UID=null, PROFIL=null, KI_AN=false;
 const D={profile:[],fortschritt:{},unterlagen:[],termine:[],kudos:[],logins:[]};
@@ -1724,6 +1854,13 @@ function SupabaseAPI(){
     async meineFragen(){return ok(await sb.from("fragen_postfach").select("*").eq("von",UID).order("erstellt",{ascending:false}).limit(50));},
     async alleFragen(){return ok(await sb.from("fragen_postfach").select("*").order("erstellt",{ascending:false}).limit(200));},
     async frageSetzen(id,patch){ok(await sb.from("fragen_postfach").update(patch).eq("id",id));},
+    async folgen(){return ok(await sb.from("folgen").select("von,an"));},
+    async folgenSetzen(an,ja){if(ja)ok(await sb.from("folgen").insert({von:UID,an}));else ok(await sb.from("folgen").delete().eq("von",UID).eq("an",an));},
+    async notizenLaden(){return ok(await sb.from("notizen").select("*").eq("besitzer",UID));},
+    async notizSpeichern(n){ok(await sb.from("notizen").upsert({id:n.id,besitzer:UID,eltern:n.eltern||null,typ:n.typ,titel:n.titel||"",inhalt:n.inhalt||"",position:n.position||0,farbe:n.farbe||null,aktualisiert:new Date().toISOString()}));},
+    async notizLoeschen(ids,pfade){if(pfade&&pfade.length)await sb.storage.from("notizen").remove(pfade);ok(await sb.from("notizen").delete().in("id",ids));},
+    async notizDatei(datei){const pfad=`${UID}/${Date.now()}-${String(datei.name||"datei").replace(/[^\w.\-]+/g,"_")}`;ok(await sb.storage.from("notizen").upload(pfad,datei,{contentType:datei.type||"application/octet-stream"}));return pfad;},
+    async notizDateiUrl(pfad){const r=ok(await sb.storage.from("notizen").createSignedUrl(pfad,3600));return r.signedUrl;},
     async kiStatus(){try{const r=await fn({aktion:"status"});return !!(r&&r.ki);}catch(e){return false;}},
     async ki(anfrage){return await fn({aktion:"ki",...anfrage});}
   };
@@ -1786,6 +1923,13 @@ function DemoAPI(){
     async meineFragen(){return (db.fragen||[]).filter(f=>f.von===UID);},
     async alleFragen(){nurAdmin();return db.fragen||[];},
     async frageSetzen(id,patch){nurAdmin();const f=(db.fragen||[]).find(x=>x.id===id);if(f)Object.assign(f,patch);sp();},
+    async folgen(){return db.folgen||[];},
+    async folgenSetzen(an,ja){db.folgen=(db.folgen||[]).filter(x=>!(x.von===UID&&x.an===an));if(ja)db.folgen.push({von:UID,an});sp();},
+    async notizenLaden(){return (db.notizen||[]).filter(n=>n.besitzer===UID).map(n=>({...n}));},
+    async notizSpeichern(n){db.notizen=db.notizen||[];const x={...n,besitzer:UID,aktualisiert:new Date().toISOString()};const i=db.notizen.findIndex(y=>y.id===n.id);if(i>=0)db.notizen[i]=x;else db.notizen.push(x);sp();},
+    async notizLoeschen(ids,pfade){db.notizen=(db.notizen||[]).filter(n=>!ids.includes(n.id));(pfade||[]).forEach(p=>delete db.dateien[p]);sp();},
+    async notizDatei(datei){if(datei.size>1.5*1024*1024)throw new Error("Im Demo-Modus gehen nur Dateien bis 1,5 MB.");const url=await new Promise((r,f)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=f;fr.readAsDataURL(datei);});const id="n_"+zufall();db.dateien[id]=url;sp();return id;},
+    async notizDateiUrl(pfad){const d=db.dateien[pfad];if(!d)throw new Error("Datei fehlt");const b=await (await fetch(d)).blob();return URL.createObjectURL(b);},
     async kiStatus(){return false;},
     async ki(){throw new Error("Die KI gibt es nur mit dem echten Server.");}
   };
@@ -1796,7 +1940,7 @@ let API=null;
    SPEICHERN
    ===================================================================== */
 let letzterStand="",letzterFort="",speicherKette=Promise.resolve();
-function speichern(){clearTimeout(speichern.t);speichern.t=setTimeout(speichernJetzt,800);clearTimeout(fortSpeichern.t);fortSpeichern.t=setTimeout(fortSpeichern,2500);}
+function speichern(){if(UID)aktivTag();clearTimeout(speichern.t);speichern.t=setTimeout(speichernJetzt,800);clearTimeout(fortSpeichern.t);fortSpeichern.t=setTimeout(fortSpeichern,2500);}
 function speichernJetzt(){
   if(!UID)return;const j=JSON.stringify(S);if(j===letzterStand)return;letzterStand=j;
   speicherKette=speicherKette.then(()=>API.lernstandSpeichern(JSON.parse(j))).catch(e=>toast("Speichern hat nicht geklappt: "+(e.message||"Fehler")));
@@ -1807,7 +1951,9 @@ function zusammenfassung(){
   const probe=S.probe.slice(-10),ids=planIds();
   return {t1:z("T1"),t2:z("T2"),pruef:ex.length,pruefAvg:mitP.length?Math.round(mitP.reduce((a,e)=>a+Number(ez(e.id).p),0)/mitP.length):null,
     probe:S.probe.length,probeAvg:probe.length?Math.round(probe.reduce((a,p)=>a+p.proz,0)/probe.length):null,
-    plan:ids.length?Math.round(ids.filter(i=>S.plan[i]).length/ids.length*100):0,aktiv:iso(heute())};
+    plan:ids.length?Math.round(ids.filter(i=>S.plan[i]).length/ids.length*100):0,aktiv:(S.tage||[]).slice(-1)[0]||iso(heute()),
+    xp:xpBerechnen(),serie:serieVon(S.tage),lernMin:Object.values(S.zeit||{}).reduce((a,m)=>a+m,0),quickN:(S.fahr||[]).length,quickBest:Math.max(0,...(S.fahr||[]).map(r=>r.n===10?r.richtig:0)),
+    probeBest:Math.max(0,...S.probe.map(p=>p.proz)),kann:Object.values(S.topics||{}).filter(t=>t.s===2).length,wdh:Object.values(S.wdh||{}).reduce((a,w)=>a+(w.n||0),0)};
 }
 async function fortSpeichern(){
   if(!UID||!PROFIL||PROFIL.status!=="freigegeben")return;
@@ -1832,7 +1978,7 @@ async function boot(){
 function ladeAnzeige(){$("#wurzel").innerHTML=`<div class="spinner" role="progressbar" aria-label="Lädt"></div>`;}
 function zeigeEinrichtung(){
   $("#wurzel").innerHTML=`<div class="auth">
-   <div class="logo">${IC.logo}</div><h1>${esc(CFG.APP_NAME)}</h1>
+   <img class="logo" src="logo.png" alt="" style="background:none;object-fit:cover;padding:0"><h1>${esc(CFG.APP_NAME)}</h1>
    <p class="sub">Die App ist noch nicht mit einem Server verbunden.</p>
    <div class="hinweis blau">Trage in <b>config.js</b> deine Supabase-Adresse und den „anon“-Schlüssel ein. Die Anleitung steht in <b>README.md</b>.${KONFIGURIERT&&!window.supabase?"<br><br>Die Supabase-Bibliothek konnte nicht geladen werden. Prüfe deine Internetverbindung.":""}</div>
    <div class="knoepfe"><button class="knopf grau" id="demo-los">Demo ausprobieren (nur dieser Browser)</button></div></div>`;
@@ -1845,7 +1991,7 @@ function zeigeAuth(tab){
   AUTH_TAB=tab||AUTH_TAB;document.title=CFG.APP_NAME;
   const reg=AUTH_TAB==="reg";
   $("#wurzel").innerHTML=`<div class="auth">
-   <div class="logo">${IC.logo}</div>
+   <img class="logo" src="logo.png" alt="" style="background:none;object-fit:cover;padding:0">
    <h1>${esc(CFG.APP_NAME)}</h1>
    <p class="sub">Lernen für APT 1 und APT 2 – gemeinsam im Azubi-Team.</p>
    ${API.modus==="demo"?`<div class="hinweis orange">Demo-Modus: Alles bleibt nur in diesem Browser. <button class="pille" id="demo-aus">Demo beenden</button></div>`:""}
@@ -1931,6 +2077,7 @@ function zeigeWarten(){
 async function abmelden(){
   clearTimeout(speichern.t);speichernJetzt();await speicherKette.catch(()=>{});
   try{await API.abmelden();}catch(e){}
+  NB={liste:null,fehler:"",offen:{},seite:null,urls:{},t:null,status:""};FR={tab:"finden",wer:null,q:""};PLK={monat:null,wahl:null};const lu=$("#lernuhr");if(lu)lu.remove();
   UID=null;PROFIL=null;S=leerState();letzterStand="";letzterFort="";CHAT.turns=[];CHAT.anhang=[];P.pruefung=null;FS.laeuft=false;INHALT.entwurf=null;INHALT.vorschau=false;inhaltAnwenden();
   zeigeAuth("login");toast("Du bist abgemeldet.");
 }
@@ -1939,6 +2086,7 @@ async function ladeTeam(){
   if(p)D.profile=p;if(f)D.fortschritt=f;if(u)D.unterlagen=u;if(t)D.termine=t;if(k)D.kudos=k;
   const ich=D.profile.find(x=>x.id===UID);if(ich)PROFIL=ich;
   if(istAdmin()){try{D.fragen=await API.alleFragen();}catch(e){D.fragen=D.fragen||[];}}
+  try{D.folgen=await API.folgen();}catch(e){D.folgen=D.folgen||[];}
 }
 setInterval(async()=>{
   if(!UID||!PROFIL||PROFIL.status!=="freigegeben"||document.visibilityState!=="visible")return;
@@ -1961,25 +2109,29 @@ function shell(){
   $("#wurzel").innerHTML=`<div class="app">
    <header class="navbar" id="navbar"><div class="links" id="nb-l"></div><div class="mitte" id="nb-m"></div><div class="rechts" id="nb-r"></div></header>
    <main id="inhalt" tabindex="-1"></main></div>
+   ${seitenleisteHTML(TABS.filter(([v])=>v!=="ki"||FEAT("ki")))}
    <nav class="tabbar" aria-label="Hauptmenü"><div class="innen" role="tablist">${TABS.filter(([v])=>v!=="ki"||FEAT("ki")).map(([v,l,i])=>`<button role="tab" data-tab="${v}" aria-selected="${v===TAB}">${i}<span>${l}</span></button>`).join("")}</div></nav>`;
+  document.querySelectorAll("[data-seite]").forEach(b=>b.onclick=()=>zuSeite(b.dataset.seite));
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(TAB===b.dataset.tab&&STAPEL.length===1){window.scrollTo({top:0,behavior:"smooth"});return;}TAB=b.dataset.tab;STAPEL=[{v:TAB}];render();});
   tabbarBadges();
 }
 function tabbarBadges(){
-  const b=document.querySelector('[data-tab="mehr"]');if(!b)return;
-  const old=b.querySelector(".badge");if(old)old.remove();
   const n=istAdmin()?D.profile.filter(p=>p.status==="wartet").length+(D.fragen||[]).filter(f=>f.status==="offen").length:0;
-  if(n)b.insertAdjacentHTML("beforeend",`<span class="badge" aria-label="${n} warten auf Freigabe">${n}</span>`);
+  document.querySelectorAll('[data-tab="mehr"]').forEach(b=>{const old=b.querySelector(".badge");if(old)old.remove();
+    if(n)b.insertAdjacentHTML("beforeend",`<span class="badge" aria-label="${n} offene Aufgaben für den Owner">${n}</span>`);});
 }
 const aktuelleSeite=()=>STAPEL[STAPEL.length-1];
 function push(v,p){STAPEL.push({v,p});render();}
 function zurueck(){if(STAPEL.length>1){STAPEL.pop();render();}}
 function render(stillHalten){
   if(!$("#inhalt"))return;
+  if(NB.t&&$("#nb-inhalt"))nbSpeichernJetzt();
   const seite=aktuelleSeite(),fn=SEITEN[seite.v];if(!fn)return;
   const y=window.scrollY;
   const r=fn(seite.p);
-  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===TAB));
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===TAB&&!(STAPEL.length>1&&SEITEN_EXTRA.some(x=>x[0]===seite.v))));
+  document.querySelectorAll(".seitenleiste [data-seite]:not(.wer)").forEach(b=>b.setAttribute("aria-selected",b.dataset.seite===seite.v&&(seite.v!=="person"||!seite.p||seite.p===UID)));
+  const app=document.querySelector(".app");if(app)app.classList.toggle("breit",!!r.breit);
   const vorher=STAPEL.length>1?STAPEL[STAPEL.length-2]:null;
   $("#nb-l").innerHTML=vorher?`<button class="navknopf" id="nb-zurueck">${IC.zurueck}<span>${esc(TITEL[vorher.v]?TITEL[vorher.v](vorher.p):"Zurück")}</span></button>`:"";
   $("#nb-m").textContent=r.titel;
@@ -1990,7 +2142,7 @@ function render(stillHalten){
   document.title=`${r.titel} – ${CFG.APP_NAME}`;
   if(r.nach)r.nach();
   if(stillHalten)window.scrollTo({top:y});else{window.scrollTo({top:0});$("#inhalt").focus({preventScroll:true});}
-  navLinie();
+  navLinie();uhrPille();
 }
 function navLinie(){const n=$("#navbar");if(n)n.classList.toggle("linie",window.scrollY>30);}
 window.addEventListener("scroll",navLinie,{passive:true});
@@ -2068,7 +2220,7 @@ function rangliste(x){
 }
 function spurHTML(l,i){
   const ich=l.p.id===UID;
-  return `<div class="spur"><span class="platz ${i<3?"p"+(i+1):""}">${i+1}</span><span class="avatar" style="background:${farbe(l.p.id)}">${esc(initialen(l.p.benutzername))}</span>
+  return `<div class="spur" data-person="${esc(l.p.id)}" style="cursor:pointer"><span class="platz ${i<3?"p"+(i+1):""}">${i+1}</span>${avatarHTML(l.p,36)}
    <div class="bahn"><div class="kopf"><span>${ich?"<b>Du</b>":esc(l.p.benutzername)} <span class="leise klein">${esc(l.p.lehrjahr)}. LJ</span></span><b>${l.proz} %</b></div>
    <div class="gleis" role="img" aria-label="${l.proz} Prozent"><i style="width:${l.proz}%"></i><span class="laeufer" style="left:${Math.max(3,Math.min(97,l.proz))}%"></span></div></div></div>`;
 }
@@ -2096,11 +2248,11 @@ function seiteHeute(){
     <div class="karte"><span class="leise klein">Probeprüfungen</span><div class="zahl">${z.probe}</div><span class="leise klein">Ø ${z.probeAvg??"–"} %</span></div>
     <div class="karte"><span class="leise klein">Lernplan</span><div class="zahl">${z.plan} %</div><span class="leise klein">erledigt</span></div>
    </div>
-   ${mpHTML}
+   <div class="zwei-spalten"><div>${mpHTML}
    ${block}
    <section class="abschnitt"><h2 class="gross">Hier hast du Schwierigkeiten</h2>${fs.length?`<div class="liste">${fs.map(x=>`<button class="zeile" data-thema="${x.t.id}"><span class="txt"><b>${esc(x.t.t)}</b><small>${x.l.f}× falsch${x.l.v?` · ${x.l.v}× verwirrt`:""}${x.l.fehler.length?` · ${esc(x.l.fehler[x.l.fehler.length-1])}`:""}</small></span>${IC.chev}</button>`).join("")}</div><p class="fuss">Die App merkt sich deine Antworten aus Karteikarten, Probeprüfungen und „Ich bin verwirrt“.</p>`:`<div class="liste"><div class="leer">Noch keine Daten. Mach ein paar Karteikarten oder eine Probeprüfung.</div></div>`}</section>
-   ${FEAT("rennen")?`<section class="abschnitt"><h2 class="gross">Team-Rennen ${fokus==="T1"?"APT 1":"APT 2"}</h2><div class="liste">${rl.length?rl.map(spurHTML).join(""):`<div class="leer">Noch keine Daten.</div>`}<button class="zeile blau" data-push="team"><span class="txt">Ganzes Rennen ansehen</span>${IC.chev}</button></div></section>`:""}
-   ${FEAT("kalender")?`<section class="abschnitt"><h2 class="gross">Nächste Termine</h2><div class="liste">${term.length?term.map(e=>terminZeile(e)).join(""):`<div class="leer">Keine Termine.</div>`}<button class="zeile blau" data-push="kalender"><span class="txt">Kalender öffnen</span>${IC.chev}</button></div></section>`:""}`,
+   </div><div>${FEAT("rennen")?`<section class="abschnitt"><h2 class="gross">Team-Rennen ${fokus==="T1"?"APT 1":"APT 2"}</h2><div class="liste">${rl.length?rl.map(spurHTML).join(""):`<div class="leer">Noch keine Daten.</div>`}<button class="zeile blau" data-push="team"><span class="txt">Ganzes Rennen ansehen</span>${IC.chev}</button></div></section>`:""}
+   ${FEAT("kalender")?`<section class="abschnitt"><h2 class="gross">Nächste Termine</h2><div class="liste">${term.length?term.map(e=>terminZeile(e)).join(""):`<div class="leer">Keine Termine.</div>`}<button class="zeile blau" data-push="kalender"><span class="txt">Kalender öffnen</span>${IC.chev}</button></div></section>`:""}</div></div>`,
    nach:()=>{const a=$("#ank-weg");if(a)a.onclick=()=>{S.ankGelesen=String(INHALT.live.version);speichern();render(true);};}};
 }
 function terminZeile(e){
@@ -2130,7 +2282,7 @@ function seiteThema(id){
   const docs=D.unterlagen.filter(d=>(d.themen||[]).includes(id));
   return {titel:t.t,unter:`${esc(BEREICHE[t.b])} · ${pruefName(t.p)} · ${esc(t.lf)}`,html:`
    <div class="segment" role="group" aria-label="Mein Status">${STATUS.map((s,i)=>`<button data-st="${id}" data-s="${i}" aria-pressed="${z.s===i}">${["Offen","Lerne","Kann ich","Schwierig"][i]}</button>`).join("")}</div>
-   <section class="abschnitt"><div class="liste"><div class="zeile"><span class="txt"><b>Wiederholt</b><small>${wdhText(id)}</small></span><button class="pille" data-gelernt="${id}" style="flex:none">＋1 gelernt</button></div>${FEAT("meinplan")?`<label class="zeile klick"><span class="txt">In meinem Lernplan</span><input type="checkbox" data-planthema="${id}" ${imPlan(id)?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"></label>`:""}</div></section>
+   <section class="abschnitt"><div class="liste"><div class="zeile"><span class="txt"><b>Wiederholt</b><small>${wdhText(id)}</small></span><button class="pille" data-gelernt="${id}" style="flex:none">＋1 gelernt</button></div><div class="zeile"><span class="txt"><b>Lernzeit</b><small>${minText(lernMin(id))}${planTag(id)?` · geplant am ${fmt(datum(planTag(id)))}`:""}</small></span><button class="pille" data-uhr="${id}" style="flex:none">${S.uhr&&S.uhr.id===id?"⏹ Uhr stoppen":"⏱ Lernuhr"}</button></div>${FEAT("meinplan")?`<label class="zeile klick"><span class="txt">In meinem Lernplan</span><input type="checkbox" data-planthema="${id}" ${imPlan(id)?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"></label>`:""}</div></section>
    <div class="karte"><p style="margin:0 0 12px">${esc(t.k)}</p><div class="merke"><b>Merke</b><ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
    <div class="karte"><h3>Prüfungsfrage</h3><p style="margin:0 0 10px">${esc(frage)}</p><div id="antw" hidden style="color:var(--green);margin-bottom:10px">${esc(antwort)}</div><button class="knopf grau klein" id="zeig">Antwort zeigen</button></div>
    ${KI_AN?`<div class="knoepfe"><button class="knopf" data-ki-erklaer="verwirrt">Ich bin verwirrt</button><button class="knopf grau" data-ki-erklaer="uebung">3 Übungen</button></div>
@@ -2214,7 +2366,7 @@ const ARTEN={
  "Nur meine Schwachstellen":{min:45,t:null}
 };
 function seiteUeben(){
-  const tabs=[["probe","Probe","probe"],["fahrschule","Fahrschule","fahrschule"],["karten","Karten","karten"],["archiv","Archiv","archiv"]].filter(x=>FEAT(x[2]));
+  const tabs=[["probe","Probe","probe"],["fahrschule","Quick Check","fahrschule"],["karten","Karten","karten"],["archiv","Archiv","archiv"]].filter(x=>FEAT(x[2]));
   if(!tabs.length)return {titel:"Üben",html:`<div class="leer">Das Üben ist gerade ausgeschaltet.</div>`};
   if(!tabs.some(x=>x[0]===U.tab))U.tab=tabs[0][0];
   const sub={probe:probeHTML,fahrschule:fahrschuleHTML,karten:kartenHTML,archiv:archivHTML}[U.tab]();
@@ -2252,19 +2404,20 @@ function probeThemenVorschlag(art){
   return l.slice(0,8).map(t=>t.id);
 }
 function probeHTML(){
-  if(!KI_AN)return {html:`<div class="hinweis blau">Probeprüfungen erstellt die KI. Sie ist noch nicht eingerichtet (siehe README, Schritt 9). Nutze solange die Karteikarten oder das IHK-Archiv.</div>`};
   if(P.pruefung)return pruefungHTML();
+  const offline=!KI_AN||P.quelle!=="ki";
   if(!P.konfig.themen.length)P.konfig.themen=probeThemenVorschlag(P.konfig.art);
   const verlauf=S.probe.slice(-6).reverse();
   return {html:`
-   <p class="text leise">Die KI baut eine <b>neue Prüfung im IHK-Stil</b> mit Punkten und Musterlösung – mit deinen Schwachstellen. Die Zeit startet automatisch.</p>
+   ${KI_AN?`<div class="segment" role="group" aria-label="Erstellen mit">${[["app","Sofort (App)"],["ki","Mit KI"]].map(([v,l])=>`<button data-pq="${v}" aria-pressed="${(P.quelle||"app")===v}">${l}</button>`).join("")}</div>`:""}
+   <p class="text leise">${offline?"Die App baut dir eine <b>neue Probeklausur im IHK-Stil</b>: mit einer erfundenen Firma, neuen Zahlen in den Rechenaufgaben, umformulierten Fragen und Multiple Choice. Am Ende bekommst du Punkte, Musterlösung und die IHK-Note. Die Zeit startet automatisch.":"Die KI baut eine <b>neue Prüfung im IHK-Stil</b> mit Punkten und Musterlösung – mit deinen Schwachstellen. Die Zeit startet automatisch."}</p>
    <section class="abschnitt"><h2>Art der Prüfung</h2><div class="liste">${Object.keys(ARTEN).map(a=>`<button class="zeile" data-art="${esc(a)}"><span class="txt"><b>${esc(a)}</b><small>${ARTEN[a].min} Minuten</small></span>${P.konfig.art===a?`<span style="color:var(--blue)">${IC.haken.replace('viewBox','style="width:18px;height:18px" viewBox')}</span>`:""}</button>`).join("")}</div></section>
    <section class="abschnitt"><h2>Anzahl Aufgaben</h2><div class="segment innen" role="group" aria-label="Anzahl">${[3,4,5,6].map(n=>`<button data-pn="${n}" aria-pressed="${P.konfig.n===n}">${n}</button>`).join("")}</div></section>
    <section class="abschnitt"><h2>Themen</h2><div class="liste">${P.konfig.themen.map(id=>{const t=themaById(id);return t?`<div class="zeile"><span class="txt">${esc(t.t)}</span><button class="navknopf" style="color:var(--red)" data-pweg="${id}" aria-label="${esc(t.t)} entfernen">Entfernen</button></div>`:"";}).join("")}
      <div class="zeile"><select id="p-add" aria-label="Thema hinzufügen" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">+ Thema hinzufügen</option>${THEMEN.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select></div></div></section>
-   <div class="knoepfe"><button class="knopf" id="p-los">Probeprüfung starten</button></div>
+   <div class="knoepfe"><button class="knopf" id="p-los">Probeklausur starten</button></div>
    ${verlauf.length?`<section class="abschnitt"><h2>Letzte Probeprüfungen</h2><div class="liste">${verlauf.map(p=>`<div class="zeile"><span class="txt"><b>${esc(p.art)}</b><small>${fmt(datum(p.datum))} · ${p.punkte}/${p.max} Punkte · ${noteText(p.proz)}${p.minuten?` · <span style="color:${p.minuten>p.limit?"var(--red)":"var(--green)"}">${p.minuten}/${p.limit} min</span>`:""}</small></span><span class="wert" style="color:${noteFarbe(p.proz)}">${p.proz} %</span></div>`).join("")}</div></section>`:""}`,
-   nach:()=>{$("#p-add").onchange=e=>{const v=e.target.value;if(v&&!P.konfig.themen.includes(v))P.konfig.themen.push(v);render(true);};$("#p-los").onclick=probeErstellen;}};
+   nach:()=>{$("#p-add").onchange=e=>{const v=e.target.value;if(v&&!P.konfig.themen.includes(v))P.konfig.themen.push(v);render(true);};$("#p-los").onclick=offline?probeGenerieren:probeErstellen;}};
 }
 async function probeErstellen(){
   if(!P.konfig.themen.length){toast("Bitte mindestens ein Thema auswählen.");return;}
@@ -2313,12 +2466,12 @@ function pruefungHTML(){
    ${p.aufgaben.map((a,i)=>{const bw=b&&b[i];return `<section class="aufgabe"><header><span>Aufgabe ${esc(a.nr)}</span><span style="color:${bw?(bw.punkte/a.punkte>=.5?"var(--green)":"var(--red)"):"var(--label2)"}">${bw?`${bw.punkte} / ${a.punkte} P.`:`${a.punkte} P.`}</span></header>
     <div class="inhalt"><div class="md">${md(a.frage)}</div>
      ${a.typ==="mc"?a.optionen.map((o,j)=>`<label class="option"><input type="radio" name="mc${i}" value="${j}" data-antw="${i}" ${String(P.antworten[i])===String(j)?"checked":""} ${b?"disabled":""}><span>${esc(o)}</span></label>`).join("")
-      :`<textarea data-antw="${i}" ${b?"readonly":""} placeholder="Deine Antwort – Stichworte reichen, Rechenweg aufschreiben" aria-label="Antwort Aufgabe ${esc(a.nr)}">${esc(P.antworten[i]||"")}</textarea>`}</div>
-    ${bw?`<div class="bew"><b>Bewertung:</b> ${esc(bw.feedback)}${bw.fehlerbild?`<br><span style="color:var(--red)">Gemerkt: ${esc(bw.fehlerbild)}</span>`:""}<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--blue)">Musterlösung</summary><div class="md" style="margin-top:6px">${md(a.loesung)}</div></details></div>`:""}</section>`;}).join("")}
+      :`<textarea data-antw="${i}" ${b?"readonly":""} placeholder="${a.typ==="zahl"?"Rechenweg und Ergebnis (mit Einheit)":a.typ==="text"?"Ergebnis und kurzer Rechenweg":"Deine Antwort – Stichworte reichen"}" aria-label="Antwort Aufgabe ${esc(a.nr)}">${esc(P.antworten[i]||"")}</textarea>`}</div>
+    ${bw?`<div class="bew"><b>Bewertung:</b> ${esc(bw.feedback)}${bw.fehlerbild?`<br><span style="color:var(--red)">Gemerkt: ${esc(bw.fehlerbild)}</span>`:""}<details style="margin-top:8px" ${p.offline&&a.typ!=="mc"&&bw.punkte<a.punkte?"open":""}><summary style="cursor:pointer;color:var(--blue)">Musterlösung</summary><div class="md" style="margin-top:6px">${md(a.loesung)}</div></details>${p.offline&&a.typ!=="mc"?`<label style="display:flex;gap:10px;align-items:center;margin-top:10px">Punkte selbst anpassen: <select data-korr="${i}" style="width:auto">${Array.from({length:a.punkte+1},(_,k)=>`<option ${k===bw.punkte?"selected":""}>${k}</option>`).join("")}</select></label>`:""}</div>`:""}</section>`;}).join("")}
    ${b?`<div class="karte" style="text-align:center"><span class="leise">Ergebnis</span>${(pz=>`<div class="zahl" style="font-size:48px;color:${noteFarbe(pz)}">${pz} %</div><b>${noteText(pz)}</b><p class="leise klein" style="margin:6px 0 0">IHK-Schlüssel: 100–92 = 1 · 91–81 = 2 · 80–67 = 3 · 66–50 = 4 · 49–30 = 5 · unter 30 = 6</p>`)(Math.round(b.reduce((s,x)=>s+x.punkte,0)/max*100))}</div><div class="knoepfe"><button class="knopf" id="p-neu">Neue Probeprüfung</button></div>`
      :`<div class="knoepfe"><button class="knopf rot" id="p-abbr">Abbrechen</button><button class="knopf" id="p-ab">Abgeben</button></div>`}`,
    nach:()=>{if(b)$("#p-neu").onclick=()=>{P.pruefung=null;P.bewertung=null;P.konfig.themen=probeThemenVorschlag(P.konfig.art);render();};
-     else{$("#p-ab").onclick=probeBewerten;$("#p-abbr").onclick=()=>{if(confirm("Probeprüfung wirklich abbrechen?")){P.pruefung=null;render();}};}}};
+     else{$("#p-ab").onclick=p.offline?probeBewertenOffline:probeBewerten;$("#p-abbr").onclick=()=>{if(confirm("Probeprüfung wirklich abbrechen?")){P.pruefung=null;render();}};}}};
 }
 async function probeBewerten(){
   const p=P.pruefung,leer=p.aufgaben.filter((a,i)=>P.antworten[i]===undefined||String(P.antworten[i]).trim()==="").length;
@@ -2394,9 +2547,9 @@ const KI_TOOLS={
     f:({id,ergebnis})=>{const t=themaById(String(id));if(!t)throw new Error("Thema nicht gefunden");gelernt(t.id,true);if(ergebnis==="sitzt")tz(t.id).s=2;if(ergebnis==="schwierig")tz(t.id).s=3;speichern();return `${t.t}: ${wz(t.id).n}× gelernt, Status: ${STATUS[tz(t.id).s]}`;}},
   stand_merken:{d:"Merkt sich, wo ihr im Lernpfad steht (punkt = Nummer des Punktes im Lernpfad, ab 1) und eine kurze Notiz für das nächste Mal.",s:{type:"object",properties:{punkt:{type:"integer"},notiz:{type:"string"}},required:["punkt"]},
     f:({punkt,notiz})=>{const p=Math.max(1,Math.min(KI_PFAD.length,Math.round(Number(punkt)||1)));S.ki={...(S.ki||{}),punkt:p,notiz:String(notiz||"").slice(0,200)};speichern();return `Gemerkt: Punkt ${p}`;}},
-  ergebnis_merken:{d:"Speichert das Ergebnis einer Fahrschule-Runde oder einer Probeprüfung im Chat. art z. B. 'Fahrschule' oder 'Probe AP1'.",s:{type:"object",properties:{art:{type:"string"},punkte:{type:"number"},max:{type:"number"}},required:["art","punkte","max"]},
+  ergebnis_merken:{d:"Speichert das Ergebnis einer Quick-Check-Runde oder einer Probeprüfung im Chat. art z. B. 'Quick Check' oder 'Probe AP1'.",s:{type:"object",properties:{art:{type:"string"},punkte:{type:"number"},max:{type:"number"}},required:["art","punkte","max"]},
     f:({art,punkte,max})=>{const m=Math.max(1,Number(max)||1),pk=Math.max(0,Math.min(m,Number(punkte)||0)),proz=Math.round(pk/m*100);
-      if(/fahr/i.test(String(art)))S.fahr=[...(S.fahr||[]),{datum:iso(heute()),richtig:pk,n:m}].slice(-50);
+      if(/fahr|quick/i.test(String(art)))S.fahr=[...(S.fahr||[]),{datum:iso(heute()),richtig:pk,n:m}].slice(-50);
       else{S.probe.push({datum:iso(heute()),art:"KI-Chat · "+String(art).slice(0,40),punkte:pk,max:m,proz,minuten:0,limit:0});S.probe=S.probe.slice(-50);}
       speichern();return `Gespeichert: ${pk}/${m} = ${proz} % → ${noteText(proz)}`;}},
   test_merken:{d:"Speichert die Analyse eines alten Tests (Foto oder PDF): Titel, passende Themen-ids, erkannte Fehler (kurze Sätze) und Muster.",s:{type:"object",properties:{titel:{type:"string"},themen:{type:"array",items:{type:"string"}},fehler:{type:"array",items:{type:"string"}},muster:{type:"string"}},required:["titel"]},
@@ -2419,7 +2572,7 @@ function kiSystem(){
 ## Wie du redest
 - Locker und freundlich, wie eine gute Lernpartnerin. Du duzt.
 - Deutsch ist nicht ${n}s Muttersprache: einfaches Deutsch (B1), kurze Sätze, Fachwörter sofort kurz erklären.
-- Immer nur EINE Sache auf einmal. Lieber kurz und oft als lang. Meist unter 120 Wörter.
+- Immer nur EINE Sache auf einmal. Erkläre ausführlich und gut verständlich: Schritt für Schritt, mit einem konkreten Beispiel und dem WARUM – aber in kurzen, einfachen Sätzen.
 - Keine Tabellen. Markdown sparsam, Code in Code-Blöcken.
 - Schreibt ${n} „Pause“ oder wirkt gestresst: beruhigen, kurz loben, eine Pause vorschlagen, keinen neuen Stoff. Kein Druck.
 
@@ -2429,9 +2582,9 @@ Aktueller Punkt ${akt.nr}: ${akt.ids.map(id=>`${themaById(id).t} (id ${id}, ${ST
 ${S.ki&&S.ki.notiz?`Notiz vom letzten Mal: ${S.ki.notiz}`:""}
 
 ## Modi (die Lernende schreibt das Stichwort)
-- „weiter“: Lernmodus am aktuellen Punkt. Nimm das nächste Thema, das noch nicht sitzt (Inhalte mit thema_details holen). Erkläre in kleinen Häppchen (höchstens 5 Sätze + 1 Beispiel). Nach JEDEM Häppchen genau EINE Frage stellen und auf die Antwort warten. Sitzt ein Thema: thema_gelernt, dann weiter. Ist ein Punkt fertig oder hört sie auf: stand_merken.
+- „weiter“: Lernmodus am aktuellen Punkt. Nimm das nächste Thema, das noch nicht sitzt (Inhalte mit thema_details holen). Erkläre in kleinen, gut verständlichen Häppchen (ein klarer Absatz mit Beispiel). Nach JEDEM Häppchen genau EINE Frage stellen und auf die Antwort warten. Sitzt ein Thema: thema_gelernt, dann weiter. Ist ein Punkt fertig oder hört sie auf: stand_merken.
 - „Lernen <Thema>“: wie „weiter“, aber für dieses Thema (finde es mit suche_themen).
-- „Fahrschule“: schnelle Multiple-Choice-Fragen (A–D) im Stil der Zwischenprüfung. Eine Frage pro Nachricht. Nach der Antwort: richtig oder falsch + 1 Satz warum, dann gleich die nächste Frage. Nach 10 Fragen: Punktzahl x/10, Note nach IHK-Schlüssel, ergebnis_merken.
+- „Quick Check“ (früher „Fahrschule“): schnelle Multiple-Choice-Fragen (A–D) im Stil der Zwischenprüfung. Eine Frage pro Nachricht. Nach der Antwort: richtig oder falsch + 1 Satz warum, dann gleich die nächste Frage. Nach 10 Fragen: Punktzahl x/10, Note nach IHK-Schlüssel, ergebnis_merken.
 - „Probe AP1“, „Probe GA1“, „Probe GA2“, „Probe WiSo“: Prüfung im IHK-Stil mit einem erfundenen Unternehmen. Erst die Ausgangssituation (3–4 Sätze), dann die Aufgaben EINZELN mit Punkten (zusammen 100). Erst nach ihrer Antwort bewerten (Punkte + kurz was fehlt), dann die nächste Aufgabe. Am Ende: Gesamtpunkte, Note nach IHK-Schlüssel, die 2 wichtigsten Lernhinweise, ergebnis_merken.
 - „Code Java“, „Code Pseudocode“, „Code SQL“: Stell eine passende Aufgabe (Niveau APT 1 / GA2). Die Lösung kommt erst, wenn sie Code schickt oder „Lösung“ schreibt. Dann Code-Review: was gut ist, was falsch ist (WAS und WARUM), wie es besser geht.
 - „Schwächen“: Hole meine_schwachstellen und schau in die alten Tests. Übe gezielt das schwächste Thema, Frage für Frage.
@@ -2470,7 +2623,7 @@ function seiteKI(){
   const kopf=KI_AN?`<div class="segment" role="group" aria-label="Art">${[["katalog","Fragen-Katalog"],["live","Live-KI"]].map(([v,l])=>`<button data-kim="${v}" aria-pressed="${KIM===v}">${l}</button>`).join("")}</div>`:"";
   if(KIM==="live"){const r=seiteKILive();return {...r,html:kopf+r.html};}
   return {titel:"KI-Coach",rechts:KAT.turns.length?{label:"Neu",aktion:()=>{KAT.turns=[];KAT.letztes=null;render();}}:null,html:kopf+`
-   <div class="vorschlaege" role="group" aria-label="Schnellwahl"><button class="pille" data-katq="zufall">🎲 Prüfungsfrage</button><button class="pille" data-katq="schwach">🎯 Meine Schwächen</button><button class="pille" data-katq="fahr">🚗 Fahrschule</button><button class="pille" data-katq="extern">✳ Eigene KI</button><button class="pille" data-katq="meine">📨 Meine Fragen</button></div>
+   <div class="vorschlaege" role="group" aria-label="Schnellwahl"><button class="pille" data-katq="fragen">📝 Prüfungsfragen</button><button class="pille" data-katq="schwach">🎯 Meine Schwächen</button><button class="pille" data-katq="meine">📨 Meine Fragen</button><button class="pille" data-katq="extern">✳ Eigene KI</button></div>
    <div class="chatlog" id="katlog" aria-live="polite">${KAT.turns.length?katBlasen():`<div class="blase ki"><div class="md">${katHilfeHTML()}</div></div>`}</div>
    <div class="eingabe"><textarea id="kat-in" rows="1" placeholder="Frag z. B. „OSI einfacher“" aria-label="Frage an den Katalog"></textarea><button class="senden" id="kat-send" aria-label="Senden">${IC.hoch}</button></div>`,
    nach:()=>{const i=$("#kat-in");i.oninput=()=>{i.style.height="auto";i.style.height=Math.min(140,i.scrollHeight)+"px";};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();katSenden(i.value);}};$("#kat-send").onclick=()=>katSenden(i.value);if(KAT.turns.length)setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}};
@@ -2516,10 +2669,12 @@ function seiteMehr(){
   const wart=D.profile.filter(p=>p.status==="wartet").length;
   const z=(v,farbe,sym,titel,klein,wert="")=>`<button class="zeile mit-icon" data-push="${v}">${icon(farbe,sym)}<span class="txt"><b>${titel}</b>${klein?`<small>${klein}</small>`:""}</span>${wert}${IC.chev}</button>`;
   return {titel:"Mehr",html:`
-   <section class="abschnitt"><div class="liste"><button class="zeile" data-push="profil" style="min-height:70px"><span class="avatar" style="background:${farbe(UID)};width:54px;height:54px;font-size:20px">${esc(initialen(PROFIL.benutzername))}</span><span class="txt"><b style="font-size:20px;font-weight:600">${esc(PROFIL.benutzername)}</b><small>${esc(PROFIL.lehrjahr)}. Lehrjahr · ${esc(PROFIL.beruf)}${PROFIL.rolle!=="azubi"?" · "+rolleName(PROFIL.rolle):""}</small></span>${IC.chev}</button></div></section>
+   <section class="abschnitt"><div class="liste"><button class="zeile" data-push="person" style="min-height:70px">${avatarHTML(PROFIL,54)}<span class="txt"><b style="font-size:20px;font-weight:600">${esc(PROFIL.benutzername)}</b><small>${esc(PROFIL.lehrjahr)}. Lehrjahr · ${esc(PROFIL.beruf)}${PROFIL.rolle!=="azubi"?" · "+rolleName(PROFIL.rolle):""}</small></span>${IC.chev}</button></div></section>
    <section class="abschnitt"><div class="liste">
     ${FEAT("rennen")?z("team","var(--green)","🏁","Team-Rennen","Wer ist wie weit?"):""}
-    ${z("plan","var(--orange)","🗓","Lernplan",FEAT("meinplan")?"Mein eigener Plan und der IHK-Plan":"Woche für Woche bis zur Prüfung")}
+    ${z("plan","var(--orange)","🗓","Lernplan",FEAT("meinplan")?"Kalender mit deinen Themen und der IHK-Plan":"Woche für Woche bis zur Prüfung")}
+    ${FEAT("notizbuch")?z("notizbuch","#C9A2FF","📓","Notizbuch","Eigene Notizen mit Bildern und PDFs"):""}
+    ${FEAT("freunde")?z("freunde","var(--teal)","👥","Freunde","Folgen und Profile ansehen"):""}
     ${FEAT("kalender")?z("kalender","var(--red)","📅","Kalender","Klausuren eintragen und teilen"):""}
     ${FEAT("unterlagen")?z("unterlagen","var(--indigo)","📎","Unterlagen","Gruppenprojekt und mein Projekt",`<span class="wert">${D.unterlagen.length}</span>`):""}
    </div></section>
@@ -2571,8 +2726,8 @@ function seitePlanIHK(){
 
 function seitePlan(){
   const mit=FEAT("meinplan");if(!mit)PL.tab="ihk";
-  const kopf=mit?`<div class="segment" role="group" aria-label="Plan">${[["mein","Mein Plan"],["ihk","IHK-Plan"]].map(([v,l])=>`<button data-pl="${v}" aria-pressed="${PL.tab===v}">${l}</button>`).join("")}</div>`:"";
-  if(PL.tab==="mein")return {titel:"Lernplan",unter:"Dein eigener Plan aus den vorhandenen Themen.",html:kopf+meinPlanHTML(),nach:()=>{const z=$("#mp-ziel");if(z)z.onchange=e=>{S.meinPlan.ziel=e.target.value||"";speichern();render(true);};}};
+  const kopf=mit?`<div class="segment" role="group" aria-label="Plan">${[["mein","Mein Kalender"],["ihk","IHK-Plan"]].map(([v,l])=>`<button data-pl="${v}" aria-pressed="${PL.tab===v}">${l}</button>`).join("")}</div>`:"";
+  if(PL.tab==="mein")return {titel:"Lernplan",breit:true,unter:"Zieh deine Themen in den Kalender. So siehst du, was du wann lernst und wie lange du brauchst.",html:kopf+meinPlanHTML(),nach:planVerbinden};
   const r=seitePlanIHK();return {...r,html:kopf+r.html};
 }
 
@@ -2684,7 +2839,7 @@ async function dateiOeffnen(id){
 /* ---------- Profil ---------- */
 function seiteProfil(){
   return {titel:"Profil",html:`
-   <div style="text-align:center;margin:0 0 20px"><span class="avatar" style="background:${farbe(UID)};width:86px;height:86px;font-size:32px;margin:0 auto 8px">${esc(initialen(PROFIL.benutzername))}</span><div style="font-size:22px;font-weight:600">${esc(PROFIL.benutzername)}</div><div class="leise">${rolleLang(PROFIL.rolle)} · seit ${fmt(new Date(PROFIL.erstellt))}</div></div>
+   <div style="text-align:center;margin:0 0 20px"><button id="pr-av" style="background:none;border:0;cursor:pointer;display:inline-block;margin:0 auto 8px" aria-label="Profilbild ändern">${avatarHTML(PROFIL,86)}</button><div style="font-size:22px;font-weight:600">${esc(PROFIL.benutzername)}</div><div class="leise">${rolleLang(PROFIL.rolle)} · seit ${fmt(new Date(PROFIL.erstellt))}</div></div>
    <section class="abschnitt"><h2>Ausbildung</h2><div class="liste">
     <div class="zeile"><span class="txt">Lehrjahr</span><div class="segment innen" role="group" aria-label="Lehrjahr" style="width:150px;flex:none">${[1,2,3].map(n=>`<button data-plj="${n}" aria-pressed="${Number(PROFIL.lehrjahr)===n}">${n}</button>`).join("")}</div></div>
     <div class="zeile"><label class="lab" for="pr-beruf">Beruf</label><select id="pr-beruf">${BERUFE.map(b=>`<option ${PROFIL.beruf===b?"selected":""}>${esc(b)}</option>`).join("")}</select></div>
@@ -2692,7 +2847,7 @@ function seiteProfil(){
    <section class="abschnitt"><h2>Prüfungstermine</h2><div class="liste">
     <div class="zeile"><label class="lab" for="pr-apt1">APT 1</label><input type="date" id="pr-apt1" value="${esc(PROFIL.apt1||"")}" style="text-align:right"></div>
     <div class="zeile"><label class="lab" for="pr-apt2">APT 2</label><input type="date" id="pr-apt2" value="${esc(PROFIL.apt2||"")}" style="text-align:right"></div>
-   </div><p class="fuss">Dein Lernplan und der Countdown richten sich nach diesen Terminen.</p></section>
+   </div><p class="fuss">Dein Lernplan und der Countdown richten sich nach diesen Terminen. Bis zur APT 1 lernen alle Fachinformatiker/innen dieselben Themen. Für die APT 2 zeigt die App nur die Themen deiner Fachrichtung.</p></section>
    <section class="abschnitt"><h2>Sicherheit</h2><div class="liste">
     <button class="zeile" id="pr-pw"><span class="txt">Passwort ändern</span>${IC.chev}</button>
     <div class="zeile"><span class="txt">Fortschritt teilen</span><span class="wert">Immer an</span></div>
@@ -2701,10 +2856,10 @@ function seiteProfil(){
    nach:async()=>{
      const sp=async patch=>{try{await API.profilAendern(patch);Object.assign(PROFIL,patch);fortSpeichern();toast("Gesichert");}catch(e){toast(e.message||"Speichern hat nicht geklappt.");}};
      document.querySelectorAll("[data-plj]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-plj]").forEach(x=>x.setAttribute("aria-pressed",x===b));sp({lehrjahr:Number(b.dataset.plj)});});
-     $("#pr-beruf").onchange=e=>sp({beruf:e.target.value});
+     $("#pr-beruf").onchange=async e=>{await sp({beruf:e.target.value});inhaltAnwenden();render(true);toast(istAE(PROFIL)?"APT-2-Themen für Anwendungsentwicklung sind jetzt sichtbar.":"APT-2-Themen nur für Anwendungsentwicklung sind ausgeblendet.");};
      $("#pr-apt1").onchange=e=>sp({apt1:e.target.value||null});
      $("#pr-apt2").onchange=e=>sp({apt2:e.target.value||null});
-     $("#pr-pw").onclick=passwortSheet;
+     $("#pr-pw").onclick=passwortSheet;$("#pr-av").onclick=avatarSheet;
      try{const l=await API.logins();const el=$("#pr-logins");if(el)el.innerHTML=l.length?l.map((z,i)=>`<div class="zeile"><span class="txt">${esc(fmtZeit(new Date(z)))}</span>${i===0?`<span class="wert klein" style="color:var(--green)">aktuell</span>`:""}</div>`).join(""):`<div class="leer">Noch keine Logins.</div>`;}catch(e){}
    }};
 }
@@ -2780,7 +2935,7 @@ function seiteSicherung(){
     <button class="zeile mit-icon" data-themenliste="csv">${icon("var(--green)","⬇")}<span class="txt"><b>Als Tabelle (CSV für Excel)</b><small>${THEMEN.length} Themen mit Erklärung, Merke und Prüfungsfrage</small></span></button>
     <button class="zeile mit-icon" data-themenliste="md">${icon("var(--orange)","⬇")}<span class="txt"><b>Als Text (Markdown)</b><small>Zum Lesen, Drucken oder für GitHub</small></span></button>
     <button class="zeile mit-icon" id="si-paket">${icon("#D97757","✳")}<span class="txt"><b>KI-Paket für Claude / ChatGPT</b><small>Coach-Anleitung + dein Lernstand + alle Themen</small></span></button>
-    <button class="zeile mit-icon" data-themenliste="json">${icon("var(--indigo)","⬇")}<span class="txt"><b>Als Daten (JSON)</b><small>Mit Fahrschul-Fragen und Lernpfad</small></span></button>
+    <button class="zeile mit-icon" data-themenliste="json">${icon("var(--indigo)","⬇")}<span class="txt"><b>Als Daten (JSON)</b><small>Mit Quick-Check-Fragen und Lernpfad</small></span></button>
    </div><p class="fuss">Mit deinem Status und wie oft du jedes Thema gelernt hast.</p></section>
    <section class="abschnitt"><h2>GitHub</h2><div class="karte" style="margin:0">
     <p style="margin:0 0 8px">Der <b>Code</b> der App liegt in deinem GitHub-Repository. Die <b>Daten</b> liegen bei Supabase – nie im Repository, weil es öffentlich ist.</p>
@@ -2811,7 +2966,7 @@ const noteFarbe=p=>ihkNote(p)<=4?"var(--green)":"var(--red)";
    OWNER-INHALT: Entwurf → Veröffentlichen → für alle aktiv
    ===================================================================== */
 const THEMEN_BASIS=THEMEN.map(t=>({...t,m:[...t.m]}));
-const FEATURES=[["rennen","Team-Rennen"],["kalender","Kalender"],["unterlagen","Unterlagen"],["meinplan","Eigener Lernplan"],["karten","Karteikarten"],["fahrschule","Fahrschule"],["probe","Probeprüfungen (KI)"],["archiv","IHK-Archiv"],["ki","KI-Assistent"]];
+const FEATURES=[["notizbuch","Notizbuch"],["freunde","Freunde & Profile"],["rennen","Team-Rennen"],["kalender","Kalender"],["unterlagen","Unterlagen"],["meinplan","Eigener Lernplan"],["karten","Karteikarten"],["fahrschule","Quick Check"],["probe","Probeprüfungen (KI)"],["archiv","IHK-Archiv"],["ki","KI-Assistent"]];
 const leerInhalt=()=>({ankuendigung:{titel:"",text:""},features:{},themenNeu:[],themenText:{},ausgeblendet:[],fragen:[],kiRegeln:"",katalogExtra:[]});
 let INHALT={live:{daten:{},version:0,aktualisiert:null},entwurf:null,vorschau:false,fehlt:false};
 function aktivInhalt(){return {...leerInhalt(),...((INHALT.vorschau&&INHALT.entwurf)?INHALT.entwurf.daten:INHALT.live.daten)||{}};}
@@ -2819,7 +2974,7 @@ const FEAT=n=>((aktivInhalt().features||{})[n])!==false;
 function normThema(t){
   const p=["T1","T2","T1 T2"].includes(t.p)?t.p:"T1";
   return {id:String(t.id),b:BEREICHE[t.b]?t.b:"proj",t:String(t.t||"Neues Thema").slice(0,90),p,lf:String(t.lf||""),w:Math.max(1,Math.min(3,Number(t.w)||2)),
-    k:String(t.k||""),m:(Array.isArray(t.m)?t.m:[]).map(String).filter(Boolean).slice(0,10),q:String(t.q||"Frage|Antwort").includes("|")?String(t.q):String(t.q||"Frage")+"|–",src:String(t.src||"vom Owner ergänzt"),neu:true};
+    fr:["AE","SI"].includes(t.fr)?t.fr:"",k:String(t.k||""),m:(Array.isArray(t.m)?t.m:[]).map(String).filter(Boolean).slice(0,10),q:String(t.q||"Frage|Antwort").includes("|")?String(t.q):String(t.q||"Frage")+"|–",src:String(t.src||"vom Owner ergänzt"),neu:true};
 }
 function inhaltAnwenden(){
   const d=aktivInhalt(),weg=new Set(d.ausgeblendet||[]);
@@ -2827,6 +2982,7 @@ function inhaltAnwenden(){
   THEMEN_BASIS.forEach(t=>{if(weg.has(t.id))return;const o=(d.themenText||{})[t.id];
     THEMEN.push(o?{...t,k:o.k||t.k,m:Array.isArray(o.m)&&o.m.length?o.m:t.m,q:o.q&&o.q.includes("|")?o.q:t.q,geaendert:true}:{...t});});
   (d.themenNeu||[]).forEach(t=>{if(t&&t.id&&!THEMEN.some(x=>x.id===t.id))THEMEN.push(normThema(t));});
+  for(let i=THEMEN.length-1;i>=0;i--)if(!themaFuerMich(THEMEN[i]))THEMEN.splice(i,1);
 }
 function fragenAktiv(){
   const extra=(aktivInhalt().fragen||[]).filter(f=>f&&f.f&&Array.isArray(f.o)&&f.o.length>=2);
@@ -2859,7 +3015,7 @@ function seiteOwner(){
 
    ${ownerFragenHTML()}
    <section class="abschnitt"><h2>Ankündigung für alle</h2><div class="liste">
-    <div class="zeile"><input type="text" id="own-ank-t" maxlength="80" placeholder="Titel, z. B. Neu: Fahrschule" value="${esc(e.ankuendigung.titel)}" aria-label="Titel der Ankündigung"></div>
+    <div class="zeile"><input type="text" id="own-ank-t" maxlength="80" placeholder="Titel, z. B. Neu: Quick Check" value="${esc(e.ankuendigung.titel)}" aria-label="Titel der Ankündigung"></div>
     <div class="zeilen-block"><textarea id="own-ank-x" maxlength="1200" placeholder="Text. Erscheint oben auf „Heute“." aria-label="Text der Ankündigung">${esc(e.ankuendigung.text)}</textarea></div>
    </div><p class="fuss">Leer lassen = keine Ankündigung.</p></section>
 
@@ -2877,7 +3033,7 @@ function seiteOwner(){
     ${e.ausgeblendet.map(id=>basis(id)?`<div class="zeile"><span class="txt">${esc(basis(id).t)}</span><button class="navknopf" data-own-zeig="${esc(id)}">Wieder zeigen</button></div>`:"").join("")}
     <div class="zeile"><select id="own-weg-add" aria-label="Thema ausblenden" style="text-align:left;direction:ltr;color:var(--red)"><option value="">− Thema für alle ausblenden</option>${THEMEN_BASIS.filter(t=>!e.ausgeblendet.includes(t.id)).map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select></div></div></section>
 
-   <section class="abschnitt"><h2>Eigene Fahrschul-Fragen (${e.fragen.length})</h2><div class="liste">
+   <section class="abschnitt"><h2>Eigene Quick-Check-Fragen (${e.fragen.length})</h2><div class="liste">
     ${e.fragen.map((f,i)=>`<button class="zeile" data-own-frage="${i}"><span class="txt"><b>${esc(f.f)}</b><small>Richtig: ${esc(f.o[f.r]||"")}</small></span>${IC.chev}</button>`).join("")}
     <button class="zeile blau" data-own-frage="-1"><span class="txt">＋ Neue Frage</span></button></div><p class="fuss">Dazu kommen ${FRAGEN_BASIS.length} fertige Fragen aus der App.</p></section>
 
@@ -2910,6 +3066,7 @@ function ownerThemaSheet(id){
     <div class="zeile"><label class="lab" for="ot-b">Bereich</label><select id="ot-b">${Object.entries(BEREICHE).map(([k,n])=>`<option value="${k}" ${t.b===k?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
     <div class="zeile"><label class="lab" for="ot-p">Prüfung</label><select id="ot-p">${[["T1","APT 1"],["T2","APT 2"],["T1 T2","APT 1 + 2"]].map(([v,l])=>`<option value="${v}" ${t.p===v?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="zeile"><label class="lab" for="ot-w">Wichtig</label><select id="ot-w">${[1,2,3].map(n=>`<option value="${n}" ${Number(t.w)===n?"selected":""}>${"●".repeat(n)}${"○".repeat(3-n)}</option>`).join("")}</select></div>
+    <div class="zeile"><label class="lab" for="ot-fr">Fachrichtung</label><select id="ot-fr">${[["","Alle"],["AE","Nur Anwendungsentwicklung"],["SI","Nur Systemintegration"]].map(([v,l])=>`<option value="${v}" ${(t.fr||"")===v?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="zeile"><label class="lab" for="ot-lf">Lernfeld</label><input type="text" id="ot-lf" maxlength="30" value="${esc(t.lf)}" placeholder="z. B. LF5" style="text-align:right"></div>
    </div></section>
    <section class="abschnitt"><h2>Erklärung</h2><div class="liste"><div class="zeilen-block"><textarea id="ot-k" maxlength="2000" placeholder="Einfach erklärt …">${esc(t.k)}</textarea></div></div></section>
@@ -2918,7 +3075,7 @@ function ownerThemaSheet(id){
    ${alt?`<section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="ot-del">Thema löschen</button></div></section>`:""}`,
    nach:()=>{const d=$("#ot-del");if(d)d.onclick=()=>{if(!confirm("Thema aus dem Entwurf löschen?"))return;e.themenNeu=e.themenNeu.filter(x=>x.id!==id);entwurfGeaendert();schliesseSheet();render(true);};},
    fertig:()=>{const titel=$("#ot-t").value.trim();if(!titel){toast("Bitte einen Titel eingeben.");return false;}
-     const n={id:alt?alt.id:"own-"+slug(titel).replace(/\./g,"-").slice(0,30)+"-"+zufall().slice(0,4),b:$("#ot-b").value,t:titel,p:$("#ot-p").value,w:Number($("#ot-w").value),lf:$("#ot-lf").value.trim(),k:$("#ot-k").value.trim(),m:$("#ot-m").value.split("\n").map(x=>x.trim()).filter(Boolean),q:($("#ot-f").value.trim()||"Frage")+"|"+($("#ot-a").value.trim()||"–"),src:"vom Owner ergänzt"};
+     const n={id:alt?alt.id:"own-"+slug(titel).replace(/\./g,"-").slice(0,30)+"-"+zufall().slice(0,4),b:$("#ot-b").value,t:titel,p:$("#ot-p").value,w:Number($("#ot-w").value),fr:$("#ot-fr").value,lf:$("#ot-lf").value.trim(),k:$("#ot-k").value.trim(),m:$("#ot-m").value.split("\n").map(x=>x.trim()).filter(Boolean),q:($("#ot-f").value.trim()||"Frage")+"|"+($("#ot-a").value.trim()||"–"),src:"vom Owner ergänzt"};
      if(alt)Object.assign(alt,n);else e.themenNeu.push(n);entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
 }
 function themaTextSheet(id){
@@ -2974,23 +3131,6 @@ function meinPlanZeile(id){
    <button class="txt" data-thema="${id}" style="background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer"><b>${esc(t.t)}</b><small>${wdhText(id)}${faellig(id)?' · <span style="color:var(--orange)">wiederholen</span>':""}</small></button>
    <button class="pille" data-gelernt="${id}" aria-label="Noch einmal gelernt">＋1</button></div>`;
 }
-function meinPlanHTML(){
-  const ids=(S.meinPlan.themen||[]).filter(id=>themaById(id));
-  if(!ids.length)return `<div class="hinweis blau">Stell dir deinen eigenen Plan zusammen: Wähle die Themen aus, die du lernen willst. Jedes Mal, wenn du ein Thema lernst, tippst du auf den Haken – die App zählt mit.</div><div class="knoepfe"><button class="knopf" data-push="planwahl">Themen auswählen</button></div>`;
-  const offen=ids.filter(id=>!(S.wdh[id]&&S.wdh[id].n)),wieder=ids.filter(id=>faellig(id)),rest=ids.filter(id=>!offen.includes(id)&&!wieder.includes(id));
-  const fertig=ids.length-offen.length,summe=ids.reduce((s,id)=>s+((S.wdh[id]||{}).n||0),0),proz=Math.round(fertig/ids.length*100);
-  const ziel=S.meinPlan.ziel,tage=ziel?tageBis(ziel):null,wochen=tage&&tage>0?Math.max(1,Math.ceil(tage/7)):null;
-  return `<div class="karte"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Mein Plan</h3><b style="color:var(--green)">${proz} %</b></div>
-    <div class="gleis" style="margin:10px 0" role="img" aria-label="${proz} Prozent"><i style="width:${proz}%"></i></div>
-    <p class="leise klein" style="margin:0">${fertig} von ${ids.length} Themen mindestens 1× gelernt · ${summe} Lerneinheiten insgesamt</p>
-    ${wochen?`<p class="klein" style="margin:8px 0 0">Bis ${fmt(datum(ziel))}: noch <b>${offen.length} neue Themen</b> in ${wochen} ${wochen===1?"Woche":"Wochen"} → ca. <b>${Math.ceil(offen.length/wochen)} pro Woche</b>.</p>`:""}</div>
-   <section class="abschnitt"><div class="liste"><div class="zeile"><label class="lab" for="mp-ziel">Ziel-Datum</label><input type="date" id="mp-ziel" value="${esc(ziel||"")}" style="text-align:right"></div>
-    <button class="zeile blau" data-push="planwahl"><span class="txt">Themen auswählen / ändern (${ids.length})</span>${IC.chev}</button></div></section>
-   ${wieder.length?`<section class="abschnitt"><h2>Zum Wiederholen dran (${wieder.length})</h2><div class="liste">${wieder.map(meinPlanZeile).join("")}</div><p class="fuss">Wiederholen nach 2, 5, 10 und 21 Tagen – so bleibt es im Kopf.</p></section>`:""}
-   ${offen.length?`<section class="abschnitt"><h2>Als Nächstes (${offen.length})</h2><div class="liste">${offen.map(meinPlanZeile).join("")}</div></section>`:""}
-   ${rest.length?`<section class="abschnitt"><h2>Schon gelernt (${rest.length})</h2><div class="liste">${rest.map(meinPlanZeile).join("")}</div></section>`:""}
-   <p class="fuss">Tipp: Tippe auf den Haken oder ＋1, wenn du ein Thema gelernt hast. Die Zahl zeigt, wie oft.</p>`;
-}
 function seitePlanwahl(){
   const sel=new Set(S.meinPlan.themen||[]);
   const passt=t=>PL.filter==="alle"||(PL.filter==="plan"?sel.has(t.id):PL.filter==="schwer"?tz(t.id).s===3:hat(t,PL.filter));
@@ -3040,7 +3180,7 @@ function fahrschuleHTML(){
 }
 function fahrschuleAntwort(j){
   const f=FS.liste[FS.i];if(!f||FS.antw[FS.i]!==undefined)return;FS.antw[FS.i]=j;
-  if(f.th&&themaById(f.th)){const l=lz(f.th);if(j===f.r)l.r++;else{l.f++;l.fehler.push(("Fahrschule: "+f.f).slice(0,140));l.fehler=l.fehler.slice(-5);}}
+  if(f.th&&themaById(f.th)){const l=lz(f.th);if(j===f.r)l.r++;else{l.f++;l.fehler.push(("Quick Check: "+f.f).slice(0,140));l.fehler=l.fehler.slice(-5);}}
   if(FS.i+1>=FS.liste.length){const r=FS.antw.filter((a,i)=>a===FS.liste[i].r).length;S.fahr=[...(S.fahr||[]),{datum:iso(heute()),richtig:r,n:FS.liste.length}].slice(-50);}
   speichern();render(true);
 }
@@ -3071,9 +3211,9 @@ function aktuellerPunkt(){
 function kiBegruessung(){
   const p=aktuellerPunkt(),n=(PROFIL.benutzername||"").split(" ")[0];
   const offen=p.ids.find(id=>tz(id).s!==2),t=offen&&themaById(offen);
-  return `Hey ${n}! 👋\n\n**Wo wir stehen: Punkt ${p.nr} – ${p.titel}** (${p.kann} von ${p.ids.length} Themen sitzen)${S.ki&&S.ki.notiz?`\nZuletzt: ${S.ki.notiz}`:t?`\nAls Nächstes: ${t.t}`:""}\n\nBock auf **weiter**, **Fahrschule**, **Probeprüfung** oder **Code**?`;
+  return `Hey ${n}! 👋\n\n**Wo wir stehen: Punkt ${p.nr} – ${p.titel}** (${p.kann} von ${p.ids.length} Themen sitzen)${S.ki&&S.ki.notiz?`\nZuletzt: ${S.ki.notiz}`:t?`\nAls Nächstes: ${t.t}`:""}\n\nBock auf **weiter**, **Quick Check**, **Probeprüfung** oder **Code**?`;
 }
-const KI_MODI=[["weiter","▶︎ Weiter"],["lernen","📘 Lernen …"],["Fahrschule","🚗 Fahrschule"],["probe","📝 Probe …"],["code","💻 Code …"],["Schwächen","🎯 Schwächen"],["foto","📷 Alter Test"],["Pause","☕ Pause"]];
+const KI_MODI=[["weiter","▶︎ Weiter"],["lernen","📘 Lernen …"],["Quick Check","⚡ Quick Check"],["probe","📝 Probe …"],["code","💻 Code …"],["Schwächen","🎯 Schwächen"],["foto","📷 Alter Test"],["Pause","☕ Pause"]];
 function kiModus(m){
   if(m==="lernen"){sheet({titel:"Was willst du lernen?",html:`<section class="abschnitt"><div class="liste">${aktuellerPunkt().ids.map(id=>`<button class="zeile" data-kimsg="Lernen ${esc(themaById(id).t)}"><span class="txt"><b>${esc(themaById(id).t)}</b><small>${STATUS[tz(id).s]}</small></span>${IC.chev}</button>`).join("")}</div><p class="fuss">Themen aus deinem aktuellen Punkt.</p></section>
      <section class="abschnitt"><h2>Anderes Thema</h2><div class="liste"><div class="zeile"><select id="ki-th" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">Thema wählen …</option>${THEMEN.map(t=>`<option value="${esc(t.t)}">${esc(t.t)}</option>`).join("")}</select></div></div></section>`,
@@ -3159,15 +3299,6 @@ function katVerstehen(text){
 function katArtKnoepfe(id,ohne){
   return `<div class="kat-knoepfe">${Object.entries(KAT_ARTEN).filter(([a])=>a!==ohne).map(([a,l])=>`<button class="pille" data-kat="${a}|${id}">${l}</button>`).join("")}<button class="pille" data-thema="${id}">Thema öffnen ›</button></div>`;
 }
-function katAntwortHTML(id,art){
-  const t=themaById(id),k=KATALOG[id]||{};if(!t)return `<p>Dieses Thema gibt es nicht mehr.</p>`;
-  const [fr,an]=t.q.split("|");let inhalt="";
-  if(art==="was")inhalt=`<p>${esc(t.k)}</p><ul>${t.m.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  else if(art==="merke")inhalt=`<ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  else if(art==="pruefung")inhalt=`<p><b>${esc(fr)}</b></p><details><summary style="cursor:pointer;color:var(--blue)">Lösung zeigen</summary><p style="margin-top:6px">${esc(an||"")}</p></details>`;
-  else{const feld={einfach:"e",beispiel:"b",englisch:"en",merk:"x",fehler:"f"}[art];inhalt=k[feld]?`<p>${esc(k[feld])}</p>`:`<p>Dazu habe ich noch keinen Text. Hier die Erklärung:</p><p>${esc(t.k)}</p>`;}
-  return `<span class="leise klein">📘 ${esc(t.t)} · ${KAT_ARTEN[art]}</span>${inhalt}${katArtKnoepfe(id,art)}`;
-}
 function katExtraHTML(e){
   const t=e.thema&&themaById(e.thema);
   return `<span class="leise klein">💬 Antwort vom Owner${t?" · "+esc(t.t):""}</span><p><b>${esc(e.frage)}</b></p><div class="md">${md(e.antwort)}</div>${t?katArtKnoepfe(t.id,""):""}`;
@@ -3209,13 +3340,6 @@ async function frageAnOwner(idx){
     KAT.turns.push({role:"bot",html:`<p>📨 Danke! Deine Frage ist beim Owner. Du siehst die Antwort unter <b>„Meine Fragen“</b> – und danach findet sie jede Person hier im Katalog.</p>`});katZeigen();}
   catch(e){toast(/fragen_postfach|relation|schema/i.test(e.message||"")?"Das Postfach ist noch nicht eingerichtet (update-3.sql).":"Senden ging nicht: "+(e.message||"Fehler"));}
 }
-async function meineFragenSheet(){
-  sheet({titel:"Meine Fragen",html:`<div id="mf-liste"><div class="leer">Lädt …</div></div>`,nach:async()=>{
-    try{const l=await API.meineFragen();KAT.fragen=l;const el=$("#mf-liste");if(!el)return;
-      el.innerHTML=l.length?`<section class="abschnitt"><div class="liste">${l.map(f=>`<div class="zeile" style="align-items:flex-start"><span class="txt"><b>${esc(f.frage)}</b><small>${fmt(new Date(f.erstellt))} · ${f.status==="beantwortet"?'<span style="color:var(--green)">beantwortet</span>':f.status==="verworfen"?"nicht aufgenommen":"wartet auf den Owner"}</small>${f.antwort?`<div class="md" style="margin-top:6px">${md(f.antwort)}</div>`:""}</span></div>`).join("")}</div></section>`:`<div class="leer">Du hast noch keine Fragen geschickt.</div>`;}
-    catch(e){const el=$("#mf-liste");if(el)el.innerHTML=`<div class="hinweis orange">Das Postfach ist noch nicht eingerichtet.</div>`;}}});
-}
-
 /* ---------- Eigene KI (Claude, ChatGPT, Copilot) ---------- */
 function externAnleitung(){
   const p=PROFIL||{},n=(p.benutzername||"").split(" ")[0]||"ich",akt=aktuellerPunkt();
@@ -3223,19 +3347,19 @@ function externAnleitung(){
 
 Prüfungen: AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“ (90 min, 4 Aufgaben, 100 Punkte). AP2: Projektarbeit (50 %), GA1 „Planen eines Softwareproduktes“ (90 min), GA2 „Entwicklung und Umsetzung von Algorithmen“ (90 min), WiSo (60 min). IHK-Notenschlüssel: 100–92 = 1, 91–81 = 2, 80–67 = 3, 66–50 = 4, 49–30 = 5, unter 30 = 6.
 
-So redest du mit mir: locker und freundlich, du duzt mich. Deutsch ist nicht meine Muttersprache: einfaches Deutsch (B1), kurze Sätze, Fachwörter sofort erklären. Immer nur EINE Sache auf einmal. Keine Tabellen. Wenn ich „Pause“ schreibe: beruhigen, keine neuen Inhalte.
+So redest du mit mir: locker und freundlich, du duzt mich. Deutsch ist nicht meine Muttersprache: einfaches Deutsch (B1), kurze Sätze, Fachwörter sofort erklären. Erkläre ausführlich und verständlich, mit Beispiel und dem Warum. Immer nur EINE Sache auf einmal. Keine Tabellen. Wenn ich „Pause“ schreibe: beruhigen, keine neuen Inhalte.
 
 Modi (ich schreibe das Stichwort):
 - „weiter“: Lernmodus in kleinen Häppchen, nach jedem Häppchen genau EINE Frage.
 - „Lernen <Thema>“: dieses Thema so lernen.
-- „Fahrschule“: 10 schnelle Multiple-Choice-Fragen (A–D), eine nach der anderen, dann Punkte und Note.
+- „Quick Check“: 10 schnelle Multiple-Choice-Fragen (A–D), eine nach der anderen, dann Punkte und Note.
 - „Probe AP1“, „Probe GA1“, „Probe GA2“, „Probe WiSo“: Prüfung im IHK-Stil mit erfundener Firma, Aufgaben EINZELN, am Ende Punkte und Note.
 - „Code Java“, „Code Pseudocode“, „Code SQL“: Aufgabe, Lösung erst wenn ich Code schicke oder „Lösung“ schreibe, dann Code-Review.
 - „Schwächen“: gezielt meine schwächsten Themen üben.
 
 Regeln: Nie die Lösung vorwegnehmen. Bei Fehlern zuerst ein Tipp, erst beim zweiten Fehler auflösen. Fehler kurz erklären: WAS und WARUM. Wenn ich Fotos von alten Tests schicke: genau lesen, Fehler und Muster erkennen, neue Aufgaben im gleichen Stil erstellen (nie 1:1 kopieren). Ist etwas unlesbar, sag es.
 
-Starte jede Sitzung mit: „Wo wir stehen: Punkt ${akt.nr} (${akt.titel}). Bock auf weiter, Fahrschule, Probeprüfung oder Code?“
+Starte jede Sitzung mit: „Wo wir stehen: Punkt ${akt.nr} (${akt.titel}). Bock auf weiter, Quick Check, Probeprüfung oder Code?“
 
 Lernpfad: ${KI_PFAD.map((x,i)=>`${i+1}. ${x.titel}`).join(" · ")}
 
@@ -3308,7 +3432,7 @@ function claudeFragenPrompt(l){
 
 Regeln:
 - Einfaches Deutsch (Niveau B1), kurze Sätze, Fachwörter kurz erklären.
-- Pro Antwort höchstens 120 Wörter, gern mit einem kleinen Beispiel. Markdown erlaubt, keine Tabellen.
+- Ausführlich, aber verständlich (etwa 80–200 Wörter): erst kurz erklären, dann ein konkretes Beispiel, dann worauf man in der Prüfung achten muss. Markdown erlaubt, keine Tabellen.
 - Fachlich korrekt für die IHK-Prüfung.
 - Ordne jede Frage einem Thema zu (Themen-ID aus der Liste, sonst "").
 - Gib 3–6 Stichwörter, an denen man die Frage erkennt.
@@ -3362,11 +3486,589 @@ function ownerKatSheet(i){
      if(alt)e.katalogExtra[i]=n;else e.katalogExtra.push(n);entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
 }
 
+
+/* =====================================================================
+   SEITENLEISTE (Desktop) & ZUSATZ-SEITEN
+   ===================================================================== */
+const SEITEN_EXTRA_ALLE=[["notizbuch","Notizbuch","📓"],["plan","Lernplan","🗓"],["freunde","Freunde","👥"],["person","Mein Profil","🙂"]];
+const SEITEN_EXTRA={some:f=>SEITEN_EXTRA_ALLE.some(f),map:f=>SEITEN_EXTRA_ALLE.filter(x=>(x[0]!=="notizbuch"||FEAT("notizbuch"))&&(x[0]!=="freunde"||FEAT("freunde"))).map(f)};
+function seitenleisteHTML(tabs){
+  return `<aside class="seitenleiste" aria-label="Seitenmenü"><div class="marke"><img src="logo.png" alt="">${esc(CFG.APP_NAME)}</div>
+   ${tabs.map(([v,l,i])=>`<button data-tab="${v}" aria-selected="${v===TAB}">${i}<span>${l}</span></button>`).join("")}
+   <div class="trenner"></div>
+   ${SEITEN_EXTRA.map(([v,l,s])=>`<button data-seite="${v}" aria-selected="false"><span class="sym">${s}</span><span>${l}</span></button>`).join("")}
+   <button class="wer" data-seite="person">${avatarHTML(PROFIL,32)}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(PROFIL.benutzername)}</span></button></aside>`;
+}
+function zuSeite(v){TAB="mehr";STAPEL=[{v:"mehr"},{v,p:v==="person"?UID:undefined}];render();}
+
+/* =====================================================================
+   FACHRICHTUNG: APT-2-Themen nur für Anwendungsentwicklung
+   ===================================================================== */
+const NUR_AE=new Set(["zeiger","oop","vererbung","algo_sort","algo_such","datenstrukturen","klassendia","sequenz","zustand","vorgehen","architektur","patterns","api","git","ergosoft","secdev","normal","sql_join","sql_ddl","sql_datum","schaltalgebra"]);
+const istAE=p=>/anwendung/i.test((p||{}).beruf||"");
+function themaFuerMich(t){
+  if(!PROFIL||PROFIL.rolle!=="azubi")return true;
+  const fr=t.fr||(NUR_AE.has(t.id)?"AE":"");
+  if(fr==="AE")return istAE(PROFIL);
+  if(fr==="SI")return !istAE(PROFIL);
+  return true;
+}
+
+/* =====================================================================
+   AVATAR, XP, SERIE, ABZEICHEN
+   ===================================================================== */
+const AVATAR_EMOJIS=["🐧","🦊","🐼","🐨","🦉","🐸","🐙","🦄","🐱","🐶","🐯","🦁","🐻","🐰","🐵","🐳","🦋","🐝","🐢","🦖","🌵","🥑","🍀","⭐"];
+function avatarFarbe(p){return (p&&p.avatar&&p.avatar.farbe)||farbe((p&&p.id)||"x");}
+function avatarHTML(p,gr=36){
+  const a=(p&&p.avatar)||{},st=`width:${gr}px;height:${gr}px;font-size:${Math.round(gr*(a.emoji?0.55:0.4))}px;background:${avatarFarbe(p)}`;
+  if(a.foto)return `<span class="avatar" style="${st};overflow:hidden"><img src="${esc(a.foto)}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`;
+  return `<span class="avatar" style="${st}">${a.emoji?esc(a.emoji):esc(initialen((p&&p.benutzername)||"?"))}</span>`;
+}
+function aktivTag(){const h=iso(heute());S.tage=S.tage||[];if(S.tage[S.tage.length-1]!==h){S.tage.push(h);S.tage=S.tage.slice(-400);}}
+function serieVon(tage){
+  const s=new Set(tage||[]);let d=heute();if(!s.has(iso(d)))d=new Date(d.getTime()-tagMs);
+  let n=0;while(s.has(iso(d))){n++;d=new Date(d.getTime()-tagMs);}return n;
+}
+function xpBerechnen(){
+  const wdh=Object.values(S.wdh||{}).reduce((a,w)=>a+(w.n||0),0),richtig=Object.values(S.lern||{}).reduce((a,l)=>a+(l.r||0),0);
+  const quick=(S.fahr||[]).reduce((a,r)=>a+(r.richtig||0),0),kann=Object.values(S.topics||{}).filter(t=>t.s===2).length;
+  const min=Object.values(S.zeit||{}).reduce((a,m)=>a+m,0);
+  return wdh*10+richtig*2+quick*5+(S.probe||[]).length*20+kann*15+Math.floor(min/5);
+}
+const ABZEICHEN=[
+ ["serie3","Funke","🔥","3 Tage am Stück gelernt",f=>[f.serie||0,3]],
+ ["serie7","Flamme","🔥","7 Tage am Stück gelernt",f=>[f.serie||0,7]],
+ ["serie30","Feuerwerk","🎆","30 Tage am Stück gelernt",f=>[f.serie||0,30]],
+ ["themen10","Durchstarter","📘","10 Themen auf „Kann ich“",f=>[f.kann||0,10]],
+ ["themen50","Wissensprofi","🧠","50 Themen auf „Kann ich“",f=>[f.kann||0,50]],
+ ["wdh25","Wiederholer","🔁","25-mal ein Thema gelernt",f=>[f.wdh||0,25]],
+ ["quick5","Blitzmerker","⚡","5 Quick Checks gemacht",f=>[f.quickN||0,5]],
+ ["quick10","Volltreffer","🎯","Ein Quick Check mit 10 von 10",f=>[f.quickBest||0,10]],
+ ["probe1","Erste Probe","📝","Eine Probeklausur geschrieben",f=>[Number(f.probe)||0,1]],
+ ["probe81","Prüfungsreif","🎓","Probeklausur mit Note 2 oder besser",f=>[f.probeBest||0,81]],
+ ["zeit10","Fleißig","⏱","10 Stunden Lernzeit",f=>[Math.floor((f.lernMin||0)/60),10]],
+ ["xp1000","Tausender","⭐","1.000 XP gesammelt",f=>[f.xp||0,1000]]
+];
+const abzeichenVon=f=>ABZEICHEN.map(([id,t,s,b,fn])=>{const [w,z]=fn(f||{});return {id,t,s,b,w:Math.min(w,z),z,hat:w>=z};});
+
+/* =====================================================================
+   PROFIL-SEITE (eigene und fremde) & FREUNDE
+   ===================================================================== */
+const folgtIch=id=>(D.folgen||[]).some(x=>x.von===UID&&x.an===id);
+function seitePerson(id){
+  id=id||UID;const p=profilVon(id)||(id===UID?PROFIL:null);if(!p)return {titel:"Profil",html:`<div class="leer">Dieses Profil gibt es nicht mehr.</div>`};
+  const ich=id===UID,f=ich?{...zusammenfassung()}:(D.fortschritt[id]||{}),ab=abzeichenVon(f);
+  const folge=(D.folgen||[]).filter(x=>x.von===id).length,fans=(D.folgen||[]).filter(x=>x.an===id).length;
+  const dabei=p.erstellt?new Date(p.erstellt).toLocaleDateString("de-DE",{month:"long",year:"numeric"}):"";
+  const a=p.avatar||{},k=(f.t1?f.t1.k:0)+(f.t2?f.t2.k:0);
+  return {titel:"Profil",html:`
+   <div class="profil-kopf" style="background:${avatarFarbe(p)}"><div class="gross-avatar">${a.foto?`<img src="${esc(a.foto)}" alt="">`:a.emoji?esc(a.emoji):`<span style="font-size:52px;color:var(--onaccent);font-weight:700">${esc(initialen(p.benutzername))}</span>`}</div>${ich?`<button class="stift" id="pf-edit" aria-label="Profilbild ändern">✎</button>`:""}</div>
+   <div class="profil-name">${esc(p.benutzername)}</div>
+   <div class="profil-sub">@${esc(slug(p.benutzername))}${dabei?` · dabei seit ${esc(dabei)}`:""}<br>${esc(p.beruf||"")}${p.lehrjahr?` · ${esc(p.lehrjahr)}. Lehrjahr`:""}${p.rolle!=="azubi"?" · "+rolleName(p.rolle):""}</div>
+   <div class="profil-zahlen"><button data-freunde="folge|${esc(id)}"><b>${folge}</b><small>Folge ich</small></button><button data-freunde="fans|${esc(id)}"><b>${fans}</b><small>Follower</small></button><button data-abz="1"><b>${ab.filter(x=>x.hat).length}</b><small>Abzeichen</small></button></div>
+   <div class="knoepfe">${ich?`<button class="knopf grau" data-push="profil">Einstellungen</button><button class="knopf" data-freunde="finden|">👥 Freunde finden</button>`
+     :`<button class="knopf ${folgtIch(id)?"grau":""}" data-folgen="${esc(id)}">${folgtIch(id)?"✓ Folge ich":"＋ Folgen"}</button><button class="knopf grau" data-kudos="${esc(id)}">👏 Anfeuern</button>`}</div>
+   <section class="abschnitt" style="margin-bottom:8px"><h2>Überblick</h2></section>
+   <div class="statgitter">
+    <div class="karte"><span class="sym">🔥</span><span><b>${f.serie||0}</b><small>Tage-Serie</small></span></div>
+    <div class="karte"><span class="sym">⚡</span><span><b>${(f.xp||0).toLocaleString("de-DE")}</b><small>Gesamt-XP</small></span></div>
+    <div class="karte"><span class="sym">📘</span><span><b>${k}</b><small>Themen sicher</small></span></div>
+    <div class="karte"><span class="sym">📝</span><span><b>${Number(f.probe)||0}</b><small>Probeklausuren${f.probeAvg!=null?` · Ø ${f.probeAvg} %`:""}</small></span></div>
+    <div class="karte"><span class="sym">🎯</span><span><b>${f.quickN||0}</b><small>Quick Checks</small></span></div>
+    <div class="karte"><span class="sym">⏱</span><span><b>${(Math.round((f.lernMin||0)/6)/10).toLocaleString("de-DE")} h</b><small>Lernzeit</small></span></div>
+   </div>
+   <section class="abschnitt" id="abz"><h2>Abzeichen</h2><div class="liste">${ab.map(x=>`<div class="abzeichen ${x.hat?"hat":""}"><span class="sym">${x.s}</span><span class="txt"><b>${esc(x.t)}</b> <small class="leise">${esc(x.b)}</small><div class="balken"><i style="width:${Math.round(x.w/x.z*100)}%"></i></div></span><span class="leise klein">${x.hat?"✓":`${x.w}/${x.z}`}</span></div>`).join("")}</div></section>
+   <section class="abschnitt"><h2>Prüfungen</h2><div class="liste"><div class="zeile"><span class="txt">APT 1</span><span class="wert">${p.apt1?`${fmt(datum(p.apt1))}${tageBis(p.apt1)>0?` · noch ${tageBis(p.apt1)} T.`:" ✓"}`:"–"}</span></div><div class="zeile"><span class="txt">APT 2</span><span class="wert">${p.apt2?`${fmt(datum(p.apt2))}${tageBis(p.apt2)>0?` · noch ${tageBis(p.apt2)} T.`:" ✓"}`:"–"}</span></div></div></section>`,
+   nach:()=>{const e=$("#pf-edit");if(e)e.onclick=avatarSheet;}};
+}
+let FR={tab:"finden",wer:null,q:""};
+function seiteFreunde(){
+  const wer=FR.wer||UID,frei=D.profile.filter(p=>p.status==="freigegeben");
+  let l;if(FR.tab==="folge")l=frei.filter(p=>(D.folgen||[]).some(x=>x.von===wer&&x.an===p.id));
+  else if(FR.tab==="fans")l=frei.filter(p=>(D.folgen||[]).some(x=>x.an===wer&&x.von===p.id));
+  else l=frei.filter(p=>p.id!==UID&&(!FR.q||katNorm(p.benutzername).includes(katNorm(FR.q))));
+  const zeile=p=>{const f=p.id===UID?zusammenfassung():(D.fortschritt[p.id]||{});return `<div class="zeile" style="min-height:62px">${avatarHTML(p,42)}<button class="txt" data-person="${esc(p.id)}" style="background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer"><b>${esc(p.benutzername)}${p.id===UID?" (du)":""}</b><small>⚡ ${(f.xp||0).toLocaleString("de-DE")} XP · 🔥 ${f.serie||0} Tage · ${esc(p.beruf||"")}</small></button>${p.id===UID?"":`<button class="pille" data-folgen="${esc(p.id)}" style="flex:none;${folgtIch(p.id)?"":"background:var(--blue);color:var(--onaccent)"}">${folgtIch(p.id)?"✓ Folge ich":"＋ Folgen"}</button>`}</div>`;};
+  return {titel:"Freunde",unter:wer===UID?"Folge anderen aus deinem Team und schau dir ihre Profile an.":`Freunde von ${esc(nameVon(wer))}`,html:`
+   <div class="segment" role="group" aria-label="Liste">${[["folge","Folge ich"],["fans","Follower"],["finden","Finden"]].map(([v,t])=>`<button data-frtab="${v}" aria-pressed="${FR.tab===v}">${t}</button>`).join("")}</div>
+   ${FR.tab==="finden"?`<section class="abschnitt"><div class="liste"><div class="zeile"><input type="search" id="fr-q" placeholder="Name suchen" value="${esc(FR.q)}" aria-label="Name suchen"></div></div></section>`:""}
+   <section class="abschnitt"><div class="liste">${l.length?l.map(zeile).join(""):`<div class="leer">${FR.tab==="folge"?"Noch niemand. Tippe auf „Finden“.":FR.tab==="fans"?"Noch keine Follower.":"Niemand gefunden."}</div>`}</div></section>`,
+   nach:()=>{const q=$("#fr-q");if(q)q.oninput=e=>{FR.q=e.target.value;clearTimeout(FR.t);FR.t=setTimeout(()=>{render(true);const n=$("#fr-q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},250);};}};
+}
+async function folgenUmschalten(id){
+  const ja=!folgtIch(id);
+  try{await API.folgenSetzen(id,ja);D.folgen=ja?[...(D.folgen||[]),{von:UID,an:id}]:(D.folgen||[]).filter(x=>!(x.von===UID&&x.an===id));render(true);toast(ja?`Du folgst jetzt ${nameVon(id)} ✓`:"Nicht mehr gefolgt");}
+  catch(e){toast(/folgen|relation|schema/i.test(e.message||"")?"Freunde sind noch nicht eingerichtet (update-4.sql).":e.message);}
+}
+function avatarSheet(){
+  const a={...(PROFIL.avatar||{})};
+  const male=()=>{const v=$("#av-vorschau");if(v)v.innerHTML=avatarHTML({...PROFIL,avatar:a},96);
+    document.querySelectorAll("[data-avemo]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.avemo===a.emoji&&!a.foto));
+    document.querySelectorAll("[data-avfarbe]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.avfarbe===a.farbe));};
+  sheet({titel:"Profilbild",fertigLabel:"Sichern",html:`<div style="display:grid;place-items:center;margin:6px 0 16px" id="av-vorschau"></div>
+   <section class="abschnitt" style="margin-bottom:8px"><h2>Tier oder Symbol</h2></section><div class="emoji-wahl">${AVATAR_EMOJIS.map(e=>`<button data-avemo="${e}" aria-label="${e}">${e}</button>`).join("")}</div>
+   <section class="abschnitt" style="margin-bottom:8px"><h2>Hintergrund</h2></section><div class="farb-wahl">${FARBEN.map(c=>`<button data-avfarbe="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join("")}</div>
+   <section class="abschnitt"><div class="liste"><button class="zeile blau" id="av-foto"><span class="txt">📷 Eigenes Foto wählen</span></button>${a.foto?`<button class="zeile rot" id="av-weg"><span class="txt">Foto entfernen</span></button>`:""}</div><input type="file" id="av-datei" accept="image/*" hidden></section>`,
+   nach:()=>{male();
+     document.querySelectorAll("[data-avemo]").forEach(b=>b.onclick=()=>{a.emoji=b.dataset.avemo;delete a.foto;male();});
+     document.querySelectorAll("[data-avfarbe]").forEach(b=>b.onclick=()=>{a.farbe=b.dataset.avfarbe;male();});
+     $("#av-foto").onclick=()=>$("#av-datei").click();const w=$("#av-weg");if(w)w.onclick=()=>{delete a.foto;male();};
+     $("#av-datei").onchange=async e=>{const d=e.target.files[0];if(!d)return;try{a.foto=await bildKlein(d,220,.8);male();}catch(x){toast(x.message);}};},
+   fertig:async()=>{try{await API.profilAendern({avatar:a});PROFIL.avatar=a;const ich=profilVon(UID);if(ich)ich.avatar=a;shell();render(true);toast("Profilbild gesichert");}
+     catch(e){toast(/avatar|column|schema/i.test(e.message||"")?"Profilbilder sind noch nicht eingerichtet (update-4.sql).":e.message);return false;}}});
+}
+async function bildKlein(datei,max,q){
+  if(!/^image\//.test(datei.type))throw new Error("Bitte ein Bild wählen.");
+  const url=URL.createObjectURL(datei);
+  const img=await new Promise((r,f)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>f(new Error("Bild konnte nicht geöffnet werden."));i.src=url;});
+  const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+  c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  return c.toDataURL("image/jpeg",q);
+}
+
+/* =====================================================================
+   KATALOG: ausführliche Antworten, Fragen- und Schwächen-Listen
+   ===================================================================== */
+const ersterSatz=t=>{const m=String(t||"").match(/^.*?[.!?](\s|$)/);return m?m[0].trim():String(t||"");};
+function katBlock(titel,inhalt){return inhalt?`<p style="margin:12px 0 4px"><b>${titel}</b></p>${inhalt}`:"";}
+const katListe=l=>`<ul>${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+function katAntwortHTML(id,art){
+  const t=themaById(id),k=KATALOG[id]||{};if(!t)return `<p>Dieses Thema gibt es nicht mehr.</p>`;
+  const [fr,an]=t.q.split("|"),P_=x=>x?`<p>${esc(x)}</p>`:"";let inhalt="";
+  if(art==="was")inhalt=P_(t.k)+katBlock("Das Wichtigste:",katListe(t.m))+katBlock("Beispiel:",P_(k.b))+katBlock("So merkst du es dir:",P_(k.x));
+  else if(art==="einfach")inhalt=P_(k.e||t.k)+katBlock("Beispiel aus der Praxis:",P_(k.b))+katBlock("In einem Satz:",P_(t.m[0]))+katBlock("Merkhilfe:",P_(k.x));
+  else if(art==="beispiel")inhalt=P_(k.b)+katBlock("Kurz zur Erinnerung:",P_(ersterSatz(t.k)))+katBlock("Darauf kommt es an:",katListe(t.m.slice(0,3)));
+  else if(art==="englisch")inhalt=P_(k.en)+katBlock("Auf Deutsch kurz:",P_(k.e?ersterSatz(k.e):ersterSatz(t.k)))+katBlock("Tipp:",`<p>In der Prüfung kommen englische Texte oft als Datenblatt oder Anleitung. Merke dir die Fachwörter aus dem englischen Text oben.</p>`);
+  else if(art==="merk")inhalt=P_(k.x)+katBlock("Das gehört dazu:",katListe(t.m));
+  else if(art==="fehler")inhalt=P_(k.f)+katBlock("So machst du es richtig:",katListe(t.m.slice(0,4)))+katBlock("Merkhilfe:",P_(k.x));
+  else if(art==="merke")inhalt=katListe(t.m)+katBlock("Kurz erklärt:",P_(ersterSatz(t.k)));
+  else if(art==="pruefung")inhalt=`<p><b>${esc(fr)}</b></p><p class="leise klein">Überlege zuerst selbst. Schreib dir Stichpunkte auf. Dann klapp die Lösung auf.</p>${k.x?`<details><summary style="cursor:pointer;color:var(--blue)">💡 Tipp anzeigen</summary><p style="margin-top:6px">${esc(k.x)}</p></details>`:""}<details><summary style="cursor:pointer;color:var(--blue)">✅ Lösung zeigen</summary><p style="margin-top:6px">${esc(an||"")}</p>${k.f?`<p class="leise klein" style="margin-top:6px">Achtung, typischer Fehler: ${esc(k.f)}</p>`:""}</details>`;
+  else inhalt=P_(t.k);
+  return `<span class="leise klein">📘 ${esc(t.t)} · ${KAT_ARTEN[art]}</span>${inhalt}${katArtKnoepfe(id,art)}`;
+}
+let KF={filter:"alle",q:""};
+function seiteKatFragen(){
+  const q=katNorm(KF.q),passt=t=>(KF.filter==="alle"||(KF.filter==="plan"?imPlan(t.id):hat(t,KF.filter)))&&(!q||katNorm(t.t+" "+t.q).includes(q));
+  const gr=Object.entries(BEREICHE).map(([b,n])=>{const l=THEMEN.filter(t=>t.b===b&&passt(t));return l.length?`<section class="abschnitt"><h2>${esc(n)} (${l.length})</h2><div class="liste">${l.map(t=>`<button class="zeile" data-kat="pruefung|${t.id}"><span class="txt"><b style="font-weight:500">${esc(t.q.split("|")[0])}</b><small>${esc(t.t)} · ${pruefName(t.p)}</small></span>${IC.chev}</button>`).join("")}</div></section>`:"";}).join("");
+  return {titel:"Prüfungsfragen",unter:"Wähle eine Frage aus. Du bekommst Tipp und Lösung zum Aufklappen.",html:`
+   <div class="segment" role="group" aria-label="Filter">${[["alle","Alle"],["T1","APT 1"],["T2","APT 2"],["plan","Mein Plan"]].map(([v,l])=>`<button data-kff="${v}" aria-pressed="${KF.filter===v}">${l}</button>`).join("")}</div>
+   <section class="abschnitt"><div class="liste"><div class="zeile"><input type="search" id="kf-q" placeholder="Suchen, z. B. Subnetz" value="${esc(KF.q)}" aria-label="Fragen durchsuchen"></div></div></section>
+   <div class="zwei-spalten">${gr||`<div class="leer">Keine Frage gefunden.</div>`}</div>`,
+   nach:()=>{$("#kf-q").oninput=e=>{KF.q=e.target.value;clearTimeout(KF.t);KF.t=setTimeout(()=>{render(true);const n=$("#kf-q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},250);};}};
+}
+function seiteKatSchwach(){
+  const l=THEMEN.map(t=>{const z=lz(t.id),s=tz(t.id).s;return {t,z,s,p:(s===3?6:0)+z.f*2+z.v*2-z.r};}).filter(x=>x.s===3||x.z.f>0||x.z.v>0).sort((a,b)=>b.p-a.p);
+  return {titel:"Meine Schwächen",unter:"Diese Themen machen dir gerade Probleme. Wähle selbst, wie du sie üben willst.",html:l.length?`<div class="zwei-spalten">${l.map(x=>`<section class="abschnitt"><div class="liste"><button class="zeile" data-thema="${x.t.id}"><span class="txt"><b>${esc(x.t.t)}</b><small>${[x.s===3?"als schwierig markiert":"",x.z.f?`${x.z.f}× falsch`:"",x.z.v?`${x.z.v}× verwirrt`:"",x.z.r?`${x.z.r}× richtig`:""].filter(Boolean).join(" · ")}${x.z.fehler.length?`<br>Zuletzt: ${esc(x.z.fehler[x.z.fehler.length-1])}`:""}</small></span>${IC.chev}</button>
+     <div class="zeile" style="flex-wrap:wrap;gap:6px;padding:8px 12px">${[["einfach","Einfacher erklärt"],["fehler","Typische Fehler"],["beispiel","Beispiele"],["pruefung","Prüfungsfrage"]].map(([a,n])=>`<button class="pille" style="margin:0" data-kat="${a}|${x.t.id}">${n}</button>`).join("")}</div></div></section>`).join("")}</div>`
+    :`<div class="leer">Noch keine Schwächen bekannt 👍<br>Mach einen Quick Check oder Karteikarten – dann merkt sich die App, was dir schwerfällt.</div><div class="knoepfe"><button class="knopf" data-katq="quick">⚡ Quick Check starten</button></div>`};
+}
+async function meineFragenSheet(){
+  sheet({titel:"Meine Fragen",html:`<div class="hinweis blau">Der Katalog kennt deine Frage nicht? Schreib sie hier auf. Der <b>Owner</b> beantwortet sie und nimmt sie in den Katalog auf – dann bekommt jede Person die Antwort.</div>
+   <section class="abschnitt"><h2>Neue Frage stellen</h2><div class="liste"><div class="zeilen-block"><textarea id="mf-neu" maxlength="1000" placeholder="z. B. Was ist der Unterschied zwischen TCP und UDP?"></textarea></div><button class="zeile blau" id="mf-senden"><span class="txt">📨 An den Owner schicken</span></button></div></section>
+   <section class="abschnitt"><h2>Bisher gestellt</h2><div id="mf-liste"><div class="leer">Lädt …</div></div></section>`,nach:async()=>{
+    const laden=async()=>{try{const l=await API.meineFragen();KAT.fragen=l;const el=$("#mf-liste");if(!el)return;
+      el.innerHTML=l.length?`<div class="liste">${l.map(f=>`<div class="zeile" style="align-items:flex-start;padding-top:10px;padding-bottom:10px"><span class="txt"><b>${esc(f.frage)}</b><small>${fmt(new Date(f.erstellt))} · ${f.status==="beantwortet"?'<span style="color:var(--green)">beantwortet</span>':f.status==="verworfen"?"nicht aufgenommen":"wartet auf den Owner"}</small>${f.antwort?`<div class="md" style="margin-top:6px">${md(f.antwort)}</div>`:""}</span></div>`).join("")}</div>`:`<div class="leer">Du hast noch keine Fragen geschickt.</div>`;}
+      catch(e){const el=$("#mf-liste");if(el)el.innerHTML=`<div class="hinweis orange">Das Postfach ist noch nicht eingerichtet (update-3.sql).</div>`;}};
+    $("#mf-senden").onclick=async()=>{const t=$("#mf-neu").value.trim();if(!t){toast("Bitte zuerst eine Frage schreiben.");return;}
+      const r=katVerstehen(t);try{await API.frageSenden({frage:t.slice(0,1000),thema:(r.ids&&r.ids[0])||r.id||null});$("#mf-neu").value="";toast("Frage ist beim Owner ✓");if(istAdmin()){try{D.fragen=await API.alleFragen();tabbarBadges();}catch(x){}}laden();}
+      catch(e){toast(/fragen_postfach|relation|schema/i.test(e.message||"")?"Das Postfach ist noch nicht eingerichtet (update-3.sql).":"Senden ging nicht: "+(e.message||"Fehler"));}};
+    laden();}});
+}
+
+/* =====================================================================
+   PROBEKLAUSUR OHNE LIVE-KI: Generator mit neuen Zahlen & Formulierungen
+   ===================================================================== */
+const FIRMEN=[["NordByte IT-Systemhaus GmbH","ein IT-Systemhaus mit 45 Mitarbeitenden"],["Kaiser & Söhne Logistik KG","eine Spedition mit 120 Mitarbeitenden"],["GrünRaum Gartenbau GmbH","ein Gartenbaubetrieb mit drei Filialen"],["MediPlus Praxisverbund","ein Verbund aus fünf Arztpraxen"],["Stadtwerke Talheim","ein kommunaler Energieversorger"],["BauFix Handels-AG","ein Baumarkt-Händler mit Online-Shop"],["Bohne & Blatt Café GmbH","eine Café-Kette mit zwölf Standorten"],["LernWerk Bildungszentrum e. V.","ein Bildungsträger mit Schulungsräumen"],["Sonnweg Solartechnik GmbH","ein Hersteller von Solaranlagen"],["Hafenblick Hotel KG","ein Hotel mit 80 Zimmern"]];
+const SITUATION={T1:"Die Firma modernisiert ihre Arbeitsplätze und das Netzwerk. Sie unterstützen das IT-Team bei Planung, Beschaffung und Einrichtung.",
+ plan:"Die Firma lässt eine neue Software entwickeln. Sie arbeiten im Projektteam bei Planung und Modellierung mit.",
+ algo:"Sie entwickeln Teile einer neuen Anwendung für die Firma: Datenbank, Algorithmen und Tests.",
+ wiso:"Es geht um Ihre Ausbildung, Ihre Rechte und Pflichten und um Ihren Ausbildungsbetrieb.",
+ schwach:"Diese Klausur übt gezielt Ihre schwächsten Themen."};
+const zz=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const wahl=l=>l[Math.floor(Math.random()*l.length)];
+const misch=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]];}return l;};
+const de=(x,d=2)=>Number(x).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+const r2=x=>Math.round(x*100)/100;
+const bin8=()=>Array.from({length:8},()=>Math.random()<.5?"0":"1").join("");
+/* Jede Vorlage liefert: frage, ergebnis (Zahl) oder text (erwartete Zeichenkette), einheit, loesung (Rechenweg) */
+const RECHNEN=[
+ {th:"strom",f:F=>{const ma=wahl([250,280,300,325,350,400]),v=230,mehr=wahl([20,25,30,40]),n=zz(10,40),tage=wahl([200,220,230,250]),h=8,ct=wahl([26,27,28,30,32]);
+   const pn=ma/1000*v,pa=pn*(1+mehr/100),d=(pa-pn)*n,kwh=d/1000*tage*h,e=kwh*ct/100;
+   return {frage:`Die ${F} ersetzt ${n} alte PCs. Ein neuer PC nimmt im Betrieb **${ma} mA** bei **${v} V** auf. Die alten PCs brauchen **${mehr} % mehr** Leistung. Die PCs laufen an ${tage} Tagen je ${h} Stunden. 1 kWh kostet ${ct} Cent.\n\nBerechnen Sie die **jährliche Ersparnis in Euro**. Schreiben Sie den Rechenweg auf.`,
+   ergebnis:r2(e),einheit:"€",loesung:`1. Strom umrechnen: ${ma} mA = ${de(ma/1000,3)} A\n2. Leistung neu: P = U × I = ${v} V × ${de(ma/1000,3)} A = ${de(pn)} W\n3. Leistung alt: ${de(pn)} W × ${de(1+mehr/100)} = ${de(pa)} W\n4. Differenz pro PC: ${de(pa-pn)} W, für ${n} PCs: ${de(d)} W = ${de(d/1000,4)} kW\n5. Betriebsstunden: ${tage} × ${h} h = ${tage*h} h → ${de(kwh)} kWh\n6. Kosten: ${de(kwh)} kWh × ${de(ct/100)} € = **${de(e)} €** Ersparnis pro Jahr`};}},
+ {th:"einheiten",f:F=>{const n=zz(2,6),kib=wahl([32,48,64,96]),bps=wahl([1,2]),h=wahl([8,10,12,24]);const g=n*bps*h*3600*kib/1024/1024;
+   return {frage:`Die ${F} installiert **${n} Überwachungskameras**. Jede Kamera speichert **${bps} Bild${bps>1?"er":""} pro Sekunde**. Ein Bild ist **${kib} KiB** groß. Die Kameras laufen **${h} Stunden** am Tag.\n\nWie viel Speicher brauchen alle Kameras zusammen **pro Tag in GiB**? (2 Nachkommastellen)`,
+   ergebnis:r2(g),einheit:"GiB",loesung:`1. Sekunden pro Tag: ${h} h × 3600 s = ${h*3600} s\n2. Bilder pro Kamera: ${h*3600} × ${bps} = ${h*3600*bps}\n3. Alle Kameras: × ${n} = ${n*bps*h*3600} Bilder\n4. Speicher: × ${kib} KiB = ${(n*bps*h*3600*kib).toLocaleString("de-DE")} KiB\n5. In GiB: ÷ 1024 ÷ 1024 = **${de(g)} GiB**\n\nAchtung: KiB sind schon Byte – nicht durch 8 teilen!`};}},
+ {th:"einheiten",f:F=>{const [b,h]=wahl([[1920,1080],[1280,1024],[2560,1440],[3840,2160]]),t=wahl([24,32]);const m=b*h*t/8/1024/1024;
+   return {frage:`Für die Website der ${F} sollen Fotos ohne Komprimierung gespeichert werden. Ein Bild hat **${b} × ${h} Pixel** und eine Farbtiefe von **${t} Bit**.\n\nWie groß ist ein Bild in **MiB**? (2 Nachkommastellen)`,
+   ergebnis:r2(m),einheit:"MiB",loesung:`1. Pixel: ${b} × ${h} = ${(b*h).toLocaleString("de-DE")}\n2. Bit: × ${t} = ${(b*h*t).toLocaleString("de-DE")} Bit\n3. Byte: ÷ 8 = ${(b*h*t/8).toLocaleString("de-DE")} Byte\n4. MiB: ÷ 1024 ÷ 1024 = **${de(m)} MiB**`};}},
+ {th:"uebertragung",f:F=>{const gb=wahl([2,4,5,8,10,20]),r=wahl([50,100,250,500]);const s=gb*8000/r;
+   return {frage:`Ein Backup der ${F} ist **${gb} GB** groß. Es soll über eine Leitung mit **${r} Mbit/s** übertragen werden.\n\nWie viele **Sekunden** dauert die Übertragung mindestens? (1 GB = 1000 MB)`,
+   ergebnis:r2(s),einheit:"s",loesung:`1. Datenmenge in Mbit: ${gb} GB × 1000 × 8 = ${(gb*8000).toLocaleString("de-DE")} Mbit\n2. Zeit: ${(gb*8000).toLocaleString("de-DE")} Mbit ÷ ${r} Mbit/s = **${de(s,s%1?2:0)} s** (≈ ${de(s/60,1)} min)\n\nWichtig: Byte → Bit mal 8!`};}},
+ {th:"ipv4",f:F=>{const abt=zz(3,8),bits=Math.ceil(Math.log2(abt)),pre=24+bits,hosts=2**(8-bits)-2,x=zz(1,250),schritt=2**(8-bits);
+   return {frage:`Die ${F} hat das Netz **192.168.${x}.0/24**. Es soll in Subnetze für **${abt} Abteilungen** aufgeteilt werden (gleich groß, so viele Hosts wie möglich).\n\nWie viele **nutzbare Host-Adressen** hat jedes Subnetz?`,
+   ergebnis:hosts,einheit:"Hosts",loesung:`1. ${abt} Subnetze brauchen ${bits} Bit (2^${bits} = ${2**bits} ≥ ${abt})\n2. Neue Präfixlänge: /24 + ${bits} = **/${pre}**\n3. Host-Bits: 32 − ${pre} = ${8-bits}\n4. Hosts: 2^${8-bits} − 2 = **${hosts}** (minus Netz- und Broadcast-Adresse)\n5. Erstes Subnetz: 192.168.${x}.0 bis 192.168.${x}.${schritt-1}, nächstes beginnt bei .${schritt}`};}},
+ {th:"raid",f:F=>{const n=zz(3,6),tb=wahl([1,2,4,8]);
+   return {frage:`Im Server der ${F} werden **${n} Festplatten mit je ${tb} TB** als **RAID 5** verbunden.\n\nWie viel Speicher ist **nutzbar** (in TB)? Begründen Sie kurz.`,ergebnis:(n-1)*tb,einheit:"TB",
+   loesung:`Bei RAID 5 geht die Kapazität einer Platte für die Parität verloren.\nNutzbar: (n − 1) × Größe = (${n} − 1) × ${tb} TB = **${(n-1)*tb} TB**\nEine Platte darf ausfallen.`};}},
+ {th:"raid",f:F=>{const a=bin8(),b=bin8();const p=[...a].map((c,i)=>c===b[i]?"0":"1").join("");
+   return {frage:`Ein RAID-5-System der ${F} speichert auf Platte 1 das Byte **${a}** und auf Platte 2 das Byte **${b}**.\n\nBerechnen Sie das **Paritäts-Byte** für Platte 3 (XOR).`,text:p,einheit:"",
+   loesung:`XOR Stelle für Stelle: gleich = 0, verschieden = 1\n\n  ${a}\n⊕ ${b}\n= **${p}**`};}},
+ {th:"angebot",f:F=>{const lp=wahl([489,599,749,899,1199]),m=zz(5,30),ra=wahl([5,8,10,12,15]),sk=wahl([2,3]),vs=wahl([25,49,59,89]);
+   const z=lp*m*(1-ra/100),b=z*(1-sk/100),e=b+vs;
+   return {frage:`Die ${F} kauft **${m} Notebooks** zum Listenpreis von **${de(lp)} €** pro Stück. Der Händler gibt **${ra} % Rabatt** und **${sk} % Skonto**. Für den Versand berechnet er pauschal **${de(vs)} €**.\n\nBerechnen Sie den **Bezugspreis** für alle Geräte.`,
+   ergebnis:r2(e),einheit:"€",loesung:`1. Listenpreis gesamt: ${m} × ${de(lp)} € = ${de(lp*m)} €\n2. − ${ra} % Rabatt = ${de(z)} € (Zieleinkaufspreis)\n3. − ${sk} % Skonto = ${de(b)} € (Bareinkaufspreis)\n4. + Versand ${de(vs)} € = **${de(e)} €** (Bezugspreis)`};}},
+ {th:"kosten",f:F=>{const an=wahl([590,690,790,890]),sw=wahl([8000,10000,12000]),fa=wahl([1500,2000,3000]),psw=wahl([0.03,0.04,0.05]),pfa=wahl([0.15,0.18,0.2]),wa=wahl([50,70,90]);
+   const k=an+sw*psw+fa*pfa+wa;
+   return {frage:`Die ${F} plant einen neuen Drucker. Kaufpreis **${de(an)} €**, pro Jahr **${sw.toLocaleString("de-DE")} S/W-Seiten** (je ${de(psw,2)} €) und **${fa.toLocaleString("de-DE")} Farbseiten** (je ${de(pfa,2)} €). Die Wartung kostet **${de(wa)} € pro Jahr**.\n\nBerechnen Sie die **Gesamtkosten im ersten Jahr**.`,
+   ergebnis:r2(k),einheit:"€",loesung:`Kaufpreis ${de(an)} €\n+ S/W: ${sw.toLocaleString("de-DE")} × ${de(psw)} € = ${de(sw*psw)} €\n+ Farbe: ${fa.toLocaleString("de-DE")} × ${de(pfa)} € = ${de(fa*pfa)} €\n+ Wartung ${de(wa)} €\n= **${de(k)} €**`};}},
+ {th:"support",f:F=>{const anr=wahl([300,450,600,800]),min=wahl([4,5,6,8]),ct=wahl([45,60,75,90]),gr=wahl([99,149,199]);const k=gr+anr*min*ct/100;
+   return {frage:`Die ${F} lagert ihre Hotline aus. Der Dienstleister verlangt **${de(gr)} € Grundgebühr pro Monat** und **${ct} Cent pro Minute**. Pro Monat gibt es ca. **${anr} Anrufe**, ein Anruf dauert im Schnitt **${min} Minuten**.\n\nBerechnen Sie die **monatlichen Kosten**.`,
+   ergebnis:r2(k),einheit:"€",loesung:`1. Minuten: ${anr} × ${min} = ${anr*min} min\n2. Minutenkosten: ${anr*min} × ${de(ct/100)} € = ${de(anr*min*ct/100)} €\n3. + Grundgebühr ${de(gr)} € = **${de(k)} €**`};}},
+ {th:"zahlen",f:F=>{const n=zz(20,250);const b=n.toString(2),h=n.toString(16).toUpperCase();
+   return {frage:`Ein Gerät der ${F} zeigt einen Fehlercode als Dezimalzahl: **${n}**.\n\nWandeln Sie die Zahl in eine **Binärzahl** um. Zeigen Sie den Rechenweg.`,text:b,einheit:"",
+   loesung:`Fortlaufend durch 2 teilen und die Reste von unten nach oben lesen – oder Stellenwerte (128, 64, 32, 16, 8, 4, 2, 1) nutzen.\n\n${n} = **${b}** (binär) = ${h} (hexadezimal)`};}},
+ {th:"netzplan",f:F=>{const a=zz(2,6),b=zz(2,5),c=zz(3,8),d=zz(2,4);const dauer=a+Math.max(b,c)+d,puf=Math.abs(b-c);
+   return {frage:`Ein Projekt der ${F} hat diese Vorgänge:\n- A: Anforderungen klären, **${a} Tage**\n- B: Hardware bestellen, **${b} Tage** (nach A)\n- C: Software vorbereiten, **${c} Tage** (nach A, parallel zu B)\n- D: Installation, **${d} Tage** (nach B **und** C)\n\nWie viele **Tage** dauert das Projekt mindestens?`,ergebnis:dauer,einheit:"Tage",
+   loesung:`FAZ/FEZ vorwärts: A 0–${a}, B ${a}–${a+b}, C ${a}–${a+c}, D startet beim größeren FEZ von B und C = ${a+Math.max(b,c)}\nProjektdauer: ${a} + ${Math.max(b,c)} + ${d} = **${dauer} Tage**\nKritischer Pfad: A – ${c>=b?"C":"B"} – D. ${puf?`Vorgang ${c>=b?"B":"C"} hat ${puf} Tag(e) Puffer.`:"B und C sind beide kritisch."}`};}},
+ {th:"nwa",f:F=>{const g=wahl([[40,35,25],[50,30,20],[30,40,30]]),A=[zz(4,9),zz(4,9),zz(4,9)],B=[zz(4,9),zz(4,9),zz(4,9)];const s=x=>r2(x.reduce((a,v,i)=>a+v*g[i]/100,0));
+   return {frage:`Die ${F} vergleicht zwei Angebote mit einer **Nutzwertanalyse** (Punkte 1–10):\n- Preis (Gewicht ${g[0]} %): A = ${A[0]}, B = ${B[0]}\n- Leistung (Gewicht ${g[1]} %): A = ${A[1]}, B = ${B[1]}\n- Service (Gewicht ${g[2]} %): A = ${A[2]}, B = ${B[2]}\n\nBerechnen Sie den **gewichteten Nutzwert von Angebot B**.`,ergebnis:s(B),einheit:"Punkte",
+   loesung:`B: ${B[0]} × ${g[0]/100} + ${B[1]} × ${g[1]/100} + ${B[2]} × ${g[2]/100} = **${de(s(B))}**\nA: ${A[0]} × ${g[0]/100} + ${A[1]} × ${g[1]/100} + ${A[2]} × ${g[2]/100} = ${de(s(A))}\nEntscheidung: Angebot ${s(B)>=s(A)?"B":"A"} hat den höheren Nutzwert.`};}},
+ {th:"kontroll",f:F=>{const a=zz(1,5),b=zz(15,30),k=wahl([2,3,4,5]);let s=0;for(let i=a;i<=b;i++)if(i%k===0)s+=i;
+   return {frage:`Gegeben ist dieser Pseudocode aus einem Programm der ${F}:\n\n\`\`\`\nsumme = 0\nFÜR i VON ${a} BIS ${b}\n  WENN i MOD ${k} = 0 DANN\n    summe = summe + i\n  ENDE WENN\nENDE FÜR\nAUSGABE summe\n\`\`\`\n\nWelcher Wert wird **ausgegeben**?`,ergebnis:s,einheit:"",
+   loesung:`Die Schleife addiert alle Zahlen von ${a} bis ${b}, die durch ${k} teilbar sind:\n${Array.from({length:b-a+1},(_,j)=>a+j).filter(i=>i%k===0).join(" + ")} = **${s}**`};}},
+ {th:"arrays",f:F=>{const arr=Array.from({length:8},()=>zz(1,40)),g=zz(10,30);const n=arr.filter(x=>x>g).length;
+   return {frage:`Ein Array enthält die Werte: **[${arr.join(", ")}]**.\n\n\`\`\`\nzaehler = 0\nFÜR i VON 0 BIS laenge(werte) - 1\n  WENN werte[i] > ${g} DANN\n    zaehler = zaehler + 1\n  ENDE WENN\nENDE FÜR\n\`\`\`\n\nWelchen Wert hat **zaehler** am Ende?`,ergebnis:n,einheit:"",
+   loesung:`Gezählt werden alle Werte größer als ${g}: ${arr.filter(x=>x>g).join(", ")||"keine"} → **${n}**\nAchtung: „größer als“ heißt, der Wert ${g} selbst zählt nicht mit.`};}}
+];
+const ANREDEN=["Ihr Ausbilder möchte wissen:","Die Geschäftsleitung fragt Sie:","Eine Kollegin bittet Sie um Hilfe:","Für eine Schulung im Team sollen Sie erklären:","Der Kunde fragt nach:"];
+function stichwoerter(t){const stop=new Set("dass oder eine einer einem einen sind wird werden kann muss nicht auch damit diese dieser dieses alle immer etwa durch beim zwischen sowie jeder jede jedes werden haben seine ihre".split(" "));
+  return [...new Set(katNorm(t).split(" ").filter(w=>w.length>=5&&!stop.has(w)))].slice(0,10);}
+function offeneAufgabe(t,F,art){
+  const [fr,an]=t.q.split("|");
+  if(art==="merke"){const m=t.m.slice(0,4);return {themaId:t.id,typ:"offen",frage:`${wahl(ANREDEN)} **${t.t}**\n\nErläutern Sie das Thema am Beispiel der ${F}. Gehen Sie auf **mindestens ${Math.min(3,m.length)} wichtige Punkte** ein.`,loesung:m.map(x=>"- "+x).join("\n")+"\n\n"+t.k,stich:stichwoerter(m.join(" ")),brauche:Math.min(4,Math.max(2,Math.ceil(m.length*0.8)))};}
+  return {themaId:t.id,typ:"offen",frage:`${wahl(ANREDEN)}\n\n**${fr}**`,loesung:an+(KATALOG[t.id]&&KATALOG[t.id].b?`\n\nBeispiel: ${KATALOG[t.id].b}`:""),stich:stichwoerter(an),brauche:Math.max(2,Math.min(4,Math.ceil(stichwoerter(an).length*0.4)))};
+}
+function mcAufgabe(f){const o=f.o.map((x,j)=>({x,j}));const m=misch(o);return {themaId:f.th&&themaById(f.th)?f.th:null,typ:"mc",frage:f.f,optionen:m.map(z=>z.x),richtig:m.findIndex(z=>z.j===f.r),loesung:`Richtig: **${f.o[f.r]}**\n\n${f.e||""}`};}
+function probeGenerieren(){
+  const art=P.konfig.art,a=ARTEN[art],sel=P.konfig.themen.filter(id=>themaById(id));
+  if(!sel.length){toast("Bitte mindestens ein Thema auswählen.");return;}
+  const [F,FB]=wahl(FIRMEN),kurz=F.replace(/ (GmbH|KG|AG|e\. V\.)$/,"");
+  const sit=SITUATION[a.t==="T1"?"T1":art.includes("WiSo")?"wiso":art.includes("Algorithmen")?"algo":a.t===null?"schwach":"plan"];
+  const pool=fragenAktiv(),genutzt=new Set(),genutztF=new Set();
+  const mcFuer=ids=>{let l=pool.filter(f=>ids.includes(f.th)&&!genutztF.has(f.f));if(!l.length)l=pool.filter(f=>sel.includes(f.th)&&!genutztF.has(f.f));if(!l.length)l=pool.filter(f=>!genutztF.has(f.f));const f=wahl(l);genutztF.add(f.f);return mcAufgabe(f);};
+  const rechnenFuer=id=>{const l=RECHNEN.filter(r=>r.th===id&&!genutzt.has(r));if(!l.length)return null;const r=wahl(l);genutzt.add(r);const x=r.f(kurz);return {themaId:id,typ:x.text!==undefined?"text":"zahl",frage:x.frage,ergebnis:x.ergebnis,text:x.text,einheit:x.einheit,loesung:x.loesung};};
+  let aufgaben=[];
+  if(art.includes("WiSo")){
+    for(let i=0;i<10;i++)aufgaben.push({...mcFuer(sel),punkte:6});
+    misch(sel).slice(0,4).forEach((id,i)=>aufgaben.push({...offeneAufgabe(themaById(id),kurz,i%2?"merke":"frage"),punkte:10}));
+    aufgaben.forEach((x,i)=>x.nr=String(i+1));
+  }else{
+    const n=P.konfig.n,sum=Array.from({length:n},(_,i)=>i<n-1?Math.round(100/n):100-Math.round(100/n)*(n-1));
+    const reihe=misch(sel),mitRechnen=reihe.filter(id=>RECHNEN.some(r=>r.th===id)),ohne=reihe.filter(id=>!mitRechnen.includes(id));
+    const ordnung=[...mitRechnen,...ohne];
+    for(let g=0;g<n;g++){
+      const id=ordnung[g%ordnung.length],id2=ordnung[(g+n)%ordnung.length]||id,T=sum[g],teile=[];
+      const rc=rechnenFuer(id)||(g<2?rechnenFuer(wahl(mitRechnen.length?mitRechnen:[id])):null);
+      if(rc){teile.push({...rc,punkte:Math.round(T*.45)});teile.push({...offeneAufgabe(themaById(id),kurz,"frage"),punkte:Math.round(T*.35)});}
+      else{teile.push({...offeneAufgabe(themaById(id),kurz,"frage"),punkte:Math.round(T*.45)});teile.push({...offeneAufgabe(themaById(id2),kurz,"merke"),punkte:Math.round(T*.35)});}
+      teile.push({...mcFuer([id,id2]),punkte:0});
+      teile[2].punkte=T-teile[0].punkte-teile[1].punkte;
+      teile.forEach((x,k)=>{x.nr=`${g+1}${"abc"[k]}`;aufgaben.push(x);});
+    }
+  }
+  aufgaben=aufgaben.map(x=>({...x,themaId:x.themaId&&themaById(x.themaId)?x.themaId:sel[0],optionen:x.optionen||[],richtig:x.richtig||0,kriterien:""}));
+  P.pruefung={offline:true,titel:`Probeklausur: ${art}`,situation:`Sie sind Auszubildende/r bei der ${F}, ${FB}. ${sit}`,minuten:a.min,aufgaben};
+  P.antworten={};P.bewertung=null;P.start=Date.now();P.ende=null;
+  toast(`Die Zeit läuft: ${a.min} Minuten. Viel Erfolg!`);render();
+}
+function zahlenIn(t){return (String(t).match(/-?\d[\d.,]*/g)||[]).map(s=>{s=s.replace(/[.,]+$/,"");
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"").replace(",",".");else if(s.includes(",")&&s.includes("."))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");return parseFloat(s);}).filter(x=>!isNaN(x));}
+function probeBewertenOffline(){
+  const p=P.pruefung,leer=p.aufgaben.filter((a,i)=>P.antworten[i]===undefined||String(P.antworten[i]).trim()==="").length;
+  if(leer&&!confirm(`${leer} Aufgabe(n) sind noch leer. Trotzdem abgeben?`))return;
+  if(!P.ende)P.ende=Date.now();
+  P.bewertung=p.aufgaben.map((a,i)=>{const ant=String(P.antworten[i]??"").trim();
+    if(a.typ==="mc"){const ok=String(P.antworten[i])===String(a.richtig);return {punkte:ok?a.punkte:0,feedback:ok?"Richtig!":`Leider falsch. Richtig ist: ${a.optionen[a.richtig]||""}`,fehlerbild:ok?"":`Multiple Choice falsch: ${a.frage.slice(0,80)}`};}
+    if(!ant)return {punkte:0,feedback:"Keine Antwort.",fehlerbild:""};
+    if(a.typ==="zahl"){const z=zahlenIn(ant),ok=z.some(x=>Math.abs(x-a.ergebnis)<=Math.max(Math.abs(a.ergebnis)*0.01,0.011));
+      if(ok)return {punkte:a.punkte,feedback:`Richtig! Ergebnis: ${de(a.ergebnis,a.ergebnis%1?2:0)} ${a.einheit}`,fehlerbild:""};
+      const weg=z.length>=3;return {punkte:weg?Math.round(a.punkte*.3):0,feedback:`Das Ergebnis stimmt nicht. Richtig wäre ${de(a.ergebnis,a.ergebnis%1?2:0)} ${a.einheit}.${weg?" Für deinen Rechenweg gibt es Teilpunkte – vergleiche ihn mit der Musterlösung.":""}`,fehlerbild:`Rechenfehler bei: ${a.frage.split("\n")[0].slice(0,90)}`};}
+    if(a.typ==="text"){const ok=katNorm(ant).replace(/\s/g,"").includes(String(a.text).replace(/^0+(?=.)/,""));return {punkte:ok?a.punkte:0,feedback:ok?`Richtig! (${a.text})`:`Leider falsch. Richtig: ${a.text}`,fehlerbild:ok?"":"Umrechnung/XOR falsch"};}
+    const n=katNorm(ant),treffer=(a.stich||[]).filter(w=>n.includes(w.slice(0,Math.max(5,w.length-2)))),q=Math.min(1,treffer.length/Math.max(1,a.brauche||2));
+    const pk=Math.round(a.punkte*(ant.length<15?Math.min(q,.3):q));
+    return {punkte:pk,feedback:`Automatisch geschätzt: ${treffer.length} wichtige Begriffe gefunden${treffer.length?` (${treffer.slice(0,5).join(", ")})`:""}. Vergleiche mit der Musterlösung und passe die Punkte unten an, wenn nötig.`,fehlerbild:q<.5?`Lücken beim Thema ${(themaById(a.themaId)||{}).t||""}`:"",auto:true};
+  });
+  probeAbschliessen();toast("Bewertet. Prüfe die geschätzten Punkte bei offenen Aufgaben.");
+}
+function probeAbschliessen(){
+  const p=P.pruefung,auto=P.bewertung;
+  auto.forEach((x,i)=>{const a=p.aufgaben[i];if(!a.themaId)return;const l=lz(a.themaId),q=x.punkte/a.punkte;
+    if(q>=.7)l.r++;else{l.f++;if(x.fehlerbild){l.fehler.push(x.fehlerbild.slice(0,140));l.fehler=l.fehler.slice(-5);}if(q<.5&&tz(a.themaId).s!==2)tz(a.themaId).s=3;}});
+  const max=p.aufgaben.reduce((s,a)=>s+a.punkte,0),pk=auto.reduce((s,x)=>s+x.punkte,0);
+  S.probe.push({datum:iso(heute()),art:P.konfig.art+(p.offline?" (App)":""),punkte:pk,max,proz:Math.round(pk/max*100),minuten:Math.ceil(laufzeit()/60),limit:p.minuten});S.probe=S.probe.slice(-50);
+  P.eintrag=S.probe.length-1;speichern();render();
+}
+function punkteKorrigieren(i,v){
+  const b=P.bewertung;if(!b||!b[i])return;b[i].punkte=Number(v);b[i].korrigiert=true;
+  const p=P.pruefung,max=p.aufgaben.reduce((s,a)=>s+a.punkte,0),pk=b.reduce((s,x)=>s+x.punkte,0),e=S.probe[P.eintrag];
+  if(e){e.punkte=pk;e.proz=Math.round(pk/max*100);}speichern();render(true);
+}
+
+/* =====================================================================
+   NOTIZBUCH (wie OneNote): Bereiche → Ordner → Seiten, Text, Bilder, PDFs
+   ===================================================================== */
+let NB={liste:null,fehler:"",offen:{},seite:null,urls:{},t:null,status:""};
+async function nbLaden(neu){
+  if(NB.liste&&!neu)return;
+  try{NB.liste=await API.notizenLaden();NB.fehler="";}catch(e){NB.liste=[];NB.fehler=/notizen|relation|schema/i.test(e.message||"")?"setup":(e.message||"Fehler");}
+}
+const nbKinder=id=>(NB.liste||[]).filter(n=>(n.eltern||null)===(id||null)).sort((a,b)=>(a.position||0)-(b.position||0)||String(a.titel).localeCompare(String(b.titel)));
+const nbById=id=>(NB.liste||[]).find(n=>n.id===id);
+const NB_FARBEN=["#B4EB28","#3FD0C9","#FFB547","#FF8A7A","#8FA8FF","#C9A2FF","#FF8AB3","#7FE0A6"];
+function nbSauber(html){
+  const d=new DOMParser().parseFromString(`<div>${html||""}</div>`,"text/html"),root=d.body.firstChild;
+  const ok=new Set(["B","STRONG","I","EM","U","P","BR","DIV","SPAN","H2","H3","UL","OL","LI","BLOCKQUOTE","CODE","PRE","IMG","A","HR"]);
+  const lauf=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===1){
+      if(!ok.has(c.tagName)){if(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","LINK","META"].includes(c.tagName))c.remove();else{lauf(c);c.replaceWith(...c.childNodes);}return;}
+      [...c.attributes].forEach(a=>{const nm=a.name,v=a.value;const behalten=(c.tagName==="IMG"&&(nm==="data-pfad"||nm==="alt"))||(c.tagName==="A"&&(nm==="data-pfad"||(nm==="class"&&v==="nb-datei")||(nm==="href"&&/^https?:/i.test(v))));if(!behalten)c.removeAttribute(nm);});
+      if(c.tagName==="IMG"&&!c.getAttribute("data-pfad")){c.remove();return;}
+      if(c.tagName==="A"&&c.getAttribute("href")){c.setAttribute("target","_blank");c.setAttribute("rel","noopener");}
+      lauf(c);
+    }else if(c.nodeType!==3)c.remove();});};
+  lauf(root);return root.innerHTML;
+}
+function nbBaumHTML(){
+  const knoten=(n,tiefe)=>{
+    if(n.typ==="seite")return `<div style="display:flex;align-items:center;padding-left:${tiefe*14}px"><button class="nb-knoten" data-nbseite="${n.id}" aria-current="${NB.seite===n.id}"><span>📄</span><span class="txt">${esc(n.titel||"Ohne Titel")}</span></button><button class="nb-mehr" data-nbmenu="${n.id}" aria-label="Aktionen für ${esc(n.titel||"Seite")}">⋯</button></div>`;
+    const auf=NB.offen[n.id]!==false,k=nbKinder(n.id);
+    return `<div style="display:flex;align-items:center;padding-left:${tiefe*14}px"><button class="nb-knoten" data-nbauf="${n.id}" aria-expanded="${auf}"><span>${auf?"▾":"▸"} 📁</span><span class="txt">${esc(n.titel||"Ordner")}</span><span class="leise klein">${k.length}</span></button><button class="nb-mehr" data-nbmenu="${n.id}" aria-label="Aktionen für ${esc(n.titel||"Ordner")}">⋯</button></div>${auf?k.map(x=>knoten(x,tiefe+1)).join(""):""}`;
+  };
+  const bereiche=nbKinder(null).filter(n=>n.typ==="bereich");
+  return `<div class="nb-baum"><div class="knoepfe" style="margin:0 0 12px"><button class="knopf" data-nbneu="bereich|">＋ Neuer Bereich</button></div>
+   ${bereiche.length?bereiche.map(b=>`<div class="nb-bereich"><header style="border-left-color:${esc(b.farbe||"var(--blue)")}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">${esc(b.titel||"Bereich")}</span><button class="nb-mehr" data-nbneu="seite|${b.id}" aria-label="Neue Seite in ${esc(b.titel)}">＋</button><button class="nb-mehr" data-nbmenu="${b.id}" aria-label="Aktionen für ${esc(b.titel)}">⋯</button></header><div style="padding:0 4px 6px">${nbKinder(b.id).map(x=>knoten(x,0)).join("")||`<div class="leise klein" style="padding:8px 12px">Noch leer – tippe auf ＋</div>`}</div></div>`).join("")
+     :`<div class="leer">Lege deinen ersten Bereich an, z. B. „APT 1“, „Berufsschule“ oder „Projekt“.</div>`}</div>`;
+}
+function nbEditorHTML(id){
+  const s=nbById(id);if(!s)return `<div class="leer" style="margin-top:40px">Wähle links eine Seite – oder lege eine neue an.</div>`;
+  const pfad=[];let x=nbById(s.eltern);while(x){pfad.unshift(x.titel);x=nbById(x.eltern);}
+  return `<div class="nb-editor"><div class="leise klein">${esc(pfad.join(" › "))}</div>
+   <input class="nb-titel" id="nb-titel" value="${esc(s.titel||"")}" placeholder="Seitentitel" aria-label="Seitentitel">
+   <div class="leise klein" id="nb-status" style="margin-top:4px">${s.aktualisiert?"Zuletzt geändert "+esc(fmtZeit(new Date(s.aktualisiert))):""}</div>
+   <div class="nb-leiste" role="toolbar" aria-label="Formatierung">
+    <button data-nbcmd="bold" aria-label="Fett"><b>B</b></button><button data-nbcmd="italic" aria-label="Kursiv"><i>I</i></button><button data-nbcmd="underline" aria-label="Unterstrichen"><u>U</u></button>
+    <button data-nbcmd="h2" aria-label="Überschrift">H</button><button data-nbcmd="insertUnorderedList" aria-label="Liste">• Liste</button><button data-nbcmd="insertOrderedList" aria-label="Nummerierte Liste">1. Liste</button><button data-nbcmd="quote" aria-label="Zitat">❝</button>
+    <button data-nbcmd="bild">🖼 Bild</button><button data-nbcmd="datei">📄 PDF / Datei</button></div>
+   <div class="nb-inhalt" id="nb-inhalt" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Seiteninhalt">${nbSauber(s.inhalt||"")}</div>
+   <input type="file" id="nb-bild" accept="image/*" hidden><input type="file" id="nb-datei" accept="application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" hidden></div>`;
+}
+async function nbBilderLaden(){
+  const el=$("#nb-inhalt");if(!el)return;
+  el.querySelectorAll("a.nb-datei").forEach(a=>a.setAttribute("contenteditable","false"));
+  for(const img of el.querySelectorAll("img[data-pfad]")){const p=img.dataset.pfad;
+    try{if(!NB.urls[p])NB.urls[p]=await API.notizDateiUrl(p);img.src=NB.urls[p];}catch(e){img.alt="Bild nicht gefunden";}}
+}
+function nbSpeichernBald(){
+  NB.status="Wird gesichert …";const st=$("#nb-status");if(st)st.textContent=NB.status;
+  clearTimeout(NB.t);NB.t=setTimeout(nbSpeichernJetzt,900);
+}
+async function nbSpeichernJetzt(){
+  clearTimeout(NB.t);const s=nbById(NB.seite),el=$("#nb-inhalt"),ti=$("#nb-titel");if(!s||!el)return;
+  const klon=el.cloneNode(true);klon.querySelectorAll("img").forEach(i=>i.removeAttribute("src"));klon.querySelectorAll("a.nb-datei").forEach(a=>a.removeAttribute("contenteditable"));
+  s.inhalt=nbSauber(klon.innerHTML);if(ti)s.titel=ti.value.trim()||"Ohne Titel";s.aktualisiert=new Date().toISOString();
+  try{await API.notizSpeichern(s);NB.status="Gesichert ✓";}catch(e){NB.status="Sichern ging nicht: "+(e.message||"Fehler");}
+  const st=$("#nb-status");if(st)st.textContent=NB.status;
+  document.querySelectorAll(`[data-nbseite="${s.id}"] .txt`).forEach(x=>x.textContent=s.titel);
+}
+function nbEditorVerbinden(){
+  const el=$("#nb-inhalt");if(!el)return;
+  nbBilderLaden();
+  el.oninput=nbSpeichernBald;$("#nb-titel").oninput=nbSpeichernBald;
+  el.onclick=async e=>{const a=e.target.closest("a.nb-datei"),img=e.target.closest("img[data-pfad]");
+    if(a){e.preventDefault();try{window.open(NB.urls[a.dataset.pfad]||await API.notizDateiUrl(a.dataset.pfad),"_blank","noopener");}catch(x){toast("Datei nicht gefunden.");}}
+    else if(img&&img.src&&(e.ctrlKey||e.metaKey||e.detail===2))window.open(img.src,"_blank","noopener");};
+  el.addEventListener("paste",e=>{const d=e.clipboardData;if(!d)return;const bild=[...d.items].find(i=>i.type.startsWith("image/"));
+    if(bild){e.preventDefault();nbDateiEinfuegen(bild.getAsFile(),"bild");return;}
+    const h=d.getData("text/html");if(h){e.preventDefault();document.execCommand("insertHTML",false,nbSauber(h));}});
+  document.querySelectorAll("[data-nbcmd]").forEach(b=>b.onmousedown=e=>e.preventDefault());
+  document.querySelectorAll("[data-nbcmd]").forEach(b=>b.onclick=()=>{const c=b.dataset.nbcmd;el.focus();
+    if(c==="bild")$("#nb-bild").click();else if(c==="datei")$("#nb-datei").click();
+    else if(c==="h2")document.execCommand("formatBlock",false,"h2");else if(c==="quote")document.execCommand("formatBlock",false,"blockquote");
+    else document.execCommand(c,false,null);nbSpeichernBald();});
+  $("#nb-bild").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)nbDateiEinfuegen(f,"bild");};
+  $("#nb-datei").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)nbDateiEinfuegen(f,"datei");};
+}
+async function nbDateiEinfuegen(datei,art){
+  const el=$("#nb-inhalt");if(!el)return;
+  try{toast("Wird hochgeladen …");
+    let f=datei;if(art==="bild"&&datei.type!=="image/gif"){const du=await bildKlein(datei,1600,.85);f=new File([await (await fetch(du)).blob()],(datei.name||"bild").replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"});}
+    if(f.size>10*1024*1024)throw new Error("Die Datei ist zu groß (max. 10 MB).");
+    const pfad=await API.notizDatei(f);el.focus();
+    if(art==="bild")document.execCommand("insertHTML",false,`<img data-pfad="${esc(pfad)}" alt="${esc(datei.name||"Bild")}"><br>`);
+    else document.execCommand("insertHTML",false,`<a class="nb-datei" data-pfad="${esc(pfad)}">📄 ${esc(datei.name)}</a>&nbsp;`);
+    await nbBilderLaden();nbSpeichernBald();toast("Eingefügt ✓");}
+  catch(e){toast(/notizen|bucket|policy|not found/i.test(e.message||"")?"Dateien im Notizbuch sind noch nicht eingerichtet (update-4.sql).":e.message);}
+}
+function seiteNotizbuch(){
+  if(!NB.liste){nbLaden().then(()=>{if(aktuelleSeite().v==="notizbuch")render(true);});return {titel:"Notizbuch",breit:true,html:`<div class="leer">Lädt …</div>`};}
+  if(NB.fehler==="setup")return {titel:"Notizbuch",html:`<div class="hinweis orange"><b>Noch ein Schritt fehlt.</b><br>Der Owner muss in Supabase einmal <code>supabase/update-4.sql</code> ausführen. Danach ist das Notizbuch für alle da.</div>`};
+  const desk=window.matchMedia("(min-width:900px)").matches;
+  if(NB.seite&&!nbById(NB.seite))NB.seite=null;
+  return {titel:"Notizbuch",breit:true,unter:"Deine privaten Notizen – nur du siehst sie.",html:desk?`<div class="nb-raster">${nbBaumHTML()}<div>${nbEditorHTML(NB.seite)}</div></div>`:nbBaumHTML(),
+    nach:()=>{if(desk)nbEditorVerbinden();}};
+}
+function seiteNotiz(id){
+  NB.seite=id;const s=nbById(id);
+  return {titel:s?(s.titel||"Seite"):"Seite",html:nbEditorHTML(id),nach:nbEditorVerbinden};
+}
+async function nbNeu(typ,eltern){
+  const name=prompt(typ==="bereich"?"Name des Bereichs (z. B. APT 1):":typ==="ordner"?"Name des Ordners:":"Titel der Seite:",typ==="seite"?"Neue Seite":"");
+  if(name===null)return;
+  const n={id:(crypto.randomUUID?crypto.randomUUID():zufall()+zufall()),eltern:eltern||null,typ,titel:name.trim()||(typ==="seite"?"Ohne Titel":"Neu"),inhalt:"",position:nbKinder(eltern).length,farbe:typ==="bereich"?NB_FARBEN[nbKinder(null).length%NB_FARBEN.length]:null,aktualisiert:new Date().toISOString()};
+  try{await API.notizSpeichern(n);NB.liste.push(n);if(eltern)NB.offen[eltern]=true;
+    if(typ==="seite"){NB.seite=n.id;if(!window.matchMedia("(min-width:900px)").matches){push("notiz",n.id);return;}}
+    render(true);}catch(e){toast(e.message);}
+}
+function nbMenu(id){
+  const n=nbById(id);if(!n)return;const ordnerArt=n.typ!=="seite";
+  sheet({titel:n.titel||"Aktionen",html:`<section class="abschnitt"><div class="liste">
+    ${ordnerArt?`<button class="zeile blau" id="nbm-seite"><span class="txt">＋ Neue Seite hier</span></button><button class="zeile blau" id="nbm-ordner"><span class="txt">＋ Neuer Unterordner</span></button>`:""}
+    <button class="zeile" id="nbm-name"><span class="txt">✎ Umbenennen</span></button>
+    ${n.typ==="bereich"?`<div class="zeile" style="flex-wrap:wrap;gap:8px;padding:10px 16px">${NB_FARBEN.map(c=>`<button data-nbfarbe="${c}" style="width:30px;height:30px;border-radius:50%;border:2px solid ${n.farbe===c?"var(--label)":"transparent"};background:${c};cursor:pointer" aria-label="Farbe"></button>`).join("")}</div>`:""}
+    ${n.typ!=="bereich"?`<div class="zeile"><label class="lab" for="nbm-ziel">Verschieben nach</label><select id="nbm-ziel"><option value="">–</option>${(NB.liste||[]).filter(x=>x.typ!=="seite"&&x.id!==n.id&&!nbIstUnter(x.id,n.id)).map(x=>`<option value="${x.id}">${esc(nbPfad(x))}</option>`).join("")}</select></div>`:""}
+    <button class="zeile rot" id="nbm-weg"><span class="txt">🗑 Löschen${ordnerArt?" (mit allem darin)":""}</span></button></div></section>`,
+   nach:()=>{const z=(sel,fn)=>{const e=$(sel);if(e)e.onclick=fn;};
+     z("#nbm-seite",()=>{schliesseSheet();nbNeu("seite",id);});z("#nbm-ordner",()=>{schliesseSheet();nbNeu("ordner",id);});
+     z("#nbm-name",async()=>{const t=prompt("Neuer Name:",n.titel||"");if(t===null)return;n.titel=t.trim()||n.titel;try{await API.notizSpeichern(n);schliesseSheet();render(true);}catch(e){toast(e.message);}});
+     document.querySelectorAll("[data-nbfarbe]").forEach(b=>b.onclick=async()=>{n.farbe=b.dataset.nbfarbe;try{await API.notizSpeichern(n);schliesseSheet();render(true);}catch(e){toast(e.message);}});
+     const zi=$("#nbm-ziel");if(zi)zi.onchange=async e=>{if(!e.target.value)return;n.eltern=e.target.value;n.position=nbKinder(n.eltern).length;try{await API.notizSpeichern(n);NB.offen[n.eltern]=true;schliesseSheet();render(true);toast("Verschoben ✓");}catch(x){toast(x.message);}};
+     z("#nbm-weg",async()=>{const alle=nbNachfahren(id);if(!confirm(`„${n.titel}“${alle.length>1?` und ${alle.length-1} Einträge darin`:""} wirklich löschen?`))return;
+       const pfade=alle.flatMap(x=>[...String(x.inhalt||"").matchAll(/data-pfad="([^"]+)"/g)].map(m=>m[1]));
+       try{await API.notizLoeschen(alle.map(x=>x.id),pfade);NB.liste=NB.liste.filter(x=>!alle.includes(x));if(alle.some(x=>x.id===NB.seite))NB.seite=null;schliesseSheet();if(aktuelleSeite().v==="notiz")zurueck();else render(true);toast("Gelöscht");}catch(e){toast(e.message);}});}});
+}
+const nbNachfahren=id=>{const n=nbById(id);return n?[n,...nbKinder(id).flatMap(k=>nbNachfahren(k.id))]:[];};
+const nbIstUnter=(id,vorfahr)=>{let x=nbById(id);while(x){if(x.eltern===vorfahr)return true;x=nbById(x.eltern);}return false;};
+const nbPfad=n=>{const l=[];let x=n;while(x){l.unshift(x.titel);x=nbById(x.eltern);}return l.join(" › ");};
+
+/* =====================================================================
+   MEIN LERNPLAN MIT KALENDER: Themen auf Tage ziehen, Stunden, Lernzeit
+   ===================================================================== */
+let PLK={monat:null,wahl:null};
+const planTag=id=>(S.meinPlan.tage||{})[id]||"";
+const planStd=id=>Number((S.meinPlan.std||{})[id])||1;
+const lernMin=id=>Number((S.zeit||{})[id])||0;
+const minText=m=>m>=60?`${Math.floor(m/60)} Std${m%60?` ${m%60} min`:""}`:`${m} min`;
+const stdText=h=>`${String(h).replace(".",",")} Std`;
+function planSetzen(id,tag){S.meinPlan.tage=S.meinPlan.tage||{};if(tag)S.meinPlan.tage[id]=tag;else delete S.meinPlan.tage[id];if(!imPlan(id))S.meinPlan.themen=[...(S.meinPlan.themen||[]),id];speichern();}
+function planChip(id){
+  const t=themaById(id);if(!t)return "";const n=(S.wdh[id]||{}).n||0,tag=planTag(id);
+  return `<button class="plan-chip ${n?"fertig":""}" draggable="true" data-pthema="${id}" aria-pressed="${PLK.wahl===id}"><span class="punkt" style="background:${n?"var(--green)":tag?"var(--orange)":"var(--label3)"}"></span><span class="txt">${esc(t.t)}<small>${tag?fmt(datum(tag)):"noch ohne Tag"} · ${stdText(planStd(id))} geplant${lernMin(id)?` · ⏱ ${minText(lernMin(id))}`:""}${n?` · ${n}× gelernt`:""}</small></span></button>`;
+}
+function meinPlanHTML(){
+  const ids=(S.meinPlan.themen||[]).filter(id=>themaById(id));
+  if(!ids.length)return `<div class="hinweis blau">Stell dir deinen eigenen Plan zusammen: Wähle Themen aus und zieh sie in den Kalender. Die App zählt, wie oft und wie lange du lernst.</div><div class="knoepfe"><button class="knopf" data-push="planwahl">Themen auswählen</button></div>`;
+  const ohne=ids.filter(id=>!planTag(id)),mit=ids.filter(id=>planTag(id)).sort((a,b)=>planTag(a).localeCompare(planTag(b)));
+  const fertig=ids.filter(id=>(S.wdh[id]||{}).n).length,geplantH=ids.reduce((s,id)=>s+planStd(id),0),gelerntM=ids.reduce((s,id)=>s+lernMin(id),0);
+  const wieder=ids.filter(id=>faellig(id));
+  const m=PLK.monat||(()=>{const d=heute();return new Date(d.getFullYear(),d.getMonth(),1);})();PLK.monat=m;
+  const start=montag(m),tage=[];for(let i=0;i<42;i++){const d=new Date(start.getTime()+i*tagMs);if(i>=35&&d.getMonth()!==m.getMonth())break;tage.push(d);}
+  const proTag={};mit.forEach(id=>{(proTag[planTag(id)]=proTag[planTag(id)]||[]).push(id);});
+  const logTag={};(S.zeitLog||[]).forEach(x=>{logTag[x.d]=(logTag[x.d]||0)+x.min;});
+  const hi=iso(heute()),wS=iso(montag(heute())),wE=iso(new Date(montag(heute()).getTime()+6*tagMs));
+  const wocheH=mit.filter(id=>planTag(id)>=wS&&planTag(id)<=wE).reduce((s,id)=>s+planStd(id),0),wocheM=(S.zeitLog||[]).filter(x=>x.d>=wS&&x.d<=wE).reduce((s,x)=>s+x.min,0);
+  const ziel=S.meinPlan.ziel;
+  return `<div class="raster3" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <div class="karte"><span class="leise klein">Themen</span><div class="zahl">${fertig}/${ids.length}</div><span class="leise klein">mind. 1× gelernt</span></div>
+    <div class="karte"><span class="leise klein">Ohne Tag</span><div class="zahl" style="color:${ohne.length?"var(--orange)":"var(--green)"}">${ohne.length}</div><span class="leise klein">noch einplanen</span></div>
+    <div class="karte"><span class="leise klein">Geplant</span><div class="zahl">${String(geplantH).replace(".",",")}</div><span class="leise klein">Stunden gesamt</span></div>
+    <div class="karte"><span class="leise klein">Gelernt</span><div class="zahl">${(Math.round(gelerntM/6)/10).toLocaleString("de-DE")}</div><span class="leise klein">Stunden (Uhr)</span></div>
+    <div class="karte"><span class="leise klein">Diese Woche</span><div class="zahl">${(Math.round(wocheM/6)/10).toLocaleString("de-DE")}/${String(wocheH).replace(".",",")}</div><span class="leise klein">Std gelernt/geplant</span></div>
+   </div>
+   ${PLK.wahl?`<div class="hinweis blau">📌 <b>${esc((themaById(PLK.wahl)||{}).t||"")}</b> ausgewählt – tippe jetzt auf einen Tag im Kalender. <button class="navknopf" data-pwahl-weg="1">Abbrechen</button></div>`:""}
+   <div class="plan-raster">
+    <div class="plan-themen">
+     <div class="knoepfe" style="margin:0 0 10px"><button class="knopf grau" data-push="planwahl">Themen wählen (${ids.length})</button></div>
+     <p class="leise klein" style="margin:0 0 6px"><b>Noch ohne Tag (${ohne.length})</b> – in den Kalender ziehen oder antippen</p>
+     <div class="plan-ablage" data-ptag="">${ohne.map(planChip).join("")||`<div class="leise klein" style="padding:10px">Alles eingeplant 👍 Zieh ein Thema hierher, um es wieder vom Tag zu nehmen.</div>`}</div>
+     ${mit.length?`<p class="leise klein" style="margin:14px 0 6px"><b>Eingeplant (${mit.length})</b></p>${mit.map(planChip).join("")}`:""}
+    </div>
+    <div class="kal">
+     <div class="kal-kopf"><button class="navknopf" data-pmon="-1" aria-label="Voriger Monat">‹</button><b>${m.toLocaleDateString("de-DE",{month:"long",year:"numeric"})}</b><button class="navknopf" data-pmon="1" aria-label="Nächster Monat">›</button></div>
+     <div class="kal-gitter">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(w=>`<div class="kal-wt">${w}</div>`).join("")}
+      ${tage.map(d=>{const k=iso(d),l=proTag[k]||[],h=l.reduce((s,id)=>s+planStd(id),0),p=[PROFIL.apt1===k?"APT 1":"",PROFIL.apt2===k?"APT 2":"",ziel===k?"Ziel":""].filter(Boolean).join(" · ");
+        return `<div class="kal-tag ${d.getMonth()!==m.getMonth()?"anders":""} ${k===hi?"heute":""}" data-ptag="${k}" role="button" tabindex="0" aria-label="${d.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}: ${l.length} Themen"><span class="nr"><span>${d.getDate()}</span>${logTag[k]?`<span style="color:var(--green)">⏱${(Math.round(logTag[k]/6)/10).toLocaleString("de-DE")} h</span>`:""}</span>${p?`<span class="pruef">${esc(p)}</span>`:""}${l.map(id=>`<span class="mini ${(S.wdh[id]||{}).n?"fertig":""}" draggable="true" data-pthema="${id}">${esc(themaById(id).t)}</span>`).join("")}${h?`<span class="std">${stdText(h)}</span>`:""}</div>`;}).join("")}
+     </div>
+     <p class="fuss">Am Computer: Themen mit der Maus auf einen Tag ziehen. Am Handy: Thema antippen → „Im Kalender platzieren“ → Tag antippen. Tippe auf einen Tag für Details.</p>
+    </div>
+   </div>
+   <section class="abschnitt"><div class="liste"><div class="zeile"><label class="lab" for="mp-ziel">Ziel-Datum</label><input type="date" id="mp-ziel" value="${esc(ziel||"")}" style="text-align:right"></div></div>
+    ${ziel&&tageBis(ziel)>0?`<p class="fuss">Bis ${fmt(datum(ziel))}: noch ${ids.length-fertig} Themen in ${Math.max(1,Math.ceil(tageBis(ziel)/7))} Wochen → ca. ${Math.ceil((ids.length-fertig)/Math.max(1,Math.ceil(tageBis(ziel)/7)))} pro Woche.</p>`:""}</section>
+   ${wieder.length?`<section class="abschnitt"><h2>Zum Wiederholen dran (${wieder.length})</h2><div class="liste">${wieder.map(meinPlanZeile).join("")}</div><p class="fuss">Wiederholen nach 2, 5, 10 und 21 Tagen – so bleibt es im Kopf.</p></section>`:""}`;
+}
+function planVerbinden(){
+  const z=$("#mp-ziel");if(z)z.onchange=e=>{S.meinPlan.ziel=e.target.value||"";speichern();render(true);};
+  document.querySelectorAll("[data-pthema][draggable]").forEach(c=>{c.ondragstart=e=>{e.dataTransfer.setData("text/plain",c.dataset.pthema);e.dataTransfer.effectAllowed="move";};});
+  document.querySelectorAll("[data-ptag]").forEach(t=>{
+    t.ondragover=e=>{e.preventDefault();t.classList.add("ueber");};t.ondragleave=()=>t.classList.remove("ueber");
+    t.ondrop=e=>{e.preventDefault();t.classList.remove("ueber");const id=e.dataTransfer.getData("text/plain");if(id&&themaById(id)){planSetzen(id,t.dataset.ptag);render(true);toast(t.dataset.ptag?`Eingeplant: ${fmt(datum(t.dataset.ptag))}`:"Vom Tag genommen");}};
+    t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t.click();}};});
+}
+function planTagKlick(tag){
+  if(PLK.wahl){const id=PLK.wahl;PLK.wahl=null;planSetzen(id,tag);render(true);toast(tag?`Eingeplant: ${fmt(datum(tag))}`:"Vom Tag genommen");return;}
+  if(!tag)return;planTagSheet(tag);
+}
+function planTagSheet(tag){
+  const ids=(S.meinPlan.themen||[]).filter(id=>planTag(id)===tag&&themaById(id)),ohne=(S.meinPlan.themen||[]).filter(id=>!planTag(id)&&themaById(id));
+  const geplant=ids.reduce((s,id)=>s+planStd(id),0),gelernt=(S.zeitLog||[]).filter(x=>x.d===tag).reduce((s,x)=>s+x.min,0);
+  sheet({titel:datum(tag).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}),html:`
+   <div class="raster3" style="grid-template-columns:1fr 1fr"><div class="karte"><span class="leise klein">Geplant</span><div class="zahl">${stdText(geplant)}</div></div><div class="karte"><span class="leise klein">Gelernt (Uhr)</span><div class="zahl">${minText(gelernt)}</div></div></div>
+   <section class="abschnitt"><h2>Themen an diesem Tag</h2><div class="liste">${ids.length?ids.map(id=>`<button class="zeile" data-pthema-sheet="${id}"><span class="txt"><b>${esc(themaById(id).t)}</b><small>${stdText(planStd(id))} geplant · ${wdhText(id)}${lernMin(id)?` · ⏱ ${minText(lernMin(id))}`:""}</small></span>${IC.chev}</button>`).join(""):`<div class="leer">Noch nichts geplant.</div>`}</div></section>
+   ${ohne.length?`<section class="abschnitt"><div class="liste"><div class="zeile"><select id="pt-add" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">＋ Thema für diesen Tag</option>${ohne.map(id=>`<option value="${id}">${esc(themaById(id).t)}</option>`).join("")}</select></div></div></section>`:""}`,
+   nach:()=>{const a=$("#pt-add");if(a)a.onchange=e=>{if(!e.target.value)return;planSetzen(e.target.value,tag);schliesseSheet();render(true);planTagSheet(tag);};}});
+}
+function planThemaSheet(id){
+  const t=themaById(id);if(!t)return;
+  sheet({titel:t.t,html:`<section class="abschnitt"><div class="liste">
+    <div class="zeile"><label class="lab" for="ps-tag">Lerntag</label><input type="date" id="ps-tag" value="${esc(planTag(id))}" style="text-align:right"></div>
+    <div class="zeile"><label class="lab" for="ps-std">Geplant</label><select id="ps-std">${[0.5,1,1.5,2,2.5,3,4,5,6,8].map(h=>`<option value="${h}" ${planStd(id)===h?"selected":""}>${stdText(h)}</option>`).join("")}</select></div>
+    <button class="zeile blau" id="ps-platz"><span class="txt">📅 Im Kalender platzieren (Tag antippen)</span></button>
+   </div></section>
+   <section class="abschnitt"><h2>Lernzeit</h2><div class="liste">
+    <div class="zeile"><span class="txt">Bisher gelernt</span><span class="wert">${minText(lernMin(id))}</span></div>
+    <button class="zeile blau" id="ps-uhr"><span class="txt">${S.uhr&&S.uhr.id===id?"⏹ Lernuhr stoppen":"⏱ Lernuhr starten"}</span></button>
+    <div class="zeile"><label class="lab" for="ps-min">Nachtragen</label><input type="number" id="ps-min" min="5" max="600" step="5" placeholder="Minuten" style="text-align:right"><button class="pille" id="ps-min-ok" style="flex:none">＋</button></div>
+   </div></section>
+   <section class="abschnitt"><h2>Wiederholungen</h2><div class="liste"><div class="zeile"><span class="txt">${wdhText(id)}</span><button class="pille" id="ps-plus" style="flex:none">＋1 gelernt</button></div></div></section>
+   <div class="knoepfe"><button class="knopf grau" data-thema="${id}">Thema öffnen</button><button class="knopf rot" id="ps-weg">Aus Plan entfernen</button></div>`,
+   nach:()=>{
+     $("#ps-tag").onchange=e=>{planSetzen(id,e.target.value);render(true);};
+     $("#ps-std").onchange=e=>{S.meinPlan.std=S.meinPlan.std||{};S.meinPlan.std[id]=Number(e.target.value);speichern();render(true);};
+     $("#ps-platz").onclick=()=>{PLK.wahl=id;schliesseSheet();if(aktuelleSeite().v!=="plan"){PL.tab="mein";push("plan");}else render(true);toast("Tippe jetzt auf einen Tag im Kalender");};
+     $("#ps-uhr").onclick=()=>{lernuhrUmschalten(id);schliesseSheet();};
+     $("#ps-min-ok").onclick=()=>{const m=Math.round(Number($("#ps-min").value));if(!m||m<1){toast("Bitte Minuten eingeben.");return;}lernzeitBuchen(id,m);schliesseSheet();render(true);};
+     $("#ps-plus").onclick=()=>{gelernt(id);schliesseSheet();render(true);};
+     $("#ps-weg").onclick=()=>{S.meinPlan.themen=(S.meinPlan.themen||[]).filter(x=>x!==id);planSetzen(id,"");S.meinPlan.themen=S.meinPlan.themen.filter(x=>x!==id);speichern();schliesseSheet();render(true);};}});
+}
+function lernzeitBuchen(id,min){S.zeit=S.zeit||{};S.zeit[id]=(S.zeit[id]||0)+min;S.zeitLog=[...(S.zeitLog||[]),{id,d:iso(heute()),min}].slice(-1000);speichern();toast(`${minText(min)} Lernzeit für „${(themaById(id)||{}).t||""}“ gespeichert ✓`);}
+function lernuhrUmschalten(id){
+  if(S.uhr&&S.uhr.id===id){const min=Math.max(1,Math.round((Date.now()-S.uhr.start)/60000));S.uhr=null;lernzeitBuchen(id,min);}
+  else{if(S.uhr){const alt=S.uhr;S.uhr=null;lernzeitBuchen(alt.id,Math.max(1,Math.round((Date.now()-alt.start)/60000)));}S.uhr={id,start:Date.now()};speichern();toast("⏱ Lernuhr läuft – viel Erfolg!");}
+  uhrPille();render(true);
+}
+function uhrPille(){
+  let el=$("#lernuhr");
+  if(!S.uhr||!UID||!themaById(S.uhr.id)){if(el)el.remove();return;}
+  if(!el){el=document.createElement("button");el.id="lernuhr";el.className="lernuhr";el.onclick=()=>{if(confirm(`Lernuhr für „${themaById(S.uhr.id).t}“ stoppen und Zeit speichern?`))lernuhrUmschalten(S.uhr.id);};document.body.append(el);}
+  const s=Math.floor((Date.now()-S.uhr.start)/1000);el.innerHTML=`⏱ ${esc(themaById(S.uhr.id).t.slice(0,22))} · ${Math.floor(s/3600)?Math.floor(s/3600)+":":""}${String(Math.floor(s/60)%60).padStart(2,"0")}:${String(s%60).padStart(2,"0")} · Stopp`;
+  el.setAttribute("aria-label","Lernuhr läuft. Tippen zum Stoppen.");
+}
+setInterval(uhrPille,1000);
+
 /* =====================================================================
    ROUTEN & EREIGNISSE
    ===================================================================== */
-const SEITEN={heute:seiteHeute,lernen:seiteLernen,thema:seiteThema,ueben:seiteUeben,ki:seiteKI,mehr:seiteMehr,team:seiteTeam,plan:seitePlan,kalender:seiteKalender,unterlagen:seiteUnterlagen,profil:seiteProfil,mitglieder:seiteMitglieder,sicherung:seiteSicherung,owner:seiteOwner,planwahl:seitePlanwahl};
-const TITEL={heute:()=>"Heute",lernen:()=>"Lernen",thema:id=>(themaById(id)||{}).t||"Thema",ueben:()=>"Üben",ki:()=>"KI",mehr:()=>"Mehr",team:()=>"Team",plan:()=>"Lernplan",kalender:()=>"Kalender",unterlagen:()=>"Unterlagen",profil:()=>"Profil",mitglieder:()=>"Mitglieder",sicherung:()=>"Sicherung",owner:()=>"Owner",planwahl:()=>"Themen wählen"};
+const SEITEN={heute:seiteHeute,lernen:seiteLernen,thema:seiteThema,ueben:seiteUeben,ki:seiteKI,mehr:seiteMehr,team:seiteTeam,plan:seitePlan,kalender:seiteKalender,unterlagen:seiteUnterlagen,profil:seiteProfil,mitglieder:seiteMitglieder,sicherung:seiteSicherung,owner:seiteOwner,planwahl:seitePlanwahl,notizbuch:seiteNotizbuch,notiz:seiteNotiz,person:seitePerson,freunde:seiteFreunde,katfragen:seiteKatFragen,katschwach:seiteKatSchwach};
+const TITEL={heute:()=>"Heute",lernen:()=>"Lernen",thema:id=>(themaById(id)||{}).t||"Thema",ueben:()=>"Üben",ki:()=>"KI",mehr:()=>"Mehr",team:()=>"Team",plan:()=>"Lernplan",kalender:()=>"Kalender",unterlagen:()=>"Unterlagen",profil:()=>"Profil",mitglieder:()=>"Mitglieder",sicherung:()=>"Sicherung",owner:()=>"Owner",planwahl:()=>"Themen wählen",notizbuch:()=>"Notizbuch",notiz:()=>"Seite",person:id=>!id||id===UID?"Profil":nameVon(id),freunde:()=>"Freunde",katfragen:()=>"Fragen",katschwach:()=>"Schwächen"};
 function oeffneThema(id){schliesseSheet(true);if(aktuelleSeite().v==="thema"&&aktuelleSeite().p===id)return;push("thema",id);}
 document.addEventListener("click",e=>{
   const t=e.target;let x;
@@ -3387,10 +4089,27 @@ document.addEventListener("click",e=>{
   if((x=t.closest("[data-own-zeig]"))){const e2=INHALT.entwurf.daten;e2.ausgeblendet=e2.ausgeblendet.filter(i=>i!==x.dataset.ownZeig);entwurfGeaendert();render(true);return;}
   if((x=t.closest("[data-own-frage]"))){ownerFrageSheet(Number(x.dataset.ownFrage));return;}
   if((x=t.closest("[data-themenliste]"))){themenListeLaden(x.dataset.themenliste);return;}
+  if((x=t.closest("[data-person]"))){push("person",x.dataset.person);return;}
+  if((x=t.closest("[data-folgen]"))){folgenUmschalten(x.dataset.folgen);return;}
+  if((x=t.closest("[data-freunde]"))){const [tab,w]=x.dataset.freunde.split("|");FR.tab=tab;FR.wer=w&&w!==UID?w:null;push("freunde");return;}
+  if((x=t.closest("[data-frtab]"))){FR.tab=x.dataset.frtab;render(true);return;}
+  if((x=t.closest("[data-abz]"))){const a=$("#abz");if(a)a.scrollIntoView({behavior:"smooth"});return;}
+  if((x=t.closest("[data-kff]"))){KF.filter=x.dataset.kff;render(true);return;}
+  if((x=t.closest("[data-nbseite]"))){if(NB.t)nbSpeichernJetzt();const id=x.dataset.nbseite;NB.seite=id;if(window.matchMedia("(min-width:900px)").matches)render(true);else push("notiz",id);return;}
+  if((x=t.closest("[data-nbauf]"))){const id=x.dataset.nbauf;NB.offen[id]=NB.offen[id]===false;render(true);return;}
+  if((x=t.closest("[data-nbneu]"))){const [ty,el]=x.dataset.nbneu.split("|");nbNeu(ty,el||null);return;}
+  if((x=t.closest("[data-nbmenu]"))){nbMenu(x.dataset.nbmenu);return;}
+  if((x=t.closest("[data-pthema-sheet]"))){schliesseSheet();planThemaSheet(x.dataset.pthemaSheet);return;}
+  if((x=t.closest("[data-pthema]"))){planThemaSheet(x.dataset.pthema);return;}
+  if((x=t.closest("[data-ptag]"))){planTagKlick(x.dataset.ptag);return;}
+  if((x=t.closest("[data-pmon]"))){const m=PLK.monat||new Date();PLK.monat=new Date(m.getFullYear(),m.getMonth()+Number(x.dataset.pmon),1);render(true);return;}
+  if((x=t.closest("[data-pwahl-weg]"))){PLK.wahl=null;render(true);return;}
+  if((x=t.closest("[data-uhr]"))){lernuhrUmschalten(x.dataset.uhr);return;}
+  if((x=t.closest("[data-pq]"))){P.quelle=x.dataset.pq;render(true);return;}
   if((x=t.closest("[data-kat]"))){const [a,id]=x.dataset.kat.split("|");katKnopf(a,id);return;}
   if((x=t.closest("[data-katfrage]"))){katSenden(x.dataset.katfrage);return;}
   if((x=t.closest("[data-kat-owner]"))){frageAnOwner(Number(x.dataset.katOwner));return;}
-  if((x=t.closest("[data-katq]"))){const q=x.dataset.katq;if(q==="zufall")katZufall(false);else if(q==="schwach")katZufall(true);else if(q==="extern")externSheet();else if(q==="meine")meineFragenSheet();else if(q==="fahr"){U.tab="fahrschule";TAB="ueben";STAPEL=[{v:"ueben"}];render();}return;}
+  if((x=t.closest("[data-katq]"))){const q=x.dataset.katq;if(q==="fragen")push("katfragen");else if(q==="schwach")push("katschwach");else if(q==="extern")externSheet();else if(q==="meine")meineFragenSheet();else if(q==="quick"){U.tab="fahrschule";TAB="ueben";STAPEL=[{v:"ueben"}];render();}return;}
   if((x=t.closest("[data-kim]"))){KIM=x.dataset.kim;render();return;}
   if((x=t.closest("[data-extern]"))){const [z,idx]=x.dataset.extern.split("|");const fr=idx!==undefined&&KAT.turns[Number(idx)]?KAT.turns[Number(idx)].text:"";schliesseSheet();externOeffnen(z,fr);return;}
   if((x=t.closest("[data-own-fantw]"))){ownerAntwortSheet(x.dataset.ownFantw);return;}
@@ -3426,6 +4145,7 @@ document.addEventListener("click",e=>{
   if((x=t.closest("[data-ablehnen]"))){if(confirm("Diese Person ablehnen (sperren)?"))adminAktion(x.dataset.ablehnen,{status:"gesperrt"},"Abgelehnt");return;}
 });
 document.addEventListener("change",e=>{const a=e.target.closest("[data-antw]");if(a&&a.type==="radio")P.antworten[a.dataset.antw]=a.value;
+  const kr=e.target.closest("[data-korr]");if(kr){punkteKorrigieren(Number(kr.dataset.korr),kr.value);return;}
   const pt=e.target.closest("[data-planthema]");if(pt){const id=pt.dataset.planthema,l=S.meinPlan.themen||[];S.meinPlan.themen=pt.checked?[...new Set([...l,id])]:l.filter(i=>i!==id);speichern();toast(pt.checked?"In deinen Plan aufgenommen 📌":"Aus deinem Plan entfernt");}});
 document.addEventListener("input",e=>{
   const n=e.target.closest("[data-notiz]");if(n){tz(n.dataset.notiz).n=n.value;speichern();return;}

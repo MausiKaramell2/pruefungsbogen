@@ -101,6 +101,15 @@ Damit Mitglieder neue Fragen an den Owner schicken können:
 Außerdem kann jede Person mit **„Eigene KI“** ihr eigenes Claude-, ChatGPT- oder Copilot-Abo nutzen
 (Coach-Text mit Lernstand wird kopiert) oder ein **KI-Paket** für ein Claude-Projekt herunterladen.
 
+## Schritt 8d – Profile, Freunde und Notizbuch einrichten (einmal)
+
+1. Supabase → **SQL Editor** → **New query** → Inhalt von `supabase/update-4.sql` einfügen → **Run**.
+2. Danach gibt es für alle: **Profilbilder**, **Freunde (Folgen)** mit Profilseiten und das private **Notizbuch**
+   (Bereiche, Ordner, Seiten mit Text, Bildern und PDFs – Dateien liegen im privaten Speicher „notizen“).
+
+Weitere Funktionen ohne Einrichtung: **Desktop-Ansicht** mit Seitenleiste, **Lernplan-Kalender** (Themen auf Tage ziehen,
+Stunden planen, Lernuhr), **Probeklausuren ohne KI** (die App erzeugt neue Zahlen und Formulierungen) und **Quick Check**.
+
 ## Schritt 9 – KI einschalten (optional, kostet Geld)
 
 Ohne diesen Schritt funktioniert alles außer KI-Probeprüfungen, KI-Assistent,
@@ -162,6 +171,7 @@ config.js                      deine Supabase-Daten
 supabase/schema.sql            Datenbank + Sicherheitsregeln (komplett)
 supabase/update-2.sql          Nachtrag: Owner-Bereich (für bestehende Projekte)
 supabase/update-3.sql          Nachtrag: Fragen-Postfach
+supabase/update-4.sql          Nachtrag: Profilbilder, Freunde, Notizbuch
 supabase/functions/app/index.ts  Server-Funktion (KI, Passwort-Reset)
 .github/workflows/backup.yml   wöchentliches verschlüsseltes Backup
 .nojekyll / .gitignore         Hilfsdateien für GitHub
