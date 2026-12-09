@@ -96,6 +96,8 @@ Passwort-zurücksetzen und Konto-löschen durch den Owner.
    Lege dort am besten ein **monatliches Limit** fest.
 2. In Supabase: **Edge Functions → Deploy a new function → Via Editor**.
    Name: **`app`**. Inhalt von `supabase/functions/app/index.ts` hineinkopieren → **Deploy**.
+   Danach bei der Funktion **Details → „Verify JWT“ / „Enforce JWT verification“ ausschalten** und speichern.
+   (Die Funktion prüft den Login selbst. Mit den neuen Supabase-Schlüsseln klappt es sonst nicht.)
 3. **Edge Functions → Secrets** (oder **Project Settings → Edge Functions**) → neues Secret:
    - `ANTHROPIC_API_KEY` = dein Schlüssel
    - optional `KI_LIMIT_PRO_TAG` = z. B. `40` (Anfragen pro Person und Tag, Standard 60)

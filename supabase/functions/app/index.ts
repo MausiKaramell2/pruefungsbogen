@@ -8,7 +8,8 @@
 //   ANTHROPIC_API_KEY   (nötig für die KI)
 //   KI_MODELL           (optional, Standard: claude-sonnet-5-5)
 //   KI_LIMIT_PRO_TAG    (optional, Standard: 60 Anfragen pro Person und Tag)
-// SUPABASE_URL, SUPABASE_ANON_KEY und SUPABASE_SERVICE_ROLE_KEY setzt Supabase automatisch.
+// SUPABASE_URL und die Schlüssel (SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS) setzt Supabase automatisch.
+// Wichtig: In Supabase bei dieser Funktion "Verify JWT" AUSschalten – die Funktion prüft den Login selbst.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -25,8 +26,13 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return antwort({ fehler: "Nur POST" }, 405);
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
-  const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  // Neue Schlüssel (sb_publishable_ / sb_secret_) bevorzugen, alte als Ersatz
+  const ausJson = (name: string) => {
+    try { const o = JSON.parse(Deno.env.get(name) ?? "{}"); return o.default ?? Object.values(o)[0] ?? ""; } catch { return ""; }
+  };
+  const anon = ausJson("SUPABASE_PUBLISHABLE_KEYS") || Deno.env.get("SUPABASE_ANON_KEY") || "";
+  const service = ausJson("SUPABASE_SECRET_KEYS") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (!anon || !service) return antwort({ fehler: "Server-Schlüssel fehlen in der Edge Function." }, 500);
 
   // Wer fragt?
   const nutzerClient = createClient(url, anon, {
