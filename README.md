@@ -87,6 +87,20 @@ Eine Web-App im iOS-Stil zum Lernen für **APT 1** und **APT 2** (Fachinformatik
 3. In der App: **Mehr → Owner-Bereich**. Dort änderst du Ankündigung, Funktionen (an/aus), neue Themen, Texte, Fahrschul-Fragen und KI-Regeln.
 4. Alles wird erst als **Entwurf** gesichert. Mit **Vorschau** siehst nur du die Änderungen. Mit **Veröffentlichen** bekommen es alle (spätestens nach 90 Sekunden).
 
+## Schritt 8c – Fragen-Postfach einrichten (einmal)
+
+Der **Fragen-Katalog** im KI-Tab funktioniert sofort und kostenlos: Er hat fertige Antworten zu allen Themen
+(erklären, einfacher, Beispiele, Englisch, Eselsbrücke, typische Fehler, Prüfungsfrage).
+Damit Mitglieder neue Fragen an den Owner schicken können:
+
+1. Supabase → **SQL Editor** → **New query** → Inhalt von `supabase/update-3.sql` einfügen → **Run**.
+2. Neue Fragen erscheinen unter **Mehr → Owner-Bereich → Offene Fragen**.
+3. Antworten: selbst schreiben **oder** „Alle offenen Fragen für Claude kopieren“ → bei Claude einfügen →
+   die JSON-Antwort bei „Antworten von Claude einfügen“ einfügen → **Veröffentlichen**.
+
+Außerdem kann jede Person mit **„Eigene KI“** ihr eigenes Claude-, ChatGPT- oder Copilot-Abo nutzen
+(Coach-Text mit Lernstand wird kopiert) oder ein **KI-Paket** für ein Claude-Projekt herunterladen.
+
 ## Schritt 9 – KI einschalten (optional, kostet Geld)
 
 Ohne diesen Schritt funktioniert alles außer KI-Probeprüfungen, KI-Assistent,
@@ -147,6 +161,7 @@ index.html                     die App (HTML, CSS, JavaScript)
 config.js                      deine Supabase-Daten
 supabase/schema.sql            Datenbank + Sicherheitsregeln (komplett)
 supabase/update-2.sql          Nachtrag: Owner-Bereich (für bestehende Projekte)
+supabase/update-3.sql          Nachtrag: Fragen-Postfach
 supabase/functions/app/index.ts  Server-Funktion (KI, Passwort-Reset)
 .github/workflows/backup.yml   wöchentliches verschlüsseltes Backup
 .nojekyll / .gitignore         Hilfsdateien für GitHub

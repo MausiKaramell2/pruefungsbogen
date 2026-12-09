@@ -224,6 +224,7 @@ button.zeile:active,a.zeile:active,.zeile.klick:active{background:var(--fill)}
 .anhang img{width:100%;height:100%;object-fit:cover}
 .anhang button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:11px;cursor:pointer;padding:0}
 .anhang-knopf{width:34px;height:34px;border-radius:50%;border:.5px solid var(--sep);background:var(--card);color:var(--label);display:grid;place-items:center;cursor:pointer;flex:none;font-size:16px;padding:0}
+.kat-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kat-knoepfe .pille{margin:0}
 .blase .bilder{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .blase .bilder img{width:96px;height:96px;object-fit:cover;border-radius:10px}
 
@@ -1017,6 +1018,600 @@ const KI_PFAD=[
  {titel:"WiSo",themen:["ausbildung","arbeitsrecht","sozial","mitbestimmung","rechtsform","aufbauorg"]}
 ];
 
+/* =========================================================
+   DATEN: Fragen-Katalog (fertige Antworten pro Thema)
+   s = Stichwörter, e = einfacher, b = Beispiele, en = Englisch,
+   x = Eselsbrücke, f = typische Fehler
+   ========================================================= */
+/* Fragen-Katalog Teil 1: Wirtschaft & Projekte, Hardware, Zahlen */
+const KATALOG={
+pm:{s:"projekt projektmanagement projektphasen magisches dreieck stakeholder risiko projektmerkmale",
+e:"Ein Projekt ist wie eine Geburtstagsparty planen: Es passiert einmal, hat ein Ziel (tolle Party), ein Datum, ein Budget und Helfer. Wird es teurer oder später, leidet oft die Qualität – das ist das magische Dreieck.",
+b:"Beispiele für Projekte: neue Website für den Betrieb, 30 PCs austauschen, Umzug des Serverraums. Kein Projekt: jeden Morgen Tickets bearbeiten (das ist Routine).",
+en:"A project is unique, has a clear goal, a start and an end date, a budget and a team. Time, cost and quality depend on each other (the magic triangle).",
+x:"„E-Z-Z-B-T“: Einmalig, Ziel, Zeitlich begrenzt, Budget, Team.",
+f:"Routinearbeit ist kein Projekt. Und: Beim magischen Dreieck nicht nur „Kosten“ nennen – immer alle drei Ecken: Zeit, Kosten, Qualität."},
+netzplan:{s:"netzplan gantt balkendiagramm faz fez saz sez puffer kritischer pfad vorgang meilenstein",
+e:"Ein Netzplan zeigt, was nacheinander kommt. Du rechnest vorwärts (frühester Start und Ende) und rückwärts (spätester Start und Ende). Puffer = wie viele Tage ein Vorgang sich verspäten darf. Puffer 0 = kritischer Pfad.",
+b:"A dauert 3 Tage, danach B (2 Tage). FAZ A = 0, FEZ A = 3, FAZ B = 3, FEZ B = 5. Projekt dauert 5 Tage. Gantt: A als Balken Tag 0–3, B als Balken Tag 3–5.",
+en:"A network diagram shows the order of tasks. Forward pass: earliest start/finish. Backward pass: latest start/finish. Float = latest start − earliest start. Tasks with zero float form the critical path.",
+x:"Vorwärts = früh (FAZ/FEZ), rückwärts = spät (SAZ/SEZ). Puffer = Spät − Früh.",
+f:"Beim Vorwärtsrechnen den GRÖSSTEN FEZ der Vorgänger nehmen, beim Rückwärtsrechnen den KLEINSTEN SAZ der Nachfolger. Oft vertauscht!"},
+angebot:{s:"angebotsvergleich bezugskalkulation bezugspreis listenpreis rabatt skonto bareinkaufspreis zieleinkaufspreis bezugskosten fracht",
+e:"Du willst wissen, was du am Ende wirklich bezahlst. Vom Listenpreis ziehst du Rabatt ab, dann Skonto. Dann addierst du Versand. Das Ergebnis ist der Bezugspreis – nur den vergleichst du.",
+b:"Listenpreis 1.000 € − 10 % Rabatt = 900 € − 2 % Skonto = 882 € + 18 € Versand = 900 € Bezugspreis.",
+en:"Purchase price calculation: list price − discount = target price − cash discount = cash price + delivery costs = landed cost (Bezugspreis). Compare offers by landed cost.",
+x:"„Liebe Ziegen bellen beim Bauern“: Listenpreis → Zieleinkauf → Bareinkauf → Bezugskosten → Bezugspreis.",
+f:"Skonto auf den Preis NACH Rabatt rechnen, nicht auf den Listenpreis. Versandkosten bekommen kein Skonto."},
+nwa:{s:"nutzwertanalyse gewichtung kriterien punkte bewertung entscheidung vergleich",
+e:"Du vergleichst mehrere Angebote nicht nur nach dem Preis. Jedes Kriterium bekommt ein Gewicht (wie wichtig?). Dann gibst du Punkte. Punkte × Gewicht, alles addieren – die höchste Summe gewinnt.",
+b:"Kriterium Preis 40 %, Leistung 60 %. Notebook A: Preis 4 Punkte, Leistung 2 → 0,4×4 + 0,6×2 = 2,8. Notebook B: 2 und 4 → 0,8 + 2,4 = 3,2. B gewinnt.",
+en:"A weighted scoring model: give each criterion a weight, score each option, multiply score × weight and add up. The highest total wins.",
+x:"„Punkte mal Prozent, dann plus“.",
+f:"Gewichte müssen zusammen 100 % ergeben. Und nicht vergessen, am Ende die Summe zu bilden und eine Entscheidung zu nennen."},
+kaufvertrag:{s:"kaufvertrag angebot annahme lieferverzug mangelhafte lieferung zahlungsverzug annahmeverzug stoerung gewaehrleistung",
+e:"Ein Kaufvertrag entsteht durch zwei passende Erklärungen: Angebot + Annahme. Danach kann viel schiefgehen: Ware kommt zu spät, ist kaputt, oder der Kunde zahlt nicht.",
+b:"Lieferverzug: Laptops kommen 2 Wochen zu spät. Mangel: Monitor hat Pixelfehler. Zahlungsverzug: Kunde zahlt Rechnung nicht. Annahmeverzug: Kunde nimmt Ware nicht an.",
+en:"A sales contract needs an offer and an acceptance. Typical problems: late delivery, defective goods, late payment, refusal to accept goods.",
+x:"Bei Mangel zuerst „Nacherfüllung“ (reparieren oder neu liefern) – erst danach Rücktritt oder Preis mindern.",
+f:"Bei einem Mangel darfst du nicht sofort vom Vertrag zurücktreten. Erst Nacherfüllung verlangen und eine Frist setzen."},
+vertragsarten:{s:"vertragsarten werkvertrag dienstvertrag leasingvertrag mietvertrag sla kaufvertrag erfolg taetigkeit",
+e:"Werkvertrag = ein Ergebnis wird geschuldet (fertige Software). Dienstvertrag = nur die Arbeit wird geschuldet (Support-Stunden). Leasing = Nutzung gegen monatliche Rate. SLA = Vereinbarung über Servicequalität.",
+b:"Werkvertrag: Firma programmiert eine App. Dienstvertrag: Berater arbeitet 10 Stunden. Leasing: 20 Notebooks für 36 Monate. SLA: Reaktionszeit 4 Stunden.",
+en:"Contract for work: a result is owed. Service contract: only the activity is owed. Leasing: use for a monthly rate. SLA: agreed service quality (e.g. response time).",
+x:"Werk = Werk-Stück (Ergebnis). Dienst = Dienst-Zeit (Tätigkeit).",
+f:"Werk- und Dienstvertrag werden oft verwechselt. Frage dich: Wird ein fertiges Ergebnis geschuldet? Dann Werkvertrag."},
+maerkte:{s:"markt marktformen polypol oligopol monopol bedarfsanalyse angebot nachfrage marktforschung",
+e:"Ein Markt ist der Ort, wo Angebot und Nachfrage zusammenkommen. Viele Anbieter = Polypol, wenige = Oligopol, einer = Monopol. Mit der Bedarfsanalyse findest du heraus, was der Kunde wirklich braucht.",
+b:"Polypol: Bäckereien in einer Stadt. Oligopol: Mobilfunk (wenige große Anbieter). Monopol: früher die Bahn. Bedarfsanalyse: Interview, Fragebogen, Beobachtung.",
+en:"Market forms: many sellers = polypoly, few sellers = oligopoly, one seller = monopoly. A needs analysis finds out what the customer really needs.",
+x:"Poly = viele, Oligo = wenige, Mono = einer.",
+f:"Nicht Anbieter und Nachfrager verwechseln. Die Marktform zählt meist die Anbieter."},
+kosten:{s:"kosten stundensatz monatskosten fixe variable kosten abschreibung tco gesamtkosten",
+e:"Kosten rechnest du Schritt für Schritt: einmalige Kosten (Kauf) plus laufende Kosten (Strom, Wartung, Personal) für den Zeitraum. Stundensatz = Kosten pro Jahr geteilt durch Arbeitsstunden.",
+b:"Drucker A: 790 € + 10.000 S/W-Seiten × 0,05 € + 2.000 Farbseiten × 0,20 € + 70 € Wartung + 20 kWh × 0,27 € = 1.765,40 € im ersten Jahr.",
+en:"Total cost = one-time costs (purchase) + running costs (energy, maintenance, staff) over the period. Hourly rate = yearly costs ÷ working hours.",
+x:"„Erst kaufen, dann laufen“: Anschaffung + alle laufenden Kosten.",
+f:"Einheiten prüfen: Cent in Euro umrechnen! Und keine Kostenart vergessen (z. B. Energie oder Wartung)."},
+finanz:{s:"finanzierung ratendarlehen annuitaet leasing kauf kredit zinsen tilgung eigenkapital fremdkapital",
+e:"Kauf: Du zahlst alles sofort, das Gerät gehört dir. Kredit/Ratendarlehen: Die Bank leiht dir Geld, du zahlst Zinsen. Leasing: Du mietest das Gerät und zahlst monatlich, es gehört dem Leasinggeber.",
+b:"Ratendarlehen 12.000 € über 4 Jahre: Tilgung immer 3.000 €/Jahr, Zinsen werden jedes Jahr weniger. Leasing: 55 € pro Notebook und Monat, nach 3 Jahren zurückgeben.",
+en:"Buying: pay everything now, you own it. Loan: the bank lends money, you pay interest. Leasing: you rent the device and pay monthly; it belongs to the leasing company.",
+x:"Ratendarlehen = gleiche Tilgung, sinkende Rate. Annuität = gleiche Rate.",
+f:"Leasing ist nicht automatisch billiger. Rechne die Gesamtkosten über die ganze Laufzeit aus."},
+rechnung:{s:"rechnung pruefen pflichtangaben skonto mehrwertsteuer umsatzsteuer e-rechnung digitale rechnung xrechnung zugferd",
+e:"Eine Rechnung muss bestimmte Angaben haben (Name, Adresse, Datum, Nummer, Steuer). Du prüfst: Stimmen Menge, Preis, Rabatt und Rechnung? Seit 2025 gibt es zwischen Firmen die E-Rechnung (XRechnung, ZUGFeRD).",
+b:"Rechnung über 1.190 € brutto, 2 % Skonto bei Zahlung in 10 Tagen → du zahlst 1.166,20 €. E-Rechnung: XML-Datei, die eine Software automatisch lesen kann.",
+en:"An invoice needs mandatory details (names, addresses, date, number, tax). Check quantity, price and totals. E-invoices (XRechnung, ZUGFeRD) are machine-readable.",
+x:"Netto + 19 % = Brutto (× 1,19). Brutto ÷ 1,19 = Netto.",
+f:"Ein PDF per E-Mail ist KEINE E-Rechnung im Sinne des Gesetzes – sie muss strukturiert (XML) sein."},
+change:{s:"change management veraenderung mitarbeiter mitnehmen widerstand akzeptanz schulung kommunikation",
+e:"Bei Veränderungen haben Menschen oft Angst. Change-Management heißt: früh informieren, erklären warum, Mitarbeiter beteiligen und schulen. Dann machen sie mit.",
+b:"Neue Software im Büro: Infoveranstaltung, Key-User als Ansprechpartner, Schulungen, Feedback einsammeln, Hilfe-Seite.",
+en:"Change management helps people accept change: inform early, explain why, involve and train employees, collect feedback.",
+x:"„Informieren – Beteiligen – Schulen – Begleiten“.",
+f:"Nur „Schulung“ nennen reicht oft nicht. Auch Kommunikation und Beteiligung nennen."},
+lizenzen:{s:"lizenz lizenzen freeware shareware open source gpl mit proprietaer nutzungsrecht saas abo",
+e:"Freeware = kostenlos, aber geheimer Code. Shareware = erst testen, dann zahlen. Open Source = Code ist offen, ändern erlaubt. Proprietär = du kaufst nur das Recht zur Nutzung.",
+b:"Open Source: LibreOffice, Linux, Firefox. Freeware: viele kostenlose Tools. Proprietär: Microsoft Office (Abo pro Benutzer).",
+en:"Freeware is free but closed source. Shareware: try first, then pay. Open source: the code is open and may be changed. Proprietary: you buy a right to use it.",
+x:"Free = gratis, Open = offen. Gratis heißt nicht offen!",
+f:"Freeware und Open Source werden oft verwechselt. Open Source darf auch Geld kosten."},
+aufbauorg:{s:"aufbauorganisation organigramm stelle instanz stabsstelle einliniensystem mehrliniensystem stabliniensystem matrix ablauforganisation abteilung",
+e:"Die Aufbauorganisation zeigt, wer im Betrieb wem etwas sagen darf. Kleinste Einheit = Stelle. Stabsstellen beraten nur. Einlinie = ein Chef, Matrix = zwei Chefs.",
+b:"Einlinie: Azubi → Teamleiter → Abteilungsleiter. Stabsstelle: Datenschutzbeauftragter berät die Geschäftsführung. Matrix: Entwickler hat einen Fachchef und einen Projektchef.",
+en:"The organisational structure shows who reports to whom. The smallest unit is a position. Staff positions only advise. Line system: one boss. Matrix: two bosses.",
+x:"Aufbau = WER? Ablauf = WANN und in welcher Reihenfolge?",
+f:"Eine Stabsstelle darf KEINE Anweisungen an andere Stellen geben."},
+hardware:{s:"hardware pc komponenten cpu prozessor ram arbeitsspeicher mainboard gpu grafikkarte bios uefi cache netzteil kerne takt",
+e:"Ein PC ist wie eine Küche: CPU = Koch, RAM = Arbeitsfläche, SSD = Vorratsschrank, Mainboard = Küche, die alles verbindet. BIOS/UEFI startet den PC.",
+b:"Büro-PC: 4–6 Kerne, 16 GB RAM, 512 GB SSD. CAD-Arbeitsplatz: starke GPU, 32–64 GB RAM. Cache = kleiner, sehr schneller Speicher direkt an der CPU.",
+en:"The CPU does the calculations, RAM holds running programs, the SSD stores data permanently, the mainboard connects everything, and BIOS/UEFI starts the computer.",
+x:"Koch (CPU), Tisch (RAM), Schrank (SSD).",
+f:"RAM und Festplatte verwechseln: RAM ist flüchtig (Daten weg ohne Strom), SSD speichert dauerhaft."},
+speicher:{s:"massenspeicher ssd hdd festplatte nvme sata m.2 zugriffszeit lebensdauer",
+e:"HDD hat drehende Scheiben – billig, viel Platz, aber langsam und stoßempfindlich. SSD hat Speicherchips – schnell, leise, robust, aber pro GB teurer.",
+b:"Notebook: NVMe-SSD (schnell starten). Backup-Server mit vielen Daten: große HDDs. NVMe über PCIe ist viel schneller als SATA.",
+en:"An HDD uses spinning disks: cheap and large, but slow. An SSD uses flash chips: fast, silent and robust, but more expensive per GB.",
+x:"SSD = „Super schnell, Stoßfest, Dauert nicht“.",
+f:"SSD ist nicht unendlich haltbar (begrenzte Schreibzyklen). Und M.2 ist nur die Bauform – NVMe oder SATA ist der Anschluss-Standard."},
+schnittstellen:{s:"schnittstellen hdmi displayport dvi vga usb usb-c thunderbolt anschluss monitor bild ton",
+e:"Schnittstellen verbinden Geräte. Für Monitore: VGA (alt, analog), DVI (digital, nur Bild), HDMI und DisplayPort (digital, Bild + Ton). USB-C kann Daten, Strom und Bild über ein Kabel.",
+b:"Beamer mit Ton: HDMI. Notebook mit Dockingstation: USB-C/Thunderbolt (Laden + 2 Monitore + Netzwerk). Alter Beamer: VGA.",
+en:"VGA is old and analog. DVI is digital, video only. HDMI and DisplayPort carry video and audio. USB-C can carry data, power and video.",
+x:"„HDMI = Heimkino“ (Bild + Ton).",
+f:"DVI überträgt keinen Ton. Und nicht jedes USB-C-Kabel kann Bild übertragen."},
+ohm:{s:"elektrotechnik ohmsches gesetz spannung strom widerstand leistung volt ampere watt ohm milliampere ma",
+e:"Spannung (V) treibt den Strom (A) durch einen Widerstand (Ω). Leistung (W) = Spannung × Strom. Wie bei Wasser: Druck × Menge = Kraft.",
+b:"Gerät mit 325 mA an 230 V: erst mA in A umrechnen → 0,325 A. P = 230 V × 0,325 A = 74,75 W.",
+en:"Voltage (V) pushes current (A) through a resistance (Ω). U = R × I. Power P = U × I, measured in watts.",
+x:"U = R × I („URI“). P = U × I („PUI“).",
+f:"mA nicht vergessen umzurechnen: 325 mA = 0,325 A (÷ 1000). mA ist KEIN kW!"},
+strom:{s:"netzteil stromkosten energie kwh verbrauch leistung watt effizienz 80 plus energiekosten",
+e:"Stromkosten = Leistung in kW × Stunden × Preis pro kWh. Erst die Leistung ausrechnen, dann in kW umrechnen, dann mal Stunden und Preis.",
+b:"20 PCs sparen je 22,4 W. 448,5 W = 0,4485 kW × 1.600 h = 717,6 kWh × 0,27 € = 193,75 € pro Jahr.",
+en:"Energy cost = power in kW × hours × price per kWh. A power supply should have some reserve and good efficiency (80 PLUS).",
+x:"„Watt durch 1000, mal Stunden, mal Preis“.",
+f:"W in kW umrechnen (÷ 1000) und Cent in Euro! Und alle Geräte und Betriebsstunden mitrechnen."},
+kennzeichnung:{s:"barcode qr code rfid nfc kennzeichnung inventar scanner etikett",
+e:"Barcode = Striche, nur wenige Zeichen, Scanner braucht Sicht. QR-Code = Quadrat, viel mehr Daten, auch mit dem Handy lesbar. RFID = Funk-Chip, geht ohne Sicht und mehrere gleichzeitig.",
+b:"Barcode: Preis im Supermarkt. QR-Code: Link zur Bedienungsanleitung. RFID: Inventur im Lager, Zugangskarte.",
+en:"Barcode: lines, little data, needs line of sight. QR code: square, more data, phone-readable. RFID: radio chip, no line of sight needed.",
+x:"RFID = Radio, liest durch Kartons.",
+f:"RFID braucht keinen Sichtkontakt – das ist der wichtigste Vorteil, den viele vergessen."},
+ergonomie:{s:"ergonomie bildschirmarbeitsplatz homeoffice arbeitsplatz stuhl monitor tastatur maus licht arbeitsstaettenverordnung",
+e:"Ergonomie heißt: Der Arbeitsplatz passt zum Menschen, nicht umgekehrt. Monitor auf Augenhöhe, Licht von der Seite, guter Stuhl, Pausen.",
+b:"Homeoffice: externer Monitor, Tastatur und Maus zum Notebook, Headset, höhenverstellbarer Tisch. Tablet allein ist ungeeignet für 8 Stunden.",
+en:"Ergonomics means the workplace fits the person: screen at eye level, light from the side, good chair, keyboard and mouse, regular breaks.",
+x:"Oberkante Monitor = Augenhöhe, Abstand = Armlänge.",
+f:"Nur „guter Stuhl“ reicht nicht. Nenne mehrere Punkte und begründe sie (z. B. Monitor gegen Nackenschmerzen)."},
+greenit:{s:"green it nachhaltigkeit energie sparen recycling refurbished energielabel blauer engel stromsparen",
+e:"Green IT heißt: IT so nutzen, dass sie wenig Energie und Ressourcen verbraucht – beim Kauf, beim Nutzen und beim Entsorgen.",
+b:"Geräte mit Energielabel kaufen, Energiesparmodus, Thin Clients, Server virtualisieren, alte Geräte refurbished weitergeben oder recyceln.",
+en:"Green IT means using IT with little energy and few resources: buying efficient devices, saving power while using them and recycling them.",
+x:"Kaufen – Nutzen – Entsorgen: in jeder Phase sparen.",
+f:"Nicht nur Strom nennen: Auch Herstellung, Lebensdauer und Recycling gehören dazu."},
+bs:{s:"betriebssystem os schichtenmodell kernel treiber prozess speicherverwaltung dateisystem partition windows linux",
+e:"Das Betriebssystem ist der Chef im PC: Es verteilt Rechenzeit, Speicher und Geräte an die Programme. Schichten von unten: Hardware, BIOS/UEFI, Kernel, Betriebssystem, Anwendungen.",
+b:"Windows, Linux, macOS, Android. Aufgaben: Programme starten (Prozesse), RAM verteilen, Dateien speichern, Drucker über Treiber ansteuern, Benutzer anmelden.",
+en:"The operating system manages CPU time, memory, files and devices for all programs. Layers from bottom: hardware, BIOS/UEFI, kernel, operating system, applications.",
+x:"„Hans Baut Kleine Bunte Autos“: Hardware, BIOS, Kernel, Betriebssystem, Anwendungen.",
+f:"BIOS/UEFI liegt UNTER dem Kernel, nicht darüber."},
+zahlen:{s:"zahlensysteme binaer dual dezimal hexadezimal hex oktal umrechnen bit stellenwert",
+e:"Dezimal hat 10 Ziffern (0–9), binär nur 2 (0 und 1), hexadezimal 16 (0–9 und A–F). Jede Stelle ist mehr wert: binär 1, 2, 4, 8, 16 …",
+b:"Binär 1011 = 8 + 0 + 2 + 1 = 11. Dezimal 255 = binär 11111111 = hex FF. Hex 1A = 1×16 + 10 = 26.",
+en:"Decimal uses 10 digits, binary 2 (0 and 1), hexadecimal 16 (0–9, A–F). Each position has a higher value: 1, 2, 4, 8, 16 in binary.",
+x:"4 Bit = 1 Hex-Ziffer. 1111 = F = 15.",
+f:"Bei Hex: A=10 … F=15. Und beim Umrechnen von rechts anfangen (kleinste Stelle)."},
+einheiten:{s:"speichereinheiten kb kib mb mib gb gib byte bit bildgroesse aufloesung farbtiefe speicherbedarf",
+e:"1 Byte = 8 Bit. KB, MB, GB rechnen mit 1000. KiB, MiB, GiB rechnen mit 1024. Bildgröße = Breite × Höhe × Farbtiefe (in Bit) ÷ 8 = Byte.",
+b:"Bild 1920 × 1080, 24 Bit: 1920 × 1080 × 24 ÷ 8 = 6.220.800 Byte ≈ 5,93 MiB. 2 Kameras, 1 Bild/s à 48 KiB, 8 h: 2 × 28.800 × 48 KiB ÷ 1024 ÷ 1024 ≈ 2,64 GiB.",
+en:"1 byte = 8 bits. KB/MB/GB use 1000, KiB/MiB/GiB use 1024. Image size = width × height × colour depth in bits ÷ 8 = bytes.",
+x:"Mit „i“ = 1024 (binär), ohne „i“ = 1000.",
+f:"Nur durch 8 teilen, wenn du von Bit zu Byte gehst. KiB sind schon Byte! Und 1 Stunde = 3600 Sekunden, nicht 60."},
+uebertragung:{s:"uebertragungszeit datenrate bandbreite mbit mbits download simplex duplex halbduplex seriell parallel",
+e:"Übertragungszeit = Datenmenge ÷ Datenrate. Achtung: Datenmenge oft in Byte, Datenrate in Bit pro Sekunde – also erst umrechnen.",
+b:"Datei 500 MB über 100 Mbit/s: 500 × 8 = 4.000 Mbit ÷ 100 = 40 Sekunden. Simplex: Radio. Halbduplex: Funkgerät. Vollduplex: Telefon.",
+en:"Transfer time = amount of data ÷ data rate. Data is often in bytes, the rate in bits per second, so convert first (× 8).",
+x:"Byte → Bit: mal 8. „Bytes sind dick, Bits sind dünn“.",
+f:"Das × 8 vergessen ist der häufigste Fehler. Mbit/s ist nicht MB/s!"}
+,
+osi:{s:"osi schichtenmodell osimodell tcp ip modell layer schicht schichten referenzmodell protokolle bitübertragung sicherung vermittlung transport sitzung darstellung anwendung",
+e:"Das OSI-Modell teilt Netzwerk-Kommunikation in 7 Schichten. Wie bei einem Brief: Du schreibst (Anwendung), packst ein, adressierst, die Post transportiert. Jede Schicht hat nur eine Aufgabe. Das TCP/IP-Modell fasst es in 4 Schichten zusammen.",
+b:"Schicht 1 Kabel/Hub, 2 Switch/MAC, 3 Router/IP, 4 TCP/UDP mit Ports, 7 HTTP, DNS, SMTP. Beispiel: Ein Switch arbeitet auf Schicht 2, ein Router auf Schicht 3.",
+en:"The OSI model splits network communication into 7 layers: physical, data link, network, transport, session, presentation, application. The TCP/IP model uses 4 layers.",
+x:"Von oben (7) nach unten (1): „Alle Deutschen Studenten Trinken Verschiedene Sorten Bier“ = Anwendung, Darstellung, Sitzung, Transport, Vermittlung, Sicherung, Bitübertragung.",
+f:"Switch (2) und Router (3) verwechseln. Und TCP/UDP gehört auf Schicht 4, IP auf Schicht 3."},
+ipv4:{s:"ipv4 ip adresse subnetting subnetz subnetzmaske cidr netzadresse broadcast hosts gateway prefix",
+e:"Eine IPv4-Adresse hat 32 Bit, geschrieben als 4 Zahlen (0–255). Die Subnetzmaske sagt, welcher Teil das Netz und welcher der Rechner ist. /24 = 24 Bit Netz, 8 Bit für Hosts.",
+b:"192.168.10.0/24: Netzadresse .0, Broadcast .255, Hosts .1 bis .254 (254 Stück). /26 teilt das in 4 Netze à 62 Hosts: .0, .64, .128, .192.",
+en:"An IPv4 address has 32 bits (4 numbers, 0–255). The subnet mask shows the network part and the host part. Hosts per subnet = 2^(host bits) − 2.",
+x:"Hosts = 2 hoch freie Bits minus 2 (Netz + Broadcast).",
+f:"Die −2 vergessen. Und Netzadresse/Broadcast als Host-Adresse vergeben."},
+ipv6:{s:"ipv6 adresse 128 bit hexadezimal praefix kuerzen link local slaac",
+e:"IPv6 hat 128 Bit statt 32 – also sehr viele Adressen. Man schreibt sie in 8 Blöcken Hexadezimal. Führende Nullen darf man weglassen, und einmal viele Null-Blöcke durch :: ersetzen.",
+b:"2001:0db8:0000:0000:0000:0000:0000:0001 → 2001:db8::1. fe80::… = Link-Local (nur im lokalen Netz).",
+en:"IPv6 uses 128 bits, written as 8 hexadecimal blocks. Leading zeros can be removed and one group of zero blocks can be replaced by ::.",
+x:"„:: nur einmal“ – sonst weiß keiner, wie viele Nullen wo fehlen.",
+f:":: zweimal in einer Adresse verwenden – das ist verboten."},
+dhcp:{s:"dhcp ip vergabe automatisch dora discover offer request acknowledge lease server",
+e:"DHCP verteilt automatisch IP-Adressen an Geräte, wie eine Empfangsdame Zimmer verteilt. Ablauf: Discover, Offer, Request, Acknowledge (DORA).",
+b:"Laptop verbindet sich mit dem WLAN → bekommt vom Router IP, Subnetzmaske, Gateway und DNS-Server für eine bestimmte Zeit (Lease).",
+en:"DHCP gives devices IP settings automatically: IP address, subnet mask, gateway and DNS server. Process: Discover, Offer, Request, Acknowledge (DORA).",
+x:"DORA – wie Dora the Explorer.",
+f:"DHCP gibt nicht nur die IP, sondern auch Gateway und DNS mit. Drucker und Server bekommen meist feste Adressen (Reservierung)."},
+dns:{s:"dns domain name system namensaufloesung a record aaaa mx cname nslookup",
+e:"DNS ist das Telefonbuch des Internets: Es übersetzt Namen (www.ihk.de) in IP-Adressen.",
+b:"A-Record: Name → IPv4. AAAA: Name → IPv6. MX: Mailserver. CNAME: Alias. Test mit nslookup www.ihk.de.",
+en:"DNS is the phone book of the internet: it translates names like www.example.com into IP addresses.",
+x:"A = Adresse, MX = Mail eXchange.",
+f:"DNS gibt keine IP-Adressen an Geräte aus – das macht DHCP."},
+arp:{s:"mac adresse arp hardwareadresse address resolution protocol arp tabelle",
+e:"Die MAC-Adresse ist die feste Hardware-Adresse einer Netzwerkkarte (48 Bit). ARP findet zu einer IP-Adresse die passende MAC-Adresse im lokalen Netz.",
+b:"PC will an 192.168.1.20 senden: „Wer hat 192.168.1.20?“ (ARP-Request) → Antwort mit MAC 00:1A:2B:… Anzeigen mit arp -a.",
+en:"A MAC address is the 48-bit hardware address of a network card. ARP finds the MAC address that belongs to an IP address in the local network.",
+x:"IP = Wohnadresse, MAC = Name am Klingelschild.",
+f:"ARP funktioniert nur im lokalen Netz. Für andere Netze wird die MAC des Gateways gesucht."},
+netzbefehle:{s:"netzwerk befehle ping ipconfig tracert traceroute nslookup netstat fehlersuche arp",
+e:"Mit Befehlen findest du Netzwerkfehler: ipconfig zeigt deine IP, ping prüft, ob ein Gerät antwortet, tracert zeigt den Weg, nslookup prüft DNS.",
+b:"Kein Internet: ipconfig (IP da?) → ping Gateway → ping 8.8.8.8 → ping www.google.de (wenn das nicht geht, aber 8.8.8.8 schon: DNS-Problem).",
+en:"Network commands: ipconfig shows your IP, ping tests if a device answers, tracert shows the route, nslookup tests DNS.",
+x:"Von innen nach außen prüfen: eigener PC → Gateway → Internet → Name.",
+f:"ipconfig ist Windows, ip a/ifconfig ist Linux. Und ping-Fehler kann auch an einer Firewall liegen."},
+geraete:{s:"hub switch router access point topologie stern bus ring netzwerkgeraete bridge gateway",
+e:"Hub schickt alles an alle (alt). Switch schickt gezielt an das richtige Gerät (MAC). Router verbindet verschiedene Netze (IP). Access Point bringt Geräte per WLAN ins Netz. Häufigste Topologie: Stern.",
+b:"Büro: alle PCs am Switch (Stern), Switch am Router, Router zum Internet, Access Points für Laptops.",
+en:"A hub sends to everyone, a switch sends to the right device (MAC), a router connects different networks (IP), an access point connects Wi-Fi devices.",
+x:"Hub = Megafon, Switch = Postbote, Router = Grenzübergang.",
+f:"Switch und Router verwechseln. Ein Switch verbindet Geräte im selben Netz."},
+vlan:{s:"vlan virtuelles lan tagging 802.1q trunk router on a stick segmentierung",
+e:"Mit VLANs teilst du ein physisches Netz in mehrere logische Netze – wie Räume in einem Haus. Geräte in verschiedenen VLANs sehen sich nicht ohne Router.",
+b:"VLAN 10 Verwaltung, VLAN 20 Produktion, VLAN 30 Gäste. Trunk-Port trägt alle VLANs mit Tag (802.1Q). Router-on-a-Stick: ein Router-Port für alle VLANs.",
+en:"VLANs split one physical network into several logical networks. Devices in different VLANs need a router to talk to each other.",
+x:"VLAN = Wände im Großraumbüro.",
+f:"VLANs ohne Router können nicht miteinander reden – das ist Absicht (Sicherheit)."},
+wlan:{s:"wlan wifi 802.11 wpa2 wpa3 bluetooth mesh frequenz 2.4 ghz 5 ghz access point reichweite",
+e:"WLAN verbindet Geräte per Funk. 2,4 GHz = größere Reichweite, langsamer. 5/6 GHz = schneller, kürzere Reichweite. Verschlüsselung: WPA2 oder besser WPA3. Mesh = mehrere Access Points bilden ein großes Netz.",
+b:"Großes Büro: Mesh-System oder mehrere Access Points. Gäste: eigenes Gäste-WLAN. Bluetooth: Headset, Maus (kurze Reichweite).",
+en:"Wi-Fi connects devices by radio. 2.4 GHz has longer range, 5/6 GHz is faster. Use WPA2 or WPA3 encryption. Mesh uses several access points as one network.",
+x:"2,4 = weit, 5 = schnell.",
+f:"WEP und WPA (1) sind unsicher – nicht empfehlen."},
+vpn:{s:"vpn virtual private network tunnel site to site end to site remote access verschluesselung homeoffice ipsec",
+e:"Ein VPN baut einen verschlüsselten Tunnel durch das Internet. So sind die Daten sicher, als wärst du im Firmennetz.",
+b:"Homeoffice-Laptop → Firmennetz = End-to-Site (Remote Access). Filiale ↔ Zentrale über zwei Router = Site-to-Site.",
+en:"A VPN creates an encrypted tunnel through the internet, so data is safe as if you were inside the company network. Site-to-site connects networks, end-to-site connects one device.",
+x:"Site = Standort. Site-to-Site = Standort zu Standort.",
+f:"VPN macht nicht anonym oder virenfrei – es verschlüsselt nur den Transport."},
+firewall:{s:"firewall paketfilter stateful proxy dmz regeln ports zugriff schutz",
+e:"Eine Firewall ist der Türsteher im Netz: Sie lässt nur erlaubten Verkehr durch (nach Regeln für IP und Port). Ein Proxy leitet Anfragen stellvertretend weiter. Die DMZ ist ein Zwischenbereich für Server, die aus dem Internet erreichbar sein müssen.",
+b:"Regel: Port 443 (HTTPS) zum Webserver erlaubt, alles andere blockiert. Webserver und Mailserver stehen in der DMZ.",
+en:"A firewall is a bouncer for the network: it only lets allowed traffic through. A proxy forwards requests. A DMZ is a separate zone for public servers.",
+x:"DMZ = Vorgarten: Besucher dürfen rein, aber nicht ins Haus.",
+f:"Eine Firewall ersetzt keinen Virenschutz."},
+schutzziele:{s:"schutzziele vertraulichkeit integritaet verfuegbarkeit authentizitaet cia informationssicherheit",
+e:"Drei Hauptziele: Vertraulichkeit (nur Berechtigte lesen), Integrität (Daten sind unverändert und korrekt), Verfügbarkeit (Daten sind da, wenn man sie braucht). Dazu oft Authentizität (echt).",
+b:"Vertraulichkeit: Verschlüsselung. Integrität: Hashwert prüfen. Verfügbarkeit: RAID, Backup, USV.",
+en:"The main goals: confidentiality (only authorised people can read), integrity (data is correct and unchanged), availability (data is there when needed).",
+x:"CIA: Confidentiality, Integrity, Availability.",
+f:"Integrität heißt NICHT „geheim“, sondern „unverändert“."},
+bsi:{s:"bsi it grundschutz schutzbedarf normal hoch sehr hoch bausteine kompendium haertung",
+e:"Das BSI ist das Bundesamt für Sicherheit in der Informationstechnik. Der IT-Grundschutz hilft Firmen, Sicherheit Schritt für Schritt umzusetzen. Schutzbedarf: normal, hoch, sehr hoch.",
+b:"Aufgaben des BSI: warnen vor Sicherheitslücken, Standards (IT-Grundschutz) herausgeben, Produkte zertifizieren. Systemhärtung: unnötige Dienste aus, Updates, starke Passwörter.",
+en:"The BSI is the German Federal Office for Information Security. IT-Grundschutz is its standard for security measures. Protection needs: normal, high, very high.",
+x:"Schutzbedarf: normal – hoch – sehr hoch (3 Stufen).",
+f:"Schutzbedarf immer begründen: Was passiert, wenn die Daten weg oder öffentlich sind?"},
+malware:{s:"malware virus wurm trojaner ransomware spyware adware rootkit schadsoftware",
+e:"Malware ist Schadsoftware. Virus hängt sich an Dateien. Wurm verbreitet sich selbst übers Netz. Trojaner tarnt sich als nützliches Programm. Ransomware verschlüsselt Daten und will Lösegeld.",
+b:"Schutz: Updates, Virenscanner, keine unbekannten Anhänge öffnen, Backups (gegen Ransomware), Rechte begrenzen.",
+en:"Malware is harmful software. A virus attaches to files, a worm spreads by itself, a trojan pretends to be useful, ransomware encrypts data and demands money.",
+x:"Wurm kriecht selbst, Virus braucht einen Wirt.",
+f:"Gegen Ransomware hilft vor allem ein Offline-Backup."},
+phishing:{s:"phishing social engineering spear phishing e mail betrug manipulation awareness",
+e:"Phishing = gefälschte Nachrichten, die dich dazu bringen sollen, Passwörter oder Daten preiszugeben. Social Engineering = Menschen manipulieren statt Technik hacken.",
+b:"Mail „Ihr Konto wird gesperrt, klicken Sie hier“. Anruf „Hier ist der IT-Support, nennen Sie mir Ihr Passwort“. Schutz: Schulungen, Absender prüfen, nie Passwörter weitergeben.",
+en:"Phishing uses fake messages to steal passwords or data. Social engineering manipulates people instead of hacking technology.",
+x:"Erst prüfen, dann klicken.",
+f:"Technik allein hilft nicht – Schulung der Mitarbeiter immer nennen."},
+angriffe:{s:"angriffe ddos dos man in the middle mitm apt sinkholing brute force sql injection",
+e:"DDoS: viele Rechner überlasten einen Server. Man-in-the-Middle: jemand liest heimlich zwischen zwei Partnern mit. APT: lange, gezielte Angriffe. Sinkholing: schädlichen Verkehr umleiten.",
+b:"DDoS gegen Online-Shop am Black Friday. MITM im offenen WLAN. Schutz: Verschlüsselung (TLS, VPN), Firewalls, DDoS-Schutz beim Provider.",
+en:"DDoS: many computers overload a server. Man-in-the-middle: someone secretly reads between two partners. APT: long, targeted attack.",
+x:"DDoS = „Viele drängeln an der Tür“.",
+f:"DoS kommt von einem Rechner, DDoS von vielen (verteilt)."},
+auth:{s:"authentifizierung passwort passwoerter mfa 2fa zwei faktor biometrie sicheres passwort passwortmanager autorisierung",
+e:"Authentifizierung = beweisen, wer du bist. Faktoren: Wissen (Passwort), Besitz (Handy, Karte), Sein (Fingerabdruck). MFA = mindestens zwei verschiedene Faktoren.",
+b:"Sicheres Passwort: mind. 12 Zeichen, Groß/Klein, Zahlen, Sonderzeichen, kein Wörterbuchwort, für jedes Konto anders, im Passwortmanager speichern.",
+en:"Authentication proves who you are. Factors: knowledge (password), possession (phone), inherence (fingerprint). MFA uses at least two different factors.",
+x:"Wissen – Besitz – Sein.",
+f:"Zwei Passwörter sind KEINE Zwei-Faktor-Authentifizierung (beides Wissen). Authentifizierung ≠ Autorisierung (Rechte)."},
+krypto:{s:"verschluesselung symmetrisch asymmetrisch hash hashwert digitale signatur zertifikat ca public key private key aes rsa tls",
+e:"Symmetrisch: ein Schlüssel für alles (schnell). Asymmetrisch: öffentlicher und privater Schlüssel. Hash: Fingerabdruck von Daten. Signatur: mit dem privaten Schlüssel unterschreiben, jeder prüft mit dem öffentlichen.",
+b:"AES = symmetrisch (Festplatte verschlüsseln). RSA = asymmetrisch. HTTPS nutzt beides. SHA-256 = Hash. Zertifikat von einer CA bestätigt, wem ein öffentlicher Schlüssel gehört.",
+en:"Symmetric: one key (fast). Asymmetric: public and private key. A hash is a fingerprint of data. A digital signature is made with the private key and checked with the public key.",
+x:"Verschlüsseln an jemanden: SEIN öffentlicher Schlüssel. Signieren: MEIN privater Schlüssel.",
+f:"Hash ist KEINE Verschlüsselung – man kann ihn nicht zurückrechnen."},
+dsgvo:{s:"datenschutz dsgvo bdsg ldsg personenbezogene daten betroffenenrechte auskunft loeschung einwilligung tom",
+e:"Die DSGVO schützt personenbezogene Daten in der ganzen EU. Das BDSG ergänzt sie in Deutschland, das LDSG gilt in den Bundesländern. Firmen brauchen eine Rechtsgrundlage, z. B. Einwilligung oder Vertrag.",
+b:"Personenbezogen: Name, E-Mail, IP-Adresse, Foto. Rechte: Auskunft, Berichtigung, Löschung, Widerspruch. Maßnahmen (TOM): Zugriffsschutz, Verschlüsselung, Backup.",
+en:"The GDPR protects personal data in the EU. Germany adds the BDSG. Companies need a legal basis, e.g. consent or a contract. People have rights like access and deletion.",
+x:"EU = DSGVO, Bund = BDSG, Land = LDSG.",
+f:"Datenschutz (personenbezogene Daten) und Datensicherheit (alle Daten schützen) sind nicht dasselbe."},
+backup:{s:"datensicherung backup vollsicherung inkrementell differenziell 3 2 1 regel restore generationenprinzip",
+e:"Ein Backup ist eine Kopie deiner Daten für den Notfall. Vollsicherung = alles. Inkrementell = nur Änderungen seit der letzten Sicherung. Differenziell = alle Änderungen seit der letzten Vollsicherung.",
+b:"3-2-1-Regel: 3 Kopien, 2 verschiedene Medien, 1 außer Haus. Beispiel: Sonntag Voll, Mo–Sa inkrementell. Restore regelmäßig testen!",
+en:"A backup is a copy for emergencies. Full = everything. Incremental = changes since the last backup. Differential = changes since the last full backup. 3-2-1 rule.",
+x:"Inkrementell = klein und schnell sichern, langsam wiederherstellen.",
+f:"RAID ist KEIN Backup. Und ein Backup ohne Test-Wiederherstellung ist unsicher."},
+raid:{s:"raid raid0 raid1 raid5 raid6 raid10 spiegelung striping paritaet xor festplatten ausfallsicherheit",
+e:"RAID verbindet mehrere Festplatten. RAID 0: schnell, keine Sicherheit. RAID 1: Spiegel. RAID 5: Daten + Parität verteilt, eine Platte darf ausfallen. RAID 10: Spiegel + Striping.",
+b:"RAID 5 mit 4 × 2 TB: Nutzkapazität 3 × 2 = 6 TB. Parität mit XOR: 0110 XOR 1100 = 1010. Fällt eine Platte aus, rechnet man sie per XOR zurück.",
+en:"RAID combines several disks. RAID 0: fast, no safety. RAID 1: mirror. RAID 5: data plus parity, one disk may fail. RAID 10: mirror plus striping.",
+x:"XOR: gleich = 0, verschieden = 1.",
+f:"RAID ersetzt kein Backup (gelöscht ist auf allen Platten gelöscht). RAID 5 Kapazität: (n − 1) × Plattengröße."},
+storage:{s:"speichersysteme nas san das cloud speicher iaas saas paas fileserver",
+e:"NAS = Netzwerkspeicher mit eigenem Mini-Betriebssystem, über das normale Netz (Dateien). SAN = eigenes schnelles Speichernetz für Server (Blöcke). Cloud = Speicher beim Anbieter im Internet.",
+b:"Kleines Büro: NAS für gemeinsame Dateien. Rechenzentrum: SAN für virtuelle Server. Cloud: OneDrive, AWS S3. Cloud-Modelle: IaaS, PaaS, SaaS.",
+en:"NAS: network storage over the normal LAN (files). SAN: separate fast storage network for servers (blocks). Cloud: storage at a provider over the internet.",
+x:"NAS = Netzwerk-Ablage, SAN = Server-Autobahn.",
+f:"Bei Cloud immer Datenschutz (Serverstandort) und Internetabhängigkeit erwähnen."},
+virtual:{s:"virtualisierung hypervisor virtuelle maschine vm container thin client terminalserver vdi",
+e:"Virtualisierung = mehrere virtuelle Computer laufen auf einem echten Server. Der Hypervisor verteilt die Hardware. Ein Thin Client ist ein einfacher PC, der nur Bild anzeigt – gerechnet wird auf dem Server.",
+b:"Ein Server mit 5 VMs (Mail, Web, Datenbank …). Thin Clients im Callcenter: billig, leise, zentral wartbar, aber ohne Netz nicht nutzbar.",
+en:"Virtualisation runs several virtual computers on one real server; the hypervisor shares the hardware. A thin client only shows the screen; the server does the work.",
+x:"Thin Client = Fernseher, Server = Sender.",
+f:"Nachteil Thin Client nicht vergessen: Ohne Netzwerk/Server geht nichts."},
+cmd:{s:"cmd befehle batch skript kommandozeile dir cd copy xcopy robocopy del mkdir echo",
+e:"In der Kommandozeile (CMD) steuerst du Windows mit Befehlen. Ein Batch-Skript (.bat) führt viele Befehle nacheinander aus.",
+b:"dir (Inhalt anzeigen), cd (Ordner wechseln), mkdir (Ordner anlegen), copy/xcopy/robocopy (kopieren), del (löschen), echo (Text ausgeben).",
+en:"In the command prompt you control Windows with commands. A batch script (.bat) runs many commands one after another.",
+x:"robocopy = „Robust Copy“ (für große Backups).",
+f:"Leerzeichen in Pfaden: Pfad in Anführungszeichen setzen."}
+,
+pseudocode:{s:"pseudocode struktogramm nassi shneiderman pap programmablaufplan algorithmus darstellung symbole",
+e:"Pseudocode beschreibt ein Programm in einfacher Sprache, unabhängig von einer Programmiersprache. Struktogramm (Nassi-Shneiderman) und PAP zeigen dasselbe als Bild.",
+b:"WENN alter >= 18 DANN ausgabe(\"erwachsen\") SONST ausgabe(\"minderjährig\"). PAP: Raute = Verzweigung, Rechteck = Anweisung, Parallelogramm = Ein-/Ausgabe.",
+en:"Pseudocode describes a program in simple language, independent of a programming language. Structure charts (Nassi-Shneiderman) and flowcharts show the same as a picture.",
+x:"Raute = Frage, Rechteck = Tun, Parallelogramm = Rein/Raus.",
+f:"Im Struktogramm gibt es keine Pfeile/Sprünge. Und Schleifen-Bedingungen genau prüfen (< oder <=?)."},
+datentypen:{s:"datentypen variable integer int float double string char boolean bool array deklaration",
+e:"Ein Datentyp sagt, was in einer Variable stehen darf: ganze Zahl (Integer), Kommazahl (Float/Double), Text (String), ein Zeichen (Char), wahr/falsch (Boolean).",
+b:"alter: Integer = 17. preis: Double = 19.99. name: String = \"Azra\". bestanden: Boolean = true. note: Char = 'A'. Postleitzahl als String (führende 0!).",
+en:"A data type defines what a variable can hold: whole number (integer), decimal number (float/double), text (string), single character (char), true/false (boolean).",
+x:"Rechnen? → Zahl. Nur anzeigen (PLZ, Telefon)? → String.",
+f:"Postleitzahl oder Telefonnummer als Integer speichern – führende Nullen gehen verloren."},
+kontroll:{s:"kontrollstrukturen if else switch case schleife for while do while verzweigung bedingung",
+e:"Kontrollstrukturen steuern den Ablauf: if/else = Verzweigung, switch = viele Fälle, for = Zählschleife, while = Schleife solange Bedingung wahr, do-while = mindestens einmal.",
+b:"for (i = 1; i <= 10; i++) zählt 1 bis 10. while (eingabe != 0) liest weiter. do-while: Menü mindestens einmal anzeigen.",
+en:"Control structures: if/else (branch), switch (many cases), for (counting loop), while (loop while true), do-while (runs at least once).",
+x:"do-while = „erst tun, dann fragen“.",
+f:"Endlosschleife: Die Bedingung wird nie falsch (Zähler nicht erhöht)."},
+funktionen:{s:"funktionen methoden parameter rueckgabewert return aufruf call by value reference prozedur",
+e:"Eine Funktion ist ein wiederverwendbarer Programmteil. Du gibst Werte hinein (Parameter) und bekommst ein Ergebnis zurück (Rückgabewert).",
+b:"funktion brutto(netto: Double): Double { return netto * 1.19 } → brutto(100) gibt 119 zurück.",
+en:"A function is a reusable part of a program. You pass values in (parameters) and get a result back (return value).",
+x:"Rein = Parameter, raus = return.",
+f:"Rückgabewert vergessen oder Datentyp falsch angeben."},
+arrays:{s:"arrays feld liste index zweidimensional matrix laenge durchlaufen",
+e:"Ein Array speichert viele Werte vom gleichen Typ unter einem Namen. Jeder Wert hat einen Index – meist ab 0. 2D-Array = Tabelle mit Zeilen und Spalten.",
+b:"noten = [2, 1, 3]; noten[0] ist 2. Summe: for (i = 0; i < länge; i++) summe += noten[i]. 2D: sitzplan[zeile][spalte].",
+en:"An array stores many values of the same type under one name. Each value has an index, usually starting at 0. A 2D array is like a table.",
+x:"Index startet bei 0, letzter Index = Länge − 1.",
+f:"Index „Länge“ benutzen → außerhalb des Arrays (Fehler)."},
+zeiger:{s:"zeiger pointer adresse dereferenzieren new delete heap stack speicherleck c++",
+e:"Ein Zeiger speichert die Adresse einer Variable im Speicher, nicht den Wert selbst. Mit new reservierst du Speicher dynamisch, mit delete gibst du ihn frei.",
+b:"int x = 5; int* p = &x; *p = 7; → x ist jetzt 7. int* a = new int[10]; … delete[] a;",
+en:"A pointer stores the memory address of a variable, not the value. With new you reserve memory dynamically, with delete you free it.",
+x:"& = „Adresse von“, * = „Wert an der Adresse“.",
+f:"delete vergessen → Speicherleck."},
+compiler:{s:"compiler interpreter sprachwahl kompilieren bytecode jit ide debugger syntax fehler programmiersprache",
+e:"Ein Compiler übersetzt das ganze Programm vorher in Maschinencode (schnell beim Ausführen). Ein Interpreter übersetzt Zeile für Zeile beim Ausführen. Java nutzt beides (Bytecode + JVM).",
+b:"Compiler: C, C++. Interpreter: Python, JavaScript. IDE = Editor + Compiler + Debugger (z. B. IntelliJ, Visual Studio).",
+en:"A compiler translates the whole program before running (fast execution). An interpreter translates line by line while running. Java uses bytecode and a virtual machine.",
+x:"Compiler = Buch übersetzen, Interpreter = Dolmetscher.",
+f:"Logische Fehler findet kein Compiler – dafür braucht man Tests und den Debugger."},
+oop:{s:"oop objektorientierung klasse objekt kapselung attribut methode konstruktor getter setter private public",
+e:"Eine Klasse ist der Bauplan, ein Objekt ist das fertige Ding. Kapselung: Attribute sind privat, man ändert sie nur über Methoden (Getter/Setter). Der Konstruktor erstellt das Objekt.",
+b:"Klasse Auto (marke, farbe, fahren()). Objekt: meinAuto = new Auto(\"VW\", \"rot\"). private int kilometer; public void fahren(int km).",
+en:"A class is a blueprint, an object is the real thing. Encapsulation: attributes are private and changed only through methods. The constructor creates the object.",
+x:"Klasse = Keksform, Objekt = Keks.",
+f:"Klasse und Objekt verwechseln. Und Attribute public machen (bricht die Kapselung)."},
+vererbung:{s:"vererbung polymorphie abstrakte klasse interface ueberschreiben oberklasse unterklasse extends implements",
+e:"Vererbung: Eine Unterklasse übernimmt Attribute und Methoden der Oberklasse. Polymorphie: Gleicher Methodenname, aber jede Unterklasse macht es anders. Abstrakte Klasse: kein Objekt möglich. Interface: nur Methoden-Vorgaben.",
+b:"Versicherungsobjekt → Immobilie, KFZ. Beide haben restwertBerechnen(), aber jede rechnet anders (Polymorphie).",
+en:"Inheritance: a subclass takes attributes and methods from a superclass. Polymorphism: same method name, different behaviour in each subclass.",
+x:"„ist ein“ = Vererbung (KFZ ist ein Versicherungsobjekt).",
+f:"„hat ein“ ist keine Vererbung, sondern Assoziation/Komposition."},
+algo_sort:{s:"sortieralgorithmen bubblesort selectionsort insertionsort quicksort mergesort sortieren laufzeit",
+e:"Sortieralgorithmen bringen Daten in eine Reihenfolge. Bubblesort tauscht immer zwei Nachbarn, bis alles stimmt. Quicksort und Mergesort teilen die Liste und sind bei vielen Daten schneller.",
+b:"Bubblesort [5,2,4] → [2,5,4] → [2,4,5]. Laufzeit Bubblesort O(n²), Quicksort im Schnitt O(n log n).",
+en:"Sorting algorithms put data in order. Bubble sort swaps neighbours; quicksort and merge sort split the list and are faster for large data.",
+x:"Bubble = die größte Blase steigt nach oben.",
+f:"Bei Bubblesort die innere Schleife zu weit laufen lassen (Index außerhalb)."},
+algo_such:{s:"suchen lineare suche binaere suche rekursion laufzeit o notation fakultaet",
+e:"Lineare Suche prüft jedes Element nacheinander. Binäre Suche halbiert eine SORTIERTE Liste immer wieder – viel schneller. Rekursion: Eine Funktion ruft sich selbst auf, bis eine Abbruchbedingung erreicht ist.",
+b:"Binäre Suche in 1.000 Elementen: höchstens ca. 10 Schritte. Rekursion: fak(n) = n × fak(n − 1), fak(1) = 1.",
+en:"Linear search checks every element. Binary search halves a sorted list again and again. Recursion: a function calls itself until a base case is reached.",
+x:"Binär = Telefonbuch in der Mitte aufschlagen.",
+f:"Binäre Suche nur bei sortierten Daten. Rekursion ohne Abbruchbedingung → Absturz."},
+datenstrukturen:{s:"datenstrukturen liste verkettete liste stack stapel queue warteschlange baum binaerbaum hash tabelle map",
+e:"Stack = Stapel (zuletzt rein, zuerst raus – LIFO). Queue = Warteschlange (zuerst rein, zuerst raus – FIFO). Liste = Kette von Elementen. Baum = Verzweigung. Hash-Tabelle = schneller Zugriff über Schlüssel.",
+b:"Stack: Rückgängig-Funktion. Queue: Druckerwarteschlange. Hash-Map: Kundennummer → Kunde. Baum: Ordnerstruktur.",
+en:"Stack: last in, first out. Queue: first in, first out. Linked list: chain of elements. Tree: branching structure. Hash table: fast access by key.",
+x:"Stack = Tellerstapel, Queue = Supermarktkasse.",
+f:"LIFO und FIFO vertauschen."},
+lastenheft:{s:"lastenheft pflichtenheft anforderungen funktionale nichtfunktionale auftraggeber auftragnehmer requirements",
+e:"Lastenheft = WAS der Kunde will (schreibt der Auftraggeber). Pflichtenheft = WIE es umgesetzt wird (schreibt der Auftragnehmer). Funktional = was das System tut. Nicht-funktional = wie gut (schnell, sicher).",
+b:"Funktional: „Kunde kann Ticket anlegen“. Nicht-funktional: „Antwortzeit unter 2 Sekunden“, „DSGVO-konform“.",
+en:"Requirements specification (Lastenheft) = what the customer wants. Functional specification (Pflichtenheft) = how it will be built. Functional vs. non-functional requirements.",
+x:"Lasten = Wünsche des Kunden, Pflichten = Versprechen des Entwicklers.",
+f:"Wer schreibt was? Lastenheft = Auftraggeber, Pflichtenheft = Auftragnehmer."},
+usecase:{s:"uml use case anwendungsfall diagramm akteur include extend systemgrenze",
+e:"Ein Use-Case-Diagramm zeigt, wer (Akteure, Strichmännchen) was mit dem System machen kann (Anwendungsfälle, Ellipsen). Die Systemgrenze ist ein Rechteck.",
+b:"Akteur Kunde → „Störung melden“. Servicemitarbeiter → „Auftrag bearbeiten“ <<include>> „Rückmeldung geben“. <<extend>> = nur manchmal.",
+en:"A use case diagram shows actors (stick figures) and what they can do with the system (use cases, ovals) inside the system boundary.",
+x:"include = immer dabei, extend = extra, nur manchmal.",
+f:"Pfeilrichtung: <<include>> zeigt zum eingebundenen Fall, <<extend>> zeigt zum Basisfall."},
+aktivitaet:{s:"uml aktivitaetsdiagramm ablauf aktion entscheidung gabelung swimlane start ende",
+e:"Ein Aktivitätsdiagramm zeigt einen Ablauf Schritt für Schritt – wie ein Flussdiagramm. Start (schwarzer Punkt), Aktionen (abgerundete Rechtecke), Entscheidungen (Raute), Ende.",
+b:"Bestellung: Start → Ware prüfen → [verfügbar?] ja → versenden / nein → Kunde informieren → Ende. Swimlanes zeigen, wer was macht.",
+en:"An activity diagram shows a process step by step: start node, actions, decisions (diamond), forks and an end node.",
+x:"Raute = Entscheidung, Balken = parallel.",
+f:"Bedingungen an Entscheidungen in [eckige Klammern] schreiben."},
+klassendia:{s:"uml klassendiagramm klasse attribute methoden assoziation multiplizitaet aggregation komposition sichtbarkeit",
+e:"Ein Klassendiagramm zeigt Klassen als Kästen: Name, Attribute, Methoden. Linien zeigen Beziehungen: Vererbung (Dreieck), Assoziation, Aggregation (leere Raute), Komposition (volle Raute).",
+b:"Klasse Kunde: - name: String, + bestellen(): void. Kunde 1 —— * Bestellung. + = public, - = private, # = protected.",
+en:"A class diagram shows classes with name, attributes and methods, and relationships like inheritance, association, aggregation and composition.",
+x:"Leere Raute = locker (Aggregation), volle Raute = fest (Komposition).",
+f:"Dreieck der Vererbung zeigt zur OBERKLASSE."},
+sequenz:{s:"uml sequenzdiagramm lebenslinie nachricht aufruf antwort zeit objekte",
+e:"Ein Sequenzdiagramm zeigt, welche Objekte sich in welcher Reihenfolge Nachrichten schicken. Die Zeit läuft von oben nach unten.",
+b:"Kunde → Shop: bestellen(); Shop → Lager: pruefeBestand(); Lager → Shop: ok (gestrichelte Antwort).",
+en:"A sequence diagram shows which objects send messages to each other in which order. Time runs from top to bottom.",
+x:"Oben früher, unten später.",
+f:"Antworten werden gestrichelt gezeichnet, Aufrufe durchgezogen."},
+zustand:{s:"uml zustandsdiagramm zustand uebergang ereignis automat start end",
+e:"Ein Zustandsdiagramm zeigt, in welchen Zuständen ein Objekt sein kann und durch welche Ereignisse es wechselt.",
+b:"Ticket: Neu → (zuweisen) → In Bearbeitung → (lösen) → Gelöst → (schließen) → Geschlossen.",
+en:"A state diagram shows the states of an object and the events that change them.",
+x:"Zustand = Adjektiv (offen, gesperrt), Übergang = Verb (öffnen).",
+f:"Zustände sind keine Tätigkeiten – das gehört ins Aktivitätsdiagramm."},
+testen:{s:"testen test blackbox whitebox unittest integrationstest systemtest abnahmetest testfall grenzwert aequivalenzklassen",
+e:"Blackbox: Du testest von außen, nur Eingabe und Ausgabe. Whitebox: Du kennst den Code. Ebenen: Unittest (eine Funktion), Integrationstest (Zusammenspiel), Systemtest, Abnahmetest (Kunde).",
+b:"Alterprüfung ab 18: Testfälle 17 (nein), 18 (ja), 19 (ja), -1 (Fehler), \"abc\" (Fehler). Das sind Grenzwerte und Äquivalenzklassen.",
+en:"Black-box: test from outside (input/output). White-box: you know the code. Levels: unit, integration, system and acceptance test.",
+x:"Grenzwerte: knapp drunter, genau drauf, knapp drüber.",
+f:"Nur „gute“ Eingaben testen. Ungültige Eingaben und Grenzwerte gehören dazu."},
+vorgehen:{s:"vorgehensmodelle wasserfall v modell scrum agil sprint product owner scrum master kanban",
+e:"Wasserfall: Phasen nacheinander, wenig Änderungen. V-Modell: zu jeder Phase ein passender Test. Scrum: agil in kurzen Sprints, Rollen Product Owner, Scrum Master, Entwicklerteam.",
+b:"Wasserfall: Behördensoftware mit festen Anforderungen. Scrum: App, deren Wünsche sich oft ändern. Daily Scrum jeden Tag 15 Minuten.",
+en:"Waterfall: phases one after another. V-model: a test for each phase. Scrum: agile, short sprints, roles product owner, scrum master and developers.",
+x:"Scrum-Rollen: PO = Was, SM = Wie gut läuft's, Team = Bauen.",
+f:"Der Scrum Master ist kein Chef, sondern Coach."},
+architektur:{s:"architektur mvc model view controller schichten client server drei schichten microservices",
+e:"MVC trennt Daten (Model), Anzeige (View) und Steuerung (Controller). Schichtenarchitektur: Präsentation – Logik – Daten. Client-Server: Der Client fragt, der Server antwortet.",
+b:"Webshop: Browser (Client) → Webserver (Logik) → Datenbank (Daten). In MVC: Produktliste = View, Produkt = Model, Klick auf „Kaufen“ = Controller.",
+en:"MVC separates data (model), display (view) and control (controller). Layered architecture: presentation, logic, data. Client-server: the client asks, the server answers.",
+x:"Model = Daten, View = Sehen, Controller = Steuern.",
+f:"Logik in die View packen – das soll MVC gerade vermeiden."},
+patterns:{s:"entwurfsmuster design patterns singleton observer factory strategy adapter mvc",
+e:"Entwurfsmuster sind bewährte Lösungen für typische Probleme. Singleton: nur ein Objekt. Observer: viele werden bei Änderung benachrichtigt. Factory: Objekte zentral erzeugen.",
+b:"Singleton: Datenbankverbindung. Observer: Newsletter-Abonnenten, Event-Listener. Adapter: altes Interface an neues anpassen.",
+en:"Design patterns are proven solutions for common problems. Singleton: only one object. Observer: many objects are notified of changes. Factory: creates objects centrally.",
+x:"Observer = YouTube-Abo mit Glocke.",
+f:"Singleton nicht für alles benutzen – erschwert Tests."},
+api:{s:"schnittstellen rest api json xml csv http get post put delete endpoint datenaustausch",
+e:"Eine API ist eine Schnittstelle, über die Programme Daten austauschen. REST nutzt HTTP: GET (lesen), POST (anlegen), PUT (ändern), DELETE (löschen). Daten oft als JSON, XML oder CSV.",
+b:"GET /kunden/5 → {\"id\":5,\"name\":\"Meier\"}. CSV: id;name / 5;Meier. XML: <kunde><id>5</id></kunde>.",
+en:"An API lets programs exchange data. REST uses HTTP methods: GET read, POST create, PUT update, DELETE remove. Data formats: JSON, XML, CSV.",
+x:"CRUD = Create (POST), Read (GET), Update (PUT), Delete (DELETE).",
+f:"GET soll nichts ändern – Änderungen nur mit POST/PUT/DELETE."},
+git:{s:"versionsverwaltung git commit branch merge push pull repository konflikt github",
+e:"Git speichert alle Versionen deines Codes. Commit = Speicherpunkt. Branch = eigener Arbeitszweig. Merge = Zweige zusammenführen. Push/Pull = mit dem Server (z. B. GitHub) abgleichen.",
+b:"git add . → git commit -m \"Login gebaut\" → git push. Neue Funktion im Branch feature/login, danach Merge in main.",
+en:"Git stores all versions of your code. Commit = save point, branch = separate line of work, merge = combine branches, push/pull = sync with a server.",
+x:"Commit = Speicherstand im Spiel.",
+f:"Direkt auf main arbeiten und große Commits ohne Beschreibung machen."},
+ergosoft:{s:"softwareergonomie barrierefreiheit usability dialoggestaltung iso 9241 bitv kontrast screenreader",
+e:"Softwareergonomie heißt: Programme sind leicht zu bedienen. Barrierefreiheit heißt: auch Menschen mit Einschränkungen können sie nutzen (Screenreader, Kontrast, Tastatur).",
+b:"Grundsätze (ISO 9241-110): aufgabenangemessen, selbstbeschreibend, erwartungskonform, fehlertolerant, steuerbar. Barrierefrei: Alt-Texte für Bilder, große Schrift, guter Kontrast.",
+en:"Software ergonomics means programs are easy to use. Accessibility means people with disabilities can use them too (screen readers, contrast, keyboard).",
+x:"„Selbsterklärend, fehlerverzeihend, erwartungskonform“.",
+f:"Nur „schönes Design“ nennen – Ergonomie heißt Bedienbarkeit."},
+secdev:{s:"sicher programmieren sql injection xss cross site scripting eingabevalidierung prepared statement owasp",
+e:"Sicher programmieren heißt: Nie Benutzereingaben blind vertrauen. SQL-Injection: Angreifer schmuggelt SQL in ein Eingabefeld. XSS: Angreifer schmuggelt JavaScript in eine Webseite.",
+b:"Gefährlich: \"SELECT * FROM user WHERE name='\" + eingabe + \"'\". Sicher: Prepared Statements. Gegen XSS: Ausgaben escapen.",
+en:"Secure coding means never trusting user input. SQL injection smuggles SQL into a form field; XSS smuggles JavaScript into a web page. Use prepared statements and escaping.",
+x:"Eingabe = immer verdächtig.",
+f:"Nur im Browser prüfen reicht nicht – auch der Server muss prüfen."},
+monitoring:{s:"monitoring logging logdatei dokumentation protokollierung ueberwachung alarm systemdokumentation benutzerdokumentation",
+e:"Monitoring überwacht Systeme laufend (CPU, Speicher, Dienste) und schlägt Alarm. Logging schreibt auf, was passiert (Logdateien). Dokumentation erklärt das System für Admins und Benutzer.",
+b:"Monitoring: Alarm, wenn die Festplatte zu 90 % voll ist. Log: „12:03 Login fehlgeschlagen für user1“. Alte Logs nach Frist löschen (Datenschutz).",
+en:"Monitoring watches systems all the time and raises alarms. Logging writes down what happens. Documentation explains the system for admins and users.",
+x:"Monitoring = Rauchmelder, Logging = Tagebuch.",
+f:"Logs mit personenbezogenen Daten unbegrenzt speichern – Datenschutz beachten."}
+,
+daten:{s:"daten datenarten strukturiert unstrukturiert semistrukturiert datenqualitaet stammdaten bewegungsdaten metadaten",
+e:"Strukturierte Daten passen in eine Tabelle (Kundenliste). Unstrukturierte nicht (Fotos, E-Mails). Semistrukturiert = mit Struktur-Markierungen (JSON, XML). Gute Datenqualität heißt: richtig, vollständig, aktuell, ohne Doppelte.",
+b:"Stammdaten ändern sich selten (Kundenadresse). Bewegungsdaten entstehen ständig (Bestellungen). Metadaten = Daten über Daten (Erstelldatum eines Fotos).",
+en:"Structured data fits into tables, unstructured data does not (photos, emails), semi-structured data has tags (JSON, XML). Good data quality: correct, complete, current, no duplicates.",
+x:"Stamm = bleibt, Bewegung = bewegt sich.",
+f:"JSON ist nicht unstrukturiert, sondern semistrukturiert."},
+dbgrund:{s:"datenbank grundlagen dbms relational nosql tabelle datensatz primaerschluessel fremdschluessel redundanz",
+e:"Eine Datenbank speichert Daten geordnet. Relationale Datenbanken nutzen Tabellen mit Zeilen (Datensätze) und Spalten (Attribute). Primärschlüssel = eindeutige ID. Fremdschlüssel = Verweis auf eine andere Tabelle.",
+b:"Tabelle Kunde (KundenID PK, Name). Tabelle Ticket (TicketID PK, KundenID FK). NoSQL: MongoDB (Dokumente), Redis (Schlüssel-Wert).",
+en:"A database stores data in an organised way. Relational databases use tables with rows and columns. A primary key is a unique ID; a foreign key points to another table.",
+x:"PK = Personalausweis, FK = Verweis auf den Ausweis eines anderen.",
+f:"Ein Primärschlüssel darf nicht doppelt und nicht leer (NULL) sein."},
+erm:{s:"er modell entity relationship erm relationenschema entitaet beziehung kardinalitaet 1:n n:m attribute chen",
+e:"Ein ER-Modell zeigt Dinge (Entitäten, Rechtecke), ihre Eigenschaften (Attribute, Ellipsen) und Beziehungen (Rauten) mit Kardinalität: 1:1, 1:n, n:m.",
+b:"Kunde 1 —— eröffnet —— n Ticket. Mitarbeiter n —— führt aus —— m Tätigkeit. Bei n:m braucht man im Relationenschema eine Zwischentabelle.",
+en:"An ER model shows entities (rectangles), attributes (ovals) and relationships (diamonds) with cardinalities 1:1, 1:n, n:m.",
+x:"n:m → immer Zwischentabelle.",
+f:"Bei 1:n kommt der Fremdschlüssel auf die n-Seite (zum Ticket, nicht zum Kunden)."},
+normal:{s:"normalisierung normalform 1nf 2nf 3nf redundanz anomalien atomar abhaengigkeit",
+e:"Normalisierung entfernt doppelte Daten (Redundanz). 1NF: jede Zelle nur ein Wert. 2NF: alles hängt vom ganzen Schlüssel ab. 3NF: keine Abhängigkeit zwischen Nicht-Schlüssel-Spalten.",
+b:"1NF-Verstoß: Spalte „Telefon: 0151…, 0171…“. 3NF-Verstoß: PLZ und Ort in der Kundentabelle (Ort hängt von PLZ ab) → eigene Tabelle Ort.",
+en:"Normalisation removes redundancy. 1NF: one value per cell. 2NF: everything depends on the whole key. 3NF: no dependencies between non-key columns.",
+x:"„Der Schlüssel, der ganze Schlüssel und nichts als der Schlüssel.“",
+f:"2NF ist nur bei zusammengesetzten Schlüsseln ein Thema."},
+sql_select:{s:"sql select where order by abfrage like between in distinct as alias and or",
+e:"Mit SELECT holst du Daten aus einer Tabelle. FROM sagt welche Tabelle, WHERE filtert Zeilen, ORDER BY sortiert (ASC aufsteigend, DESC absteigend).",
+b:"SELECT Name, Ort FROM Kunde WHERE Ort = 'Köln' ORDER BY Name ASC; LIKE 'M%' = beginnt mit M. BETWEEN 10 AND 20.",
+en:"SELECT gets data from a table. FROM names the table, WHERE filters rows, ORDER BY sorts (ASC ascending, DESC descending).",
+x:"SELECT – FROM – WHERE – ORDER BY: „Sie Fahren Wir Ordnen“.",
+f:"Text in einfache Anführungszeichen setzen ('Köln'). Und ORDER BY immer ans Ende."},
+sql_agg:{s:"sql count sum avg min max group by having aggregat gruppieren distinct",
+e:"Aggregatfunktionen rechnen über mehrere Zeilen: COUNT zählt, SUM addiert, AVG Durchschnitt, MIN/MAX. GROUP BY bildet Gruppen. HAVING filtert Gruppen (WHERE filtert vorher Zeilen).",
+b:"SELECT Prioritaet, COUNT(TicketID) FROM Ticket GROUP BY Prioritaet; SELECT COUNT(DISTINCT KundenID) FROM Ticket; … HAVING COUNT(*) > 5.",
+en:"Aggregate functions work over many rows: COUNT, SUM, AVG, MIN, MAX. GROUP BY builds groups. HAVING filters groups, WHERE filters rows before grouping.",
+x:"„Sie Fahren Wir Gerne Hin Oft“: SELECT FROM WHERE GROUP BY HAVING ORDER BY.",
+f:"Jede Spalte im SELECT ohne Aggregat muss auch im GROUP BY stehen. COUNT(*) > 5 gehört in HAVING, nicht WHERE."},
+sql_join:{s:"sql join inner join left join right join unterabfrage subquery verknuepfen on tabellen",
+e:"Mit JOIN verbindest du Tabellen über Schlüssel. INNER JOIN: nur Zeilen mit Partner. LEFT JOIN: alle Zeilen der linken Tabelle, auch ohne Partner. Unterabfrage: SELECT im SELECT.",
+b:"SELECT k.Name, t.TicketID FROM Kunde k INNER JOIN Ticket t ON k.KundenID = t.KundenID; Kunden ohne Ticket: LEFT JOIN … WHERE t.TicketID IS NULL.",
+en:"JOIN connects tables by keys. INNER JOIN: only matching rows. LEFT JOIN: all rows of the left table, even without a match. A subquery is a SELECT inside another query.",
+x:"LEFT = links bleibt alles.",
+f:"ON-Bedingung vergessen → jede Zeile mit jeder (kartesisches Produkt)."},
+sql_ddl:{s:"sql ddl dml dcl create table alter drop insert update delete view grant revoke rechte",
+e:"DDL baut die Struktur (CREATE, ALTER, DROP). DML ändert Daten (INSERT, UPDATE, DELETE). DCL vergibt Rechte (GRANT, REVOKE). Eine View ist eine gespeicherte Abfrage.",
+b:"CREATE TABLE Kunde (KundenID INT PRIMARY KEY, Name VARCHAR(50)); UPDATE Kunde SET Ort='Bonn' WHERE KundenID=5; GRANT SELECT ON Kunde TO azubi;",
+en:"DDL builds structure (CREATE, ALTER, DROP). DML changes data (INSERT, UPDATE, DELETE). DCL manages rights (GRANT, REVOKE). A view is a saved query.",
+x:"D-D-L = Definieren, D-M-L = Manipulieren, D-C-L = Control (Rechte).",
+f:"UPDATE oder DELETE ohne WHERE ändert ALLE Zeilen!"},
+sql_datum:{s:"sql datum datumsfunktionen year month day now current_date datediff case when",
+e:"Mit Datumsfunktionen holst du Teile aus einem Datum (YEAR, MONTH, DAY) oder rechnest mit Datum. CASE WHEN ist ein Wenn-Dann in SQL.",
+b:"WHERE YEAR(Vertragsbeginn) = 2022 AND MONTH(Vertragsbeginn) = 5. SELECT Name, CASE WHEN Umsatz > 1000 THEN 'A' ELSE 'B' END AS Klasse FROM Kunde;",
+en:"Date functions extract parts of a date (YEAR, MONTH, DAY) or calculate with dates. CASE WHEN is an if-then inside SQL.",
+x:"CASE … WHEN … THEN … ELSE … END – das END nicht vergessen.",
+f:"Datumsfunktionen heißen je nach Datenbank anders – in der Prüfung steht die Syntax im Belegsatz."},
+logik:{s:"logik logikgatter and or not xor nand nor wahrheitstabelle gatter schaltung",
+e:"Logikgatter verknüpfen 0 und 1. AND: nur 1, wenn beide 1. OR: 1, wenn mindestens einer 1. NOT: dreht um. XOR: 1, wenn beide verschieden.",
+b:"1 AND 0 = 0. 1 OR 0 = 1. NOT 1 = 0. 1 XOR 1 = 0. XOR wird bei RAID 5 für die Parität benutzt.",
+en:"Logic gates combine 0 and 1. AND: 1 only if both are 1. OR: 1 if at least one is 1. NOT inverts. XOR: 1 if both are different.",
+x:"XOR = „entweder oder, aber nicht beides“.",
+f:"OR und XOR verwechseln: Bei 1 und 1 ist OR = 1, XOR = 0."},
+schaltalgebra:{s:"schaltalgebra de morgan kv diagramm vereinfachen boolesche algebra term",
+e:"Mit Schaltalgebra vereinfachst du logische Ausdrücke. De Morgan: NICHT(A UND B) = NICHT A ODER NICHT B. Ein KV-Diagramm hilft, Terme grafisch zu vereinfachen.",
+b:"¬(A ∧ B) = ¬A ∨ ¬B. ¬(A ∨ B) = ¬A ∧ ¬B. A ∧ 1 = A, A ∨ 1 = 1.",
+en:"Boolean algebra simplifies logical expressions. De Morgan: NOT(A AND B) = NOT A OR NOT B. A Karnaugh map simplifies terms graphically.",
+x:"De Morgan: Balken teilen, Zeichen tauschen.",
+f:"Bei De Morgan vergessen, AND ↔ OR zu tauschen."},
+kommunikation:{s:"kommunikation vier ohren modell schulz von thun sachinhalt selbstoffenbarung beziehung appell kundengespraech aktives zuhoeren",
+e:"Jede Nachricht hat 4 Seiten: Sachinhalt (Fakten), Selbstoffenbarung (was ich über mich sage), Beziehung (was ich von dir halte), Appell (was du tun sollst).",
+b:"Kunde: „Die Preise sind zu hoch!“ Sache: Preis ist hoch. Selbstoffenbarung: Ich bin unzufrieden. Beziehung: Ihr nutzt mich aus. Appell: Senkt die Preise!",
+en:"Every message has four sides: facts, self-revelation, relationship and appeal (Schulz von Thun's four-ears model).",
+x:"S-S-B-A: Sache, Selbst, Beziehung, Appell.",
+f:"Beziehung und Selbstoffenbarung verwechseln: Selbst = über mich, Beziehung = über uns."},
+support:{s:"service support first level second level third level ticket ticketsystem sla eskalation helpdesk itil crm hotline",
+e:"Support hat Stufen: 1st Level nimmt an und löst einfache Fälle, 2nd Level Spezialisten, 3rd Level Hersteller/Entwickler. Ein Ticketsystem dokumentiert alles. Das SLA legt Reaktionszeiten fest.",
+b:"Passwort vergessen → 1st Level. Server-Fehler → 2nd Level. Fehler im Programmcode → 3rd Level. Hotline-Kosten: Bereitschaftszeit + Minuten pro Level × Minutensatz.",
+en:"Support levels: 1st level takes calls and solves simple problems, 2nd level specialists, 3rd level vendor/developers. A ticket system documents everything; the SLA sets response times.",
+x:"Je höher das Level, desto spezieller und teurer.",
+f:"Eskalation heißt nicht Streit, sondern Weitergabe an das nächste Level."},
+englisch:{s:"englisch english fachtexte uebersetzen vokabeln manual datasheet",
+e:"In der Prüfung gibt es oft englische Texte (Datenblätter, Anleitungen). Du musst nicht jedes Wort kennen – such die wichtigen Fachwörter und Zahlen.",
+b:"„The device supports up to 4 displays“ = Das Gerät unterstützt bis zu 4 Bildschirme. „Warranty: 3 years“ = Garantie 3 Jahre. „Power consumption“ = Stromverbrauch.",
+en:"In the exam you often get English texts like datasheets or manuals. You do not need every word – look for key terms and numbers.",
+x:"Zuerst Frage lesen, dann im Text nur danach suchen.",
+f:"Wort für Wort übersetzen kostet zu viel Zeit."},
+ki:{s:"kuenstliche intelligenz ki ai machine learning chatbot llm neuronales netz training bias halluzination",
+e:"Künstliche Intelligenz sind Programme, die aus Daten lernen und z. B. Texte verstehen oder Bilder erkennen. Ein Chatbot kann Kundenfragen beantworten. KI kann aber auch Fehler machen (Halluzination) oder unfair sein (Bias).",
+b:"KI-Chatbot im Support: Vorteile 24/7 erreichbar, schnell, günstig. Nachteile: falsche Antworten, Datenschutz, keine Empathie, Einrichtungskosten.",
+en:"Artificial intelligence means programs that learn from data, e.g. to understand text or recognise images. Chatbots answer questions, but AI can be wrong (hallucination) or biased.",
+x:"KI = schnell und immer da, aber nicht immer richtig.",
+f:"Nur Vorteile nennen – in der Prüfung immer auch Nachteile und Datenschutz."},
+ausbildung:{s:"ausbildung bbig berufsbildungsgesetz ausbildungsvertrag probezeit rechte pflichten berichtsheft urlaub verguetung",
+e:"Das Berufsbildungsgesetz (BBiG) regelt die Ausbildung. Im Vertrag stehen Dauer, Probezeit (1–4 Monate), Vergütung, Urlaub. Azubi muss lernen und Berichtsheft führen, Betrieb muss ausbilden und freistellen.",
+b:"Pflichten Azubi: lernen, Weisungen folgen, Berufsschule besuchen, Schweigepflicht. Pflichten Betrieb: Ausbildungsmittel kostenlos, Vergütung zahlen, Zeugnis ausstellen.",
+en:"The Vocational Training Act (BBiG) regulates apprenticeships. The contract includes duration, probation (1–4 months), pay and holidays. Both sides have duties.",
+x:"Probezeit: 1 bis 4 Monate.",
+f:"In der Probezeit kann ohne Grund und ohne Frist gekündigt werden – danach nicht mehr so einfach."},
+arbeitsrecht:{s:"arbeitsrecht arbeitszeit arbeitszeitgesetz kuendigung kuendigungsfrist jugendarbeitsschutz pausen urlaub",
+e:"Das Arbeitszeitgesetz erlaubt normal 8 Stunden pro Tag (bis 10, wenn ausgeglichen). Pausen: ab 6 Stunden 30 Minuten. Jugendliche unter 18 haben extra Schutz (Jugendarbeitsschutzgesetz).",
+b:"9 Stunden Arbeit → mind. 45 Minuten Pause. Kündigung Azubi nach Probezeit: nur aus wichtigem Grund oder bei Berufsaufgabe (4 Wochen Frist).",
+en:"The Working Hours Act allows 8 hours a day (up to 10 if balanced). Breaks: 30 minutes after 6 hours, 45 after 9. Young people under 18 have extra protection.",
+x:"6 Stunden → 30 Min, 9 Stunden → 45 Min.",
+f:"Kündigung muss immer schriftlich sein (nicht per E-Mail oder WhatsApp)."},
+sozial:{s:"sozialversicherung krankenversicherung rentenversicherung arbeitslosenversicherung pflegeversicherung unfallversicherung lohnabrechnung brutto netto",
+e:"Es gibt 5 Sozialversicherungen: Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung. Die ersten vier zahlen Arbeitnehmer und Arbeitgeber ungefähr halb-halb. Die Unfallversicherung zahlt nur der Arbeitgeber.",
+b:"Brutto 1.000 € − Sozialversicherung − Lohnsteuer = Netto. Unfall auf dem Weg zur Arbeit → Berufsgenossenschaft (Unfallversicherung).",
+en:"Germany has 5 social insurances: health, care, pension, unemployment and accident insurance. Employer and employee share the first four; the employer pays accident insurance alone.",
+x:"„Kranke Pflegen Rentner Arbeitslos Unfall“.",
+f:"Die Unfallversicherung zahlt NUR der Arbeitgeber."},
+mitbestimmung:{s:"betriebsrat jav jugend und auszubildendenvertretung tarifvertrag gewerkschaft mitbestimmung betriebsverfassungsgesetz streik",
+e:"Der Betriebsrat vertritt die Mitarbeiter im Betrieb. Die JAV vertritt Jugendliche und Azubis. Tarifverträge handeln Gewerkschaften und Arbeitgeber aus (Lohn, Urlaub, Arbeitszeit).",
+b:"Betriebsrat ab 5 Mitarbeitern möglich. JAV ab 5 Jugendlichen/Azubis unter 25. Tarifvertrag: z. B. 30 Tage Urlaub, 38-Stunden-Woche.",
+en:"The works council represents employees. The JAV represents young employees and apprentices. Trade unions and employers negotiate collective agreements (pay, holidays, hours).",
+x:"Betriebsrat = im Betrieb, Gewerkschaft = für die ganze Branche.",
+f:"Betriebsrat und Gewerkschaft verwechseln."},
+rechtsform:{s:"rechtsformen einzelunternehmen gbr ohg kg gmbh ag ug haftung unternehmensziele kapital",
+e:"Die Rechtsform bestimmt, wer haftet und wer entscheidet. Einzelunternehmen, GbR, OHG: Inhaber haften mit dem Privatvermögen. GmbH, AG, UG: Haftung nur mit dem Firmenvermögen.",
+b:"GmbH: mind. 25.000 € Stammkapital. AG: mind. 50.000 € Grundkapital. UG: ab 1 €. KG: Komplementär haftet voll, Kommanditist nur mit Einlage.",
+en:"The legal form decides who is liable and who decides. Sole trader, GbR, OHG: owners are personally liable. GmbH, AG, UG: liability only with company assets.",
+x:"„mbH“ = mit beschränkter Haftung.",
+f:"Bei der KG haben Komplementär und Kommanditist unterschiedliche Haftung."}
+};
+
 const CFG=Object.assign({SUPABASE_URL:"",SUPABASE_ANON_KEY:"",LOGIN_DOMAIN:"azubis.pruefungsbogen.app",ADMIN_NAME:"Azra Taskesen",APP_NAME:"Prüfungsbogen"},window.APP_CONFIG||{});
 const KONFIGURIERT=!!(CFG.SUPABASE_URL&&!/DEIN-/.test(CFG.SUPABASE_URL)&&CFG.SUPABASE_ANON_KEY&&!/DEIN-/.test(CFG.SUPABASE_ANON_KEY));
 const $=s=>document.querySelector(s);
@@ -1125,6 +1720,10 @@ function SupabaseAPI(){
     async kudosGeben(an){const {error}=await sb.from("kudos").insert({von:UID,an,tag:iso(heute())});if(error){if(error.code==="23505")throw new Error("Heute hast du schon angefeuert. Morgen wieder!");throw error;}},
     async inhalt(id){return ok(await sb.from("app_inhalt").select("daten,version,aktualisiert").eq("id",id).maybeSingle());},
     async inhaltSchreiben(id,daten,version){ok(await sb.from("app_inhalt").upsert({id,daten,version,aktualisiert:new Date().toISOString(),von:UID}));},
+    async frageSenden(f){ok(await sb.from("fragen_postfach").insert({von:UID,frage:f.frage,thema:f.thema||null}));},
+    async meineFragen(){return ok(await sb.from("fragen_postfach").select("*").eq("von",UID).order("erstellt",{ascending:false}).limit(50));},
+    async alleFragen(){return ok(await sb.from("fragen_postfach").select("*").order("erstellt",{ascending:false}).limit(200));},
+    async frageSetzen(id,patch){ok(await sb.from("fragen_postfach").update(patch).eq("id",id));},
     async kiStatus(){try{const r=await fn({aktion:"status"});return !!(r&&r.ki);}catch(e){return false;}},
     async ki(anfrage){return await fn({aktion:"ki",...anfrage});}
   };
@@ -1183,6 +1782,10 @@ function DemoAPI(){
     async kudosGeben(an){const t=iso(heute());if(db.kudos.some(k=>k.von===UID&&k.an===an&&k.tag===t))throw new Error("Heute hast du schon angefeuert. Morgen wieder!");db.kudos.push({von:UID,an,tag:t});sp();},
     async inhalt(id){return (db.inhalt||{})[id]||null;},
     async inhaltSchreiben(id,daten,version){nurAdmin();db.inhalt=db.inhalt||{};db.inhalt[id]={daten,version,aktualisiert:new Date().toISOString()};sp();},
+    async frageSenden(f){db.fragen=db.fragen||[];db.fragen.unshift({id:zufall(),von:UID,frage:f.frage,thema:f.thema||null,status:"offen",antwort:null,erstellt:new Date().toISOString()});sp();},
+    async meineFragen(){return (db.fragen||[]).filter(f=>f.von===UID);},
+    async alleFragen(){nurAdmin();return db.fragen||[];},
+    async frageSetzen(id,patch){nurAdmin();const f=(db.fragen||[]).find(x=>x.id===id);if(f)Object.assign(f,patch);sp();},
     async kiStatus(){return false;},
     async ki(){throw new Error("Die KI gibt es nur mit dem echten Server.");}
   };
@@ -1335,6 +1938,7 @@ async function ladeTeam(){
   const [p,f,u,t,k]=await Promise.all([API.profile(),API.fortschritte(),API.unterlagen(),API.termine(),API.kudos()].map(x=>x.catch(()=>null)));
   if(p)D.profile=p;if(f)D.fortschritt=f;if(u)D.unterlagen=u;if(t)D.termine=t;if(k)D.kudos=k;
   const ich=D.profile.find(x=>x.id===UID);if(ich)PROFIL=ich;
+  if(istAdmin()){try{D.fragen=await API.alleFragen();}catch(e){D.fragen=D.fragen||[];}}
 }
 setInterval(async()=>{
   if(!UID||!PROFIL||PROFIL.status!=="freigegeben"||document.visibilityState!=="visible")return;
@@ -1364,7 +1968,7 @@ function shell(){
 function tabbarBadges(){
   const b=document.querySelector('[data-tab="mehr"]');if(!b)return;
   const old=b.querySelector(".badge");if(old)old.remove();
-  const n=istAdmin()?D.profile.filter(p=>p.status==="wartet").length:0;
+  const n=istAdmin()?D.profile.filter(p=>p.status==="wartet").length+(D.fragen||[]).filter(f=>f.status==="offen").length:0;
   if(n)b.insertAdjacentHTML("beforeend",`<span class="badge" aria-label="${n} warten auf Freigabe">${n}</span>`);
 }
 const aktuelleSeite=()=>STAPEL[STAPEL.length-1];
@@ -1847,7 +2451,7 @@ ${lernprofil()}${d.kiRegeln?`
 
 ## Extra-Regeln vom Owner
 ${d.kiRegeln}`:""}`;}
-function seiteKI(){
+function seiteKILive(){
   if(!KI_AN)return {titel:"KI-Coach",html:`<div class="hinweis blau">Die KI ist noch nicht eingerichtet. ${istAdmin()?"Wie das geht, steht in der README (Schritt 9).":"Frag den Owner der App."}</div>`};
   return {titel:"KI-Coach",rechts:CHAT.turns.length?{label:"Neu",aktion:()=>{if(!CHAT.laeuft){CHAT.turns=[];CHAT.anhang=[];render();}}}:null,html:`
    <div class="vorschlaege" role="group" aria-label="Modus wählen">${KI_MODI.map(([k,l])=>`<button class="pille" data-kimode="${esc(k)}">${l}</button>`).join("")}</div>
@@ -1859,6 +2463,17 @@ function seiteKI(){
        for(const f of fs){if(CHAT.anhang.length>=4){toast("Höchstens 4 Dateien auf einmal.");break;}try{CHAT.anhang.push(await bildVorbereiten(f));}catch(x){toast(x.message);}}
        const a=$("#anh");if(a)a.innerHTML=anhangHTML();if(CHAT.anhang.length)toast("Angehängt. Schreib dazu, was die KI tun soll – oder einfach senden.");};
      if(CHAT.turns.length)setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}};
+}
+let KIM=null;
+function seiteKI(){
+  if(!KI_AN)KIM="katalog";else if(KIM===null)KIM="live";
+  const kopf=KI_AN?`<div class="segment" role="group" aria-label="Art">${[["katalog","Fragen-Katalog"],["live","Live-KI"]].map(([v,l])=>`<button data-kim="${v}" aria-pressed="${KIM===v}">${l}</button>`).join("")}</div>`:"";
+  if(KIM==="live"){const r=seiteKILive();return {...r,html:kopf+r.html};}
+  return {titel:"KI-Coach",rechts:KAT.turns.length?{label:"Neu",aktion:()=>{KAT.turns=[];KAT.letztes=null;render();}}:null,html:kopf+`
+   <div class="vorschlaege" role="group" aria-label="Schnellwahl"><button class="pille" data-katq="zufall">🎲 Prüfungsfrage</button><button class="pille" data-katq="schwach">🎯 Meine Schwächen</button><button class="pille" data-katq="fahr">🚗 Fahrschule</button><button class="pille" data-katq="extern">✳ Eigene KI</button><button class="pille" data-katq="meine">📨 Meine Fragen</button></div>
+   <div class="chatlog" id="katlog" aria-live="polite">${KAT.turns.length?katBlasen():`<div class="blase ki"><div class="md">${katHilfeHTML()}</div></div>`}</div>
+   <div class="eingabe"><textarea id="kat-in" rows="1" placeholder="Frag z. B. „OSI einfacher“" aria-label="Frage an den Katalog"></textarea><button class="senden" id="kat-send" aria-label="Senden">${IC.hoch}</button></div>`,
+   nach:()=>{const i=$("#kat-in");i.oninput=()=>{i.style.height="auto";i.style.height=Math.min(140,i.scrollHeight)+"px";};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();katSenden(i.value);}};$("#kat-send").onclick=()=>katSenden(i.value);if(KAT.turns.length)setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}};
 }
 function chatBlasen(){return CHAT.turns.map(t=>t.role==="user"?`<div class="blase ich">${t.anhang&&t.anhang.length?`<div class="bilder">${t.anhang.map(a=>a.art==="bild"?`<img src="${a.url}" alt="Foto">`:`<span class="pille" style="pointer-events:none">PDF: ${esc(a.name)}</span>`).join("")}</div>`:""}${esc(t.content).replace(/\n/g,"<br>")}</div>`:`<div class="blase ki">${t.content===null?`<span class="tippt" aria-label="denkt nach"><i></i><i></i><i></i></span>`:`<div class="md">${md(t.content)}</div>`}</div>`).join("");}
 function chatAktualisieren(){const l=$("#chatlog");if(l){l.innerHTML=chatBlasen();window.scrollTo({top:document.body.scrollHeight});}const b=$("#chat-send");if(b)b.disabled=CHAT.laeuft;const a=$("#anh");if(a)a.innerHTML=anhangHTML();}
@@ -1908,7 +2523,7 @@ function seiteMehr(){
     ${FEAT("kalender")?z("kalender","var(--red)","📅","Kalender","Klausuren eintragen und teilen"):""}
     ${FEAT("unterlagen")?z("unterlagen","var(--indigo)","📎","Unterlagen","Gruppenprojekt und mein Projekt",`<span class="wert">${D.unterlagen.length}</span>`):""}
    </div></section>
-   ${istAdmin()?`<section class="abschnitt"><h2>Owner</h2><div class="liste">${z("owner","var(--teal)","🛠","Owner-Bereich",INHALT.fehlt?"Noch einrichten (update-2.sql)":INHALT.entwurf&&!istGleich(INHALT.entwurf.daten,INHALT.live.daten)?"Entwurf nicht veröffentlicht":`Live: Version ${INHALT.live.version}`)}${z("mitglieder","var(--blue)","👥","Mitglieder",wart?`${wart} warten auf Freigabe`:"Alle freigegeben",wart?`<span class="badge" style="position:static">${wart}</span>`:"")}</div></section>`:""}
+   ${istAdmin()?`<section class="abschnitt"><h2>Owner</h2><div class="liste">${z("owner","var(--teal)","🛠","Owner-Bereich",INHALT.fehlt?"Noch einrichten (update-2.sql)":`${(D.fragen||[]).filter(f=>f.status==="offen").length?(D.fragen||[]).filter(f=>f.status==="offen").length+" offene Fragen · ":""}${INHALT.entwurf&&!istGleich(INHALT.entwurf.daten,INHALT.live.daten)?"Entwurf nicht veröffentlicht":"Live: Version "+INHALT.live.version}`,(D.fragen||[]).filter(f=>f.status==="offen").length?`<span class="badge" style="position:static">${(D.fragen||[]).filter(f=>f.status==="offen").length}</span>`:"")}${z("mitglieder","var(--blue)","👥","Mitglieder",wart?`${wart} warten auf Freigabe`:"Alle freigegeben",wart?`<span class="badge" style="position:static">${wart}</span>`:"")}</div></section>`:""}
    <section class="abschnitt"><div class="liste">${z("sicherung","var(--teal)","☁","Sicherung & GitHub","Daten und Themenliste herunterladen")}</div></section>
    <section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="abmelden">Abmelden</button></div>${API.modus==="demo"?`<p class="fuss">Demo-Modus – Daten nur in diesem Browser.</p>`:""}</section>`,
    nach:()=>{$("#abmelden").onclick=()=>{if(confirm("Wirklich abmelden?"))abmelden();};}};
@@ -2164,6 +2779,7 @@ function seiteSicherung(){
    <section class="abschnitt"><h2>Lernthemen als Liste</h2><div class="liste">
     <button class="zeile mit-icon" data-themenliste="csv">${icon("var(--green)","⬇")}<span class="txt"><b>Als Tabelle (CSV für Excel)</b><small>${THEMEN.length} Themen mit Erklärung, Merke und Prüfungsfrage</small></span></button>
     <button class="zeile mit-icon" data-themenliste="md">${icon("var(--orange)","⬇")}<span class="txt"><b>Als Text (Markdown)</b><small>Zum Lesen, Drucken oder für GitHub</small></span></button>
+    <button class="zeile mit-icon" id="si-paket">${icon("#D97757","✳")}<span class="txt"><b>KI-Paket für Claude / ChatGPT</b><small>Coach-Anleitung + dein Lernstand + alle Themen</small></span></button>
     <button class="zeile mit-icon" data-themenliste="json">${icon("var(--indigo)","⬇")}<span class="txt"><b>Als Daten (JSON)</b><small>Mit Fahrschul-Fragen und Lernpfad</small></span></button>
    </div><p class="fuss">Mit deinem Status und wie oft du jedes Thema gelernt hast.</p></section>
    <section class="abschnitt"><h2>GitHub</h2><div class="karte" style="margin:0">
@@ -2172,6 +2788,7 @@ function seiteSicherung(){
     <p style="margin:0" class="leise">Hochgeladene Dateien (PDFs) sind nicht im Backup. Bewahre deine Originale gut auf.</p></div></section>`,
    nach:()=>{
      const laden=(name,obj)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+     $("#si-paket").onclick=kiPaketLaden;
      $("#ex-mein").onclick=()=>laden(`lernstand-${slug(PROFIL.benutzername)}-${iso(heute())}.json`,{version:3,exportiert:new Date().toISOString(),profil:PROFIL,stand:S});
      $("#im-mein").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.stand||!d.stand.topics)throw 0;if(!confirm("Deinen aktuellen Lernstand durch die Sicherung ersetzen?"))return;S={...leerState(),...d.stand};speichern();toast("Sicherung geladen");}catch(x){toast("Diese Datei ist keine gültige Sicherung.");}};r.readAsText(f);};
      const t=$("#ex-team");if(t)t.onclick=async()=>{await ladeTeam();laden(`team-${iso(heute())}.json`,{exportiert:new Date().toISOString(),profile:D.profile,fortschritt:D.fortschritt,termine:D.termine,unterlagen:D.unterlagen,kudos:D.kudos});};
@@ -2195,7 +2812,7 @@ const noteFarbe=p=>ihkNote(p)<=4?"var(--green)":"var(--red)";
    ===================================================================== */
 const THEMEN_BASIS=THEMEN.map(t=>({...t,m:[...t.m]}));
 const FEATURES=[["rennen","Team-Rennen"],["kalender","Kalender"],["unterlagen","Unterlagen"],["meinplan","Eigener Lernplan"],["karten","Karteikarten"],["fahrschule","Fahrschule"],["probe","Probeprüfungen (KI)"],["archiv","IHK-Archiv"],["ki","KI-Assistent"]];
-const leerInhalt=()=>({ankuendigung:{titel:"",text:""},features:{},themenNeu:[],themenText:{},ausgeblendet:[],fragen:[],kiRegeln:""});
+const leerInhalt=()=>({ankuendigung:{titel:"",text:""},features:{},themenNeu:[],themenText:{},ausgeblendet:[],fragen:[],kiRegeln:"",katalogExtra:[]});
 let INHALT={live:{daten:{},version:0,aktualisiert:null},entwurf:null,vorschau:false,fehlt:false};
 function aktivInhalt(){return {...leerInhalt(),...((INHALT.vorschau&&INHALT.entwurf)?INHALT.entwurf.daten:INHALT.live.daten)||{}};}
 const FEAT=n=>((aktivInhalt().features||{})[n])!==false;
@@ -2240,6 +2857,7 @@ function seiteOwner(){
    <div class="knoepfe"><button class="knopf" id="own-pub" ${offen?"":"disabled"}>Veröffentlichen</button></div>
    <div class="knoepfe"><button class="knopf grau" id="own-reset" ${offen?"":"disabled"}>Entwurf verwerfen</button></div>
 
+   ${ownerFragenHTML()}
    <section class="abschnitt"><h2>Ankündigung für alle</h2><div class="liste">
     <div class="zeile"><input type="text" id="own-ank-t" maxlength="80" placeholder="Titel, z. B. Neu: Fahrschule" value="${esc(e.ankuendigung.titel)}" aria-label="Titel der Ankündigung"></div>
     <div class="zeilen-block"><textarea id="own-ank-x" maxlength="1200" placeholder="Text. Erscheint oben auf „Heute“." aria-label="Text der Ankündigung">${esc(e.ankuendigung.text)}</textarea></div>
@@ -2268,6 +2886,9 @@ function seiteOwner(){
    <div class="hinweis blau"><b>Gut zu wissen:</b> Hier änderst du <b>Inhalte</b> und schaltest <b>Funktionen</b> an oder aus. Nach „Veröffentlichen“ sehen alle die Änderung (spätestens nach 90 Sekunden). Ganz neue Funktionen im Code kommen über GitHub – auch die sind nach dem Hochladen sofort für alle da.</div>`,
    nach:()=>{
      $("#own-vorschau").onchange=ev=>{INHALT.vorschau=ev.target.checked;inhaltAnwenden();shell();render(true);toast(INHALT.vorschau?"Vorschau an: Du siehst den Entwurf":"Vorschau aus: Du siehst die Live-Version");};
+     API.alleFragen().then(l=>{const k=x=>JSON.stringify((x||[]).map(f=>f.id+f.status));if(k(l)!==k(D.fragen)){D.fragen=l;tabbarBadges();if(aktuelleSeite().v==="owner")render(true);}}).catch(()=>{});
+     const fc=$("#own-f-claude");if(fc)fc.onclick=async()=>{const ok2=await inZwischenablage(claudeFragenPrompt((D.fragen||[]).filter(f=>f.status==="offen")));toast(ok2?"Kopiert ✓ Bei Claude einfügen. Die Antwort dann bei „Antworten einfügen“.":"Kopieren ging nicht.");};
+     $("#own-f-einfuegen").onclick=ownerEinfuegenSheet;
      $("#own-ank-t").oninput=ev=>{e.ankuendigung.titel=ev.target.value;entwurfGeaendert();};
      $("#own-ank-x").oninput=ev=>{e.ankuendigung.text=ev.target.value;entwurfGeaendert();};
      $("#own-ki").oninput=ev=>{e.kiRegeln=ev.target.value;entwurfGeaendert();};
@@ -2481,6 +3102,266 @@ function anhangHTML(){
   return (CHAT.anhang||[]).map((a,i)=>`<span class="anhang">${a.art==="bild"?`<img src="${a.url}" alt="">`:`<b style="font-size:11px">PDF</b>`}<button data-anhang-weg="${i}" aria-label="Anhang entfernen">✕</button></span>`).join("");
 }
 
+
+/* =====================================================================
+   FRAGEN-KATALOG: fertige Antworten ohne Live-KI
+   ===================================================================== */
+const KAT_ARTEN={was:"Erklärung",einfach:"Einfacher erklärt",beispiel:"Beispiele",englisch:"Auf Englisch",merk:"Eselsbrücke",fehler:"Typische Fehler",merke:"Das Wichtigste",pruefung:"Prüfungsfrage"};
+const KAT_WOERTER=[
+ ["einfach",["einfach","einfacher","simpel","leicht","leichter","verstehe","versteh","verstehs","kapier","kapiere","verwirrt","anders","kind","laie","alltag"]],
+ ["beispiel",["beispiel","beispiele","beispielen","bsp","zb","example","examples","praxis","anwendung"]],
+ ["englisch",["englisch","english","engl","englischen","englische"]],
+ ["merk",["eselsbruecke","eselsbrucke","eselsbruecken","merken","merkhilfe","merksatz","merkspruch","trick","tipp","tipps"]],
+ ["fehler",["fehler","falsch","falle","fallen","aufpassen","achten","typisch","typische","typischen","vorsicht","stolperfalle"]],
+ ["pruefung",["pruefung","pruefungsfrage","pruefungsfragen","aufgabe","aufgaben","uebung","uebungen","ueben","quiz","testfrage","abfragen","abfrage","teste","testen"]],
+ ["merke",["zusammenfassung","zusammenfassen","kurz","kurzfassung","stichpunkte","wichtig","wichtigste","ueberblick","merke"]],
+ ["was",["was","erklaer","erklaere","erklaeren","erklaerung","definition","definiere","bedeutet","bedeutung","heisst","meint"]]
+];
+const KAT_STOP=new Set("ist sind ein eine einen einem einer der die das des dem den mir mich mein meine du dir bitte nochmal noch mal und oder wie wo wer warum wieso gib gibt zeig zeige auf in im zu zum zur mit von vom es ich kannst kann koennen man bei fuer ueber um an aus so dann jetzt also bzw nicht kein keine ganz sehr mehr paar par ein paar etwas thema themen sag sage sagen kurz hallo hi hey danke the what is a an of to please explain".split(" "));
+const katNorm=s=>String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function katLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length];}
+function katWort(q,k){
+  if(q===k)return 4;
+  if(q.length>=4&&k.length>=4&&(k.startsWith(q)||q.startsWith(k)))return 2;
+  if(q.length>=5&&k.length>=5&&(k.includes(q)||q.includes(k)))return 1.6;
+  if(q.length>=5&&katLev(q,k)<=(q.length>=8?2:1))return 1.5;
+  if(q.length>=3&&q.length<=4&&k.length<=5&&katLev(q,k)<=1&&q[0]===k[0])return 1.2;
+  return 0;
+}
+const KAT_IDX={liste:[],stand:""};
+function katIndex(){
+  const st=THEMEN.map(t=>t.id).join(",")+"|"+((aktivInhalt().katalogExtra||[]).length);
+  if(KAT_IDX.stand===st)return KAT_IDX.liste;
+  KAT_IDX.liste=THEMEN.map(t=>{const k=KATALOG[t.id]||{};return {id:t.id,tok:[...new Set(katNorm(t.t+" "+t.id.replace(/_/g," ")+" "+(k.s||"")).split(" ").filter(w=>w.length>1))]};});
+  KAT_IDX.stand=st;return KAT_IDX.liste;
+}
+function katPunkte(qs,tok){let s=0;for(const q of qs){let m=0;for(const k of tok){const p=katWort(q,k);if(p>m)m=p;if(m===4)break;}s+=m;}return s;}
+let KAT={turns:[],letztes:null,fragen:null};
+function katVerstehen(text){
+  const w=katNorm(text).split(" ").filter(Boolean);
+  let art=null;for(const [a,l] of KAT_WOERTER){if(w.some(x=>l.includes(x))){art=a;break;}}
+  const intentW=new Set(KAT_WOERTER.flatMap(x=>x[1]));
+  const qs=w.filter((x,i)=>x.length>1&&!intentW.has(x)&&(!KAT_STOP.has(x)||(x==="gib"&&i>0&&w[i-1]!=="bitte")));
+  // 1) Antworten vom Owner (aus dem Postfach) zuerst
+  const extra=(aktivInhalt().katalogExtra||[]).map(e=>{const tok=katNorm(e.frage+" "+(e.s||"")).split(" ").filter(x=>x.length>1&&!KAT_STOP.has(x));return {e,p:qs.length?katPunkte(qs,tok)/(qs.length*4):0};}).sort((a,b)=>b.p-a.p);
+  // 2) Themen
+  const rang=qs.length?katIndex().map(t=>({id:t.id,p:katPunkte(qs,t.tok)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p):[];
+  const b1=rang[0],b2=rang[1];
+  if(extra[0]&&extra[0].p>=0.6&&(!b1||extra[0].p*qs.length*4>=b1.p))return {typ:"extra",e:extra[0].e};
+  if(!qs.length)return KAT.letztes&&art?{typ:"antwort",id:KAT.letztes,art}:{typ:"hilfe"};
+  if(b1&&b1.p>=3.5&&(!b2||b1.p-b2.p>=2||b1.p>=b2.p*1.6))return {typ:"antwort",id:b1.id,art:art||"was"};
+  if(b1&&b1.p>=1.5)return {typ:"meinst",ids:rang.slice(0,3).map(x=>x.id),art:art||"was"};
+  if(!b1&&KAT.letztes&&art)return {typ:"antwort",id:KAT.letztes,art};
+  if(extra[0]&&extra[0].p>=0.4)return {typ:"extra",e:extra[0].e};
+  return {typ:"unbekannt",ids:rang.slice(0,3).map(x=>x.id)};
+}
+function katArtKnoepfe(id,ohne){
+  return `<div class="kat-knoepfe">${Object.entries(KAT_ARTEN).filter(([a])=>a!==ohne).map(([a,l])=>`<button class="pille" data-kat="${a}|${id}">${l}</button>`).join("")}<button class="pille" data-thema="${id}">Thema öffnen ›</button></div>`;
+}
+function katAntwortHTML(id,art){
+  const t=themaById(id),k=KATALOG[id]||{};if(!t)return `<p>Dieses Thema gibt es nicht mehr.</p>`;
+  const [fr,an]=t.q.split("|");let inhalt="";
+  if(art==="was")inhalt=`<p>${esc(t.k)}</p><ul>${t.m.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  else if(art==="merke")inhalt=`<ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  else if(art==="pruefung")inhalt=`<p><b>${esc(fr)}</b></p><details><summary style="cursor:pointer;color:var(--blue)">Lösung zeigen</summary><p style="margin-top:6px">${esc(an||"")}</p></details>`;
+  else{const feld={einfach:"e",beispiel:"b",englisch:"en",merk:"x",fehler:"f"}[art];inhalt=k[feld]?`<p>${esc(k[feld])}</p>`:`<p>Dazu habe ich noch keinen Text. Hier die Erklärung:</p><p>${esc(t.k)}</p>`;}
+  return `<span class="leise klein">📘 ${esc(t.t)} · ${KAT_ARTEN[art]}</span>${inhalt}${katArtKnoepfe(id,art)}`;
+}
+function katExtraHTML(e){
+  const t=e.thema&&themaById(e.thema);
+  return `<span class="leise klein">💬 Antwort vom Owner${t?" · "+esc(t.t):""}</span><p><b>${esc(e.frage)}</b></p><div class="md">${md(e.antwort)}</div>${t?katArtKnoepfe(t.id,""):""}`;
+}
+function katHilfeHTML(){
+  const bsp=["Was ist das OSI-Modell?","OSI einfacher","Beispiele für VLAN","RAID auf Englisch","Eselsbrücke Subnetting","Typische Fehler SQL GROUP BY","Prüfungsfrage Netzplan"];
+  return `<p>Hallo ${esc((PROFIL.benutzername||"").split(" ")[0])}! 👋 Ich bin der <b>Fragen-Katalog</b>. Ich habe fertige Antworten zu allen ${THEMEN.length} Themen.</p><p>Schreib ein Thema und was du willst: <b>erklären, einfacher, Beispiele, Englisch, Eselsbrücke, typische Fehler, Prüfungsfrage</b>.</p><div class="kat-knoepfe">${bsp.map(b=>`<button class="pille" data-katfrage="${esc(b)}">${esc(b)}</button>`).join("")}</div>`;
+}
+function katSenden(text){
+  text=String(text||"").trim();if(!text)return;
+  const i=$("#kat-in");if(i){i.value="";i.style.height="auto";}
+  KAT.turns.push({role:"user",text});
+  const r=katVerstehen(text);let html="";
+  if(r.typ==="antwort"){KAT.letztes=r.id;html=katAntwortHTML(r.id,r.art);}
+  else if(r.typ==="extra"){if(r.e.thema)KAT.letztes=r.e.thema;html=katExtraHTML(r.e);}
+  else if(r.typ==="meinst")html=`<p>Meinst du …</p><div class="liste" style="margin:6px 0">${r.ids.map(id=>`<button class="zeile" data-kat="${r.art}|${id}"><span class="txt"><b>${esc(themaById(id).t)}</b><small>${KAT_ARTEN[r.art]}</small></span>${IC.chev}</button>`).join("")}</div><button class="pille" data-kat-owner="${KAT.turns.length-1}">Nein – Frage an den Owner schicken</button>`;
+  else if(r.typ==="hilfe")html=katHilfeHTML();
+  else html=`<p>Dazu habe ich noch keine fertige Antwort 🤔</p>${r.ids.length?`<p class="leise klein">Vielleicht passt eines davon:</p><div class="kat-knoepfe">${r.ids.map(id=>`<button class="pille" data-kat="was|${id}">${esc(themaById(id).t)}</button>`).join("")}</div>`:""}
+   <div class="kat-knoepfe"><button class="pille" data-kat-owner="${KAT.turns.length-1}" style="background:var(--blue);color:var(--onaccent)">📨 Frage an den Owner schicken</button><button class="pille" data-extern="claude|${KAT.turns.length-1}">In Claude öffnen</button><button class="pille" data-extern="chatgpt|${KAT.turns.length-1}">In ChatGPT öffnen</button></div>
+   <p class="leise klein">Der Owner beantwortet die Frage und nimmt sie in den Katalog auf. Dann bekommt jede Person beim nächsten Mal sofort die Antwort.</p>`;
+  KAT.turns.push({role:"bot",html});katZeigen();
+}
+function katZeigen(){const l=$("#katlog");if(!l)return;l.innerHTML=katBlasen();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}
+function katBlasen(){return KAT.turns.map(t=>t.role==="user"?`<div class="blase ich">${esc(t.text)}</div>`:`<div class="blase ki"><div class="md">${t.html}</div></div>`).join("");}
+function katKnopf(art,id){
+  const t=themaById(id);if(!t)return;KAT.letztes=id;
+  KAT.turns.push({role:"user",text:`${t.t} – ${KAT_ARTEN[art]}`});KAT.turns.push({role:"bot",html:katAntwortHTML(id,art)});
+  if(aktuelleSeite().v!=="ki"){TAB="ki";STAPEL=[{v:"ki"}];render();}else katZeigen();
+}
+function katZufall(schwach){
+  let l=THEMEN;if(schwach){const s=fehlerSchwerpunkte(8).map(x=>x.t);if(s.length)l=s;else toast("Noch keine Schwächen bekannt – ich nehme ein zufälliges Thema.");}
+  const t=l[Math.floor(Math.random()*l.length)];katKnopf(schwach?"einfach":"pruefung",t.id);
+}
+async function frageAnOwner(idx){
+  const t=KAT.turns[idx];if(!t||t.role!=="user")return;
+  if(t.gesendet){toast("Diese Frage hast du schon geschickt.");return;}
+  const r=katVerstehen(t.text),thema=(r.ids&&r.ids[0])||r.id||null;
+  try{await API.frageSenden({frage:t.text.slice(0,1000),thema});t.gesendet=true;KAT.fragen=null;if(istAdmin()){try{D.fragen=await API.alleFragen();tabbarBadges();}catch(x){}}
+    KAT.turns.push({role:"bot",html:`<p>📨 Danke! Deine Frage ist beim Owner. Du siehst die Antwort unter <b>„Meine Fragen“</b> – und danach findet sie jede Person hier im Katalog.</p>`});katZeigen();}
+  catch(e){toast(/fragen_postfach|relation|schema/i.test(e.message||"")?"Das Postfach ist noch nicht eingerichtet (update-3.sql).":"Senden ging nicht: "+(e.message||"Fehler"));}
+}
+async function meineFragenSheet(){
+  sheet({titel:"Meine Fragen",html:`<div id="mf-liste"><div class="leer">Lädt …</div></div>`,nach:async()=>{
+    try{const l=await API.meineFragen();KAT.fragen=l;const el=$("#mf-liste");if(!el)return;
+      el.innerHTML=l.length?`<section class="abschnitt"><div class="liste">${l.map(f=>`<div class="zeile" style="align-items:flex-start"><span class="txt"><b>${esc(f.frage)}</b><small>${fmt(new Date(f.erstellt))} · ${f.status==="beantwortet"?'<span style="color:var(--green)">beantwortet</span>':f.status==="verworfen"?"nicht aufgenommen":"wartet auf den Owner"}</small>${f.antwort?`<div class="md" style="margin-top:6px">${md(f.antwort)}</div>`:""}</span></div>`).join("")}</div></section>`:`<div class="leer">Du hast noch keine Fragen geschickt.</div>`;}
+    catch(e){const el=$("#mf-liste");if(el)el.innerHTML=`<div class="hinweis orange">Das Postfach ist noch nicht eingerichtet.</div>`;}}});
+}
+
+/* ---------- Eigene KI (Claude, ChatGPT, Copilot) ---------- */
+function externAnleitung(){
+  const p=PROFIL||{},n=(p.benutzername||"").split(" ")[0]||"ich",akt=aktuellerPunkt();
+  return `Du bist mein persönlicher Prüfungs-Coach. Ich heiße ${n} und mache die Ausbildung ${p.beruf||"Fachinformatiker/in"} (IHK, Ausbildungsordnung 2020), ${p.lehrjahr}. Lehrjahr. AP1 am ${p.apt1||"?"}, AP2 am ${p.apt2||"?"}.
+
+Prüfungen: AP1 „Einrichten eines IT-gestützten Arbeitsplatzes“ (90 min, 4 Aufgaben, 100 Punkte). AP2: Projektarbeit (50 %), GA1 „Planen eines Softwareproduktes“ (90 min), GA2 „Entwicklung und Umsetzung von Algorithmen“ (90 min), WiSo (60 min). IHK-Notenschlüssel: 100–92 = 1, 91–81 = 2, 80–67 = 3, 66–50 = 4, 49–30 = 5, unter 30 = 6.
+
+So redest du mit mir: locker und freundlich, du duzt mich. Deutsch ist nicht meine Muttersprache: einfaches Deutsch (B1), kurze Sätze, Fachwörter sofort erklären. Immer nur EINE Sache auf einmal. Keine Tabellen. Wenn ich „Pause“ schreibe: beruhigen, keine neuen Inhalte.
+
+Modi (ich schreibe das Stichwort):
+- „weiter“: Lernmodus in kleinen Häppchen, nach jedem Häppchen genau EINE Frage.
+- „Lernen <Thema>“: dieses Thema so lernen.
+- „Fahrschule“: 10 schnelle Multiple-Choice-Fragen (A–D), eine nach der anderen, dann Punkte und Note.
+- „Probe AP1“, „Probe GA1“, „Probe GA2“, „Probe WiSo“: Prüfung im IHK-Stil mit erfundener Firma, Aufgaben EINZELN, am Ende Punkte und Note.
+- „Code Java“, „Code Pseudocode“, „Code SQL“: Aufgabe, Lösung erst wenn ich Code schicke oder „Lösung“ schreibe, dann Code-Review.
+- „Schwächen“: gezielt meine schwächsten Themen üben.
+
+Regeln: Nie die Lösung vorwegnehmen. Bei Fehlern zuerst ein Tipp, erst beim zweiten Fehler auflösen. Fehler kurz erklären: WAS und WARUM. Wenn ich Fotos von alten Tests schicke: genau lesen, Fehler und Muster erkennen, neue Aufgaben im gleichen Stil erstellen (nie 1:1 kopieren). Ist etwas unlesbar, sag es.
+
+Starte jede Sitzung mit: „Wo wir stehen: Punkt ${akt.nr} (${akt.titel}). Bock auf weiter, Fahrschule, Probeprüfung oder Code?“
+
+Lernpfad: ${KI_PFAD.map((x,i)=>`${i+1}. ${x.titel}`).join(" · ")}
+
+Mein Lernstand (aus meiner Lern-App, Stand ${fmt(heute())}):
+${lernprofil()}`;
+}
+async function inZwischenablage(t){
+  try{await navigator.clipboard.writeText(t);return true;}catch(e){
+    const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy");}catch(x){}a.remove();return ok;}
+}
+async function externOeffnen(ziel,frage){
+  const text=externAnleitung()+(frage?`\n\nMeine Frage: ${frage}`:"\n\nLos geht's!");
+  const ok=await inZwischenablage(text);
+  if(ziel==="kopieren"){toast(ok?"Kopiert ✓ Jetzt in deiner KI einfügen.":"Kopieren ging nicht.");return;}
+  const basis={claude:"https://claude.ai/new",chatgpt:"https://chatgpt.com/",copilot:"https://copilot.microsoft.com/"}[ziel];
+  const kurz=encodeURIComponent(text).length<7000;
+  window.open(kurz?`${basis}?q=${encodeURIComponent(text)}`:basis,"_blank","noopener");
+  toast(ok?(kurz?"Geöffnet. Falls das Feld leer ist: einfach einfügen (Text ist kopiert).":"Text ist kopiert – in deiner KI einfügen und senden."):"Geöffnet. Kopieren ging nicht – nutze das KI-Paket.");
+}
+function kiPaketLaden(){
+  const n=slug(PROFIL.benutzername||"ich");
+  const themen=Object.entries(BEREICHE).map(([k,b])=>{const l=THEMEN.filter(t=>t.b===k);return l.length?`\n### ${b}\n${l.map(t=>`- **${t.t}** (${pruefName(t.p)}, Status: ${STATUS[tz(t.id).s]}, ${(S.wdh[t.id]||{}).n||0}× gelernt): ${t.m.join("; ")}`).join("\n")}`:"";}).join("\n");
+  const txt=`# KI-Coach-Paket – ${PROFIL.benutzername}
+
+So benutzt du diese Datei:
+- **Claude:** Neues Projekt erstellen → diese Datei bei „Projektwissen“ hochladen → in die Projekt-Anleitung schreiben: „Folge der Coach-Anleitung in der Datei.“ Dann im Projekt einen Chat starten und „weiter“ schreiben.
+- **ChatGPT:** Neues Projekt (oder eigenes GPT) → Datei hochladen → gleiche Anleitung.
+- Lade die Datei ab und zu neu herunter, damit dein Lernstand aktuell ist.
+
+---
+
+## Coach-Anleitung
+
+${externAnleitung()}
+
+---
+
+## Alle Lernthemen mit Merksätzen
+${themen}
+`;
+  dateiLaden(`ki-coach-paket-${n}-${iso(heute())}.md`,txt,"text/markdown;charset=utf-8");toast("KI-Paket wird heruntergeladen");
+}
+function externSheet(){
+  sheet({titel:"Mit eigener KI lernen",html:`<p class="text">Nutze dein eigenes Abo. Die App schreibt automatisch einen Coach-Text mit deinem Lernstand. Er wird kopiert und deine KI öffnet sich.</p>
+   <section class="abschnitt"><div class="liste">
+    <button class="zeile mit-icon" data-extern="claude">${icon("#D97757","✳")}<span class="txt"><b>In Claude öffnen</b><small>claude.ai</small></span>${IC.chev}</button>
+    <button class="zeile mit-icon" data-extern="chatgpt">${icon("#10A37F","◎")}<span class="txt"><b>In ChatGPT öffnen</b><small>chatgpt.com</small></span>${IC.chev}</button>
+    <button class="zeile mit-icon" data-extern="copilot">${icon("#2F6FED","◆")}<span class="txt"><b>In Copilot öffnen</b><small>copilot.microsoft.com</small></span>${IC.chev}</button>
+    <button class="zeile mit-icon" data-extern="kopieren">${icon("var(--fill2)","⧉")}<span class="txt"><b>Nur kopieren</b><small>Für jede andere KI</small></span></button>
+   </div></section>
+   <section class="abschnitt"><h2>Für immer einrichten</h2><div class="liste"><button class="zeile mit-icon" id="ki-paket">${icon("var(--green)","⬇")}<span class="txt"><b>KI-Paket herunterladen</b><small>Datei für ein Claude-Projekt oder ChatGPT-Projekt</small></span></button></div>
+   <p class="fuss">Deine KI kann nichts in der App speichern. Haken und „gelernt“ setzt du selbst.</p></section>`,
+   nach:()=>{$("#ki-paket").onclick=kiPaketLaden;}});
+}
+
+/* ---------- Owner: Postfach ---------- */
+function ownerFragenHTML(){
+  const l=(D.fragen||[]).filter(f=>f.status==="offen"),extra=INHALT.entwurf.daten.katalogExtra||[];
+  return `<section class="abschnitt"><h2>Offene Fragen (${l.length})</h2><div class="liste">
+    ${l.length?l.map(f=>`<div class="zeile" style="flex-wrap:wrap;align-items:flex-start"><span class="txt"><b>${esc(f.frage)}</b><small>von ${esc(nameVon(f.von))} · ${fmt(new Date(f.erstellt))}${f.thema&&themaById(f.thema)?" · passt zu: "+esc(themaById(f.thema).t):""}</small></span><span style="display:flex;gap:8px;width:100%;padding:0 0 10px"><button class="knopf klein grau" style="flex:1" data-own-fverw="${esc(f.id)}">Verwerfen</button><button class="knopf klein" style="flex:1" data-own-fantw="${esc(f.id)}">Antworten</button></span></div>`).join(""):`<div class="leer">Keine offenen Fragen 👍</div>`}
+    ${l.length?`<button class="zeile blau" id="own-f-claude"><span class="txt">📋 Alle offenen Fragen für Claude kopieren</span></button>`:""}
+    <button class="zeile blau" id="own-f-einfuegen"><span class="txt">⤵︎ Antworten von Claude einfügen</span></button>
+   </div><p class="fuss">„Für Claude kopieren“ → bei Claude einfügen → die Antwort (JSON) hier bei „Antworten einfügen“ einfügen. Danach veröffentlichen.</p></section>
+   <section class="abschnitt"><h2>Katalog-Ergänzungen im Entwurf (${extra.length})</h2><div class="liste">
+    ${extra.map((e,i)=>`<button class="zeile" data-own-kat="${i}"><span class="txt"><b>${esc(e.frage)}</b><small>${e.thema&&themaById(e.thema)?esc(themaById(e.thema).t):"ohne Thema"}</small></span>${IC.chev}</button>`).join("")}
+    <button class="zeile blau" data-own-kat="-1"><span class="txt">＋ Eigene Frage + Antwort</span></button></div></section>`;
+}
+function claudeFragenPrompt(l){
+  return `Ich betreue eine Lern-App für Azubis (Fachinformatiker/innen, IHK, APT 1 und APT 2). Bitte beantworte die folgenden Fragen der Azubis.
+
+Regeln:
+- Einfaches Deutsch (Niveau B1), kurze Sätze, Fachwörter kurz erklären.
+- Pro Antwort höchstens 120 Wörter, gern mit einem kleinen Beispiel. Markdown erlaubt, keine Tabellen.
+- Fachlich korrekt für die IHK-Prüfung.
+- Ordne jede Frage einem Thema zu (Themen-ID aus der Liste, sonst "").
+- Gib 3–6 Stichwörter, an denen man die Frage erkennt.
+
+Antworte NUR mit JSON in dieser Form:
+[{"id":"<id der Frage>","thema":"<themen-id>","antwort":"…","stichwoerter":"wort1 wort2 wort3"}]
+
+Themen-IDs:
+${THEMEN.map(t=>`${t.id} = ${t.t}`).join("\n")}
+
+Fragen:
+${JSON.stringify(l.map(f=>({id:f.id,frage:f.frage,vermutetesThema:f.thema||""})),null,1)}`;
+}
+async function ownerAntwortSpeichern(f,{antwort,thema,s,aufnehmen}){
+  if(f&&f.id)await API.frageSetzen(f.id,{status:"beantwortet",antwort,beantwortet:new Date().toISOString()});
+  if(aufnehmen){const e=INHALT.entwurf.daten;e.katalogExtra=e.katalogExtra||[];e.katalogExtra.push({id:zufall(),frage:f?f.frage:"",thema:thema||"",antwort,s:s||""});entwurfGeaendert();}
+}
+function ownerAntwortSheet(id){
+  const f=(D.fragen||[]).find(x=>x.id===id);if(!f)return;
+  sheet({titel:"Frage beantworten",fertigLabel:"Sichern",html:`<div class="karte"><b>${esc(f.frage)}</b><br><span class="leise klein">von ${esc(nameVon(f.von))}</span></div>
+   <section class="abschnitt"><div class="liste">
+    <div class="zeile"><label class="lab" for="oa-th">Thema</label><select id="oa-th"><option value="">ohne Thema</option>${THEMEN.map(t=>`<option value="${t.id}" ${f.thema===t.id?"selected":""}>${esc(t.t)}</option>`).join("")}</select></div>
+    <div class="zeilen-block"><textarea id="oa-text" maxlength="3000" style="min-height:150px" placeholder="Antwort in einfachem Deutsch"></textarea></div>
+    <div class="zeile"><input type="text" id="oa-s" maxlength="200" placeholder="Stichwörter (z. B. osi schicht switch)" aria-label="Stichwörter"></div>
+    <label class="zeile klick"><span class="txt">In den Katalog aufnehmen (für alle)</span><input type="checkbox" id="oa-auf" checked style="width:22px;height:22px;accent-color:var(--green)"></label>
+   </div></section><div class="knoepfe"><button class="knopf grau" id="oa-claude">📋 Diese Frage für Claude kopieren</button></div>`,
+   nach:()=>{$("#oa-claude").onclick=async()=>{const ok=await inZwischenablage(claudeFragenPrompt([f]));toast(ok?"Kopiert ✓ Bei Claude einfügen, Antwort hier eintragen.":"Kopieren ging nicht.");};},
+   fertig:async()=>{const a=$("#oa-text").value.trim();if(!a){toast("Bitte eine Antwort schreiben.");return false;}
+     await ownerAntwortSpeichern(f,{antwort:a,thema:$("#oa-th").value,s:$("#oa-s").value.trim(),aufnehmen:$("#oa-auf").checked});
+     D.fragen=await API.alleFragen().catch(()=>D.fragen);render(true);toast($("#oa-auf")&&$("#oa-auf").checked?"Beantwortet. Zum Veröffentlichen oben tippen.":"Beantwortet.");}});
+}
+function ownerEinfuegenSheet(){
+  sheet({titel:"Antworten einfügen",fertigLabel:"Übernehmen",html:`<p class="text">Füge hier die Antwort von Claude ein (die JSON-Liste).</p><section class="abschnitt"><div class="liste"><div class="zeilen-block"><textarea id="oe-text" style="min-height:220px;font-family:ui-monospace,monospace;font-size:13px" placeholder='[{"id":"…","thema":"osi","antwort":"…","stichwoerter":"…"}]'></textarea></div></div></section>`,
+   fertig:async()=>{let l;try{l=jsonLesen($("#oe-text").value);}catch(e){toast("Das ist kein gültiges JSON. Bitte die ganze Antwort von Claude einfügen.");return false;}
+     if(!Array.isArray(l)){toast("Erwartet wird eine Liste [ … ].");return false;}
+     let n=0;for(const x of l){if(!x||!x.antwort)continue;const f=(D.fragen||[]).find(y=>y.id===x.id)||{frage:String(x.frage||"")};if(!f.frage)continue;
+       await ownerAntwortSpeichern(f,{antwort:String(x.antwort),thema:themaById(x.thema)?x.thema:"",s:String(x.stichwoerter||""),aufnehmen:true});n++;}
+     D.fragen=await API.alleFragen().catch(()=>D.fragen);render(true);toast(`${n} Antworten übernommen. Jetzt veröffentlichen.`);}});
+}
+function ownerKatSheet(i){
+  const e=INHALT.entwurf.daten;e.katalogExtra=e.katalogExtra||[];const alt=i>=0?e.katalogExtra[i]:null,x=alt||{frage:"",thema:"",antwort:"",s:""};
+  sheet({titel:alt?"Katalog-Eintrag":"Neuer Katalog-Eintrag",fertigLabel:"Sichern",html:`<section class="abschnitt"><div class="liste">
+    <div class="zeile"><input type="text" id="ok-f" maxlength="300" placeholder="Frage" value="${esc(x.frage)}" aria-label="Frage"></div>
+    <div class="zeile"><label class="lab" for="ok-th">Thema</label><select id="ok-th"><option value="">ohne Thema</option>${THEMEN.map(t=>`<option value="${t.id}" ${x.thema===t.id?"selected":""}>${esc(t.t)}</option>`).join("")}</select></div>
+    <div class="zeilen-block"><textarea id="ok-a" maxlength="3000" style="min-height:150px" placeholder="Antwort">${esc(x.antwort)}</textarea></div>
+    <div class="zeile"><input type="text" id="ok-s" maxlength="200" placeholder="Stichwörter" value="${esc(x.s||"")}" aria-label="Stichwörter"></div>
+   </div></section>${alt?`<section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="ok-del">Eintrag löschen</button></div></section>`:""}`,
+   nach:()=>{const d=$("#ok-del");if(d)d.onclick=()=>{e.katalogExtra.splice(i,1);entwurfGeaendert();schliesseSheet();render(true);};},
+   fertig:()=>{const n={id:alt?alt.id:zufall(),frage:$("#ok-f").value.trim(),thema:$("#ok-th").value,antwort:$("#ok-a").value.trim(),s:$("#ok-s").value.trim()};
+     if(!n.frage||!n.antwort){toast("Bitte Frage und Antwort ausfüllen.");return false;}
+     if(alt)e.katalogExtra[i]=n;else e.katalogExtra.push(n);entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
+}
+
 /* =====================================================================
    ROUTEN & EREIGNISSE
    ===================================================================== */
@@ -2506,6 +3387,15 @@ document.addEventListener("click",e=>{
   if((x=t.closest("[data-own-zeig]"))){const e2=INHALT.entwurf.daten;e2.ausgeblendet=e2.ausgeblendet.filter(i=>i!==x.dataset.ownZeig);entwurfGeaendert();render(true);return;}
   if((x=t.closest("[data-own-frage]"))){ownerFrageSheet(Number(x.dataset.ownFrage));return;}
   if((x=t.closest("[data-themenliste]"))){themenListeLaden(x.dataset.themenliste);return;}
+  if((x=t.closest("[data-kat]"))){const [a,id]=x.dataset.kat.split("|");katKnopf(a,id);return;}
+  if((x=t.closest("[data-katfrage]"))){katSenden(x.dataset.katfrage);return;}
+  if((x=t.closest("[data-kat-owner]"))){frageAnOwner(Number(x.dataset.katOwner));return;}
+  if((x=t.closest("[data-katq]"))){const q=x.dataset.katq;if(q==="zufall")katZufall(false);else if(q==="schwach")katZufall(true);else if(q==="extern")externSheet();else if(q==="meine")meineFragenSheet();else if(q==="fahr"){U.tab="fahrschule";TAB="ueben";STAPEL=[{v:"ueben"}];render();}return;}
+  if((x=t.closest("[data-kim]"))){KIM=x.dataset.kim;render();return;}
+  if((x=t.closest("[data-extern]"))){const [z,idx]=x.dataset.extern.split("|");const fr=idx!==undefined&&KAT.turns[Number(idx)]?KAT.turns[Number(idx)].text:"";schliesseSheet();externOeffnen(z,fr);return;}
+  if((x=t.closest("[data-own-fantw]"))){ownerAntwortSheet(x.dataset.ownFantw);return;}
+  if((x=t.closest("[data-own-fverw]"))){(async()=>{try{await API.frageSetzen(x.dataset.ownFverw,{status:"verworfen"});D.fragen=await API.alleFragen();render(true);tabbarBadges();toast("Verworfen");}catch(err){toast(err.message);}})();return;}
+  if((x=t.closest("[data-own-kat]"))){ownerKatSheet(Number(x.dataset.ownKat));return;}
   if((x=t.closest("[data-thema]"))){oeffneThema(x.dataset.thema);return;}
   if((x=t.closest("[data-push]"))){push(x.dataset.push);return;}
   if((x=t.closest("[data-tabgo]"))){TAB=x.dataset.tabgo;STAPEL=[{v:TAB}];render();return;}
