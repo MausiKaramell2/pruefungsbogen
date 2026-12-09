@@ -1,0 +1,45 @@
+# Wöchentliches, VERSCHLÜSSELTES Backup der Datenbank (Sonntag 3 Uhr UTC und auf Knopfdruck).
+# Secrets (Settings → Secrets and variables → Actions): SUPABASE_DB_URL, BACKUP_PASSWORT
+name: Datenbank-Backup
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Secrets prüfen
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSWORT: ${{ secrets.BACKUP_PASSWORT }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSWORT" ]; then
+            echo "::error::Bitte SUPABASE_DB_URL und BACKUP_PASSWORT anlegen (README, Schritt 10)."; exit 1; fi
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Datenbank sichern
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only -f backup/daten.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" --data-only --schema auth -f backup/konten.sql
+      - name: Verschlüsseln
+        env:
+          BACKUP_PASSWORT: ${{ secrets.BACKUP_PASSWORT }}
+        run: |
+          NAME="backup-$(date +%Y-%m-%d)"
+          tar czf "$NAME.tar.gz" backup
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_PASSWORT" --symmetric --cipher-algo AES256 -o "$NAME.tar.gz.gpg" "$NAME.tar.gz"
+          rm -rf backup "$NAME.tar.gz"
+          echo "DATEI=$NAME.tar.gz.gpg" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.DATEI }}
+          path: ${{ env.DATEI }}
+          retention-days: 90

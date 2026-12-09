@@ -1,0 +1,8 @@
+# Niemals hochladen: Daten, Backups, Pruefungs-PDFs, Geheimnisse
+*.pdf
+*.sql.gz
+*.gpg
+backup*/
+.env
+.env.*
+supabase/.temp/

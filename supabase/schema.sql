@@ -1,0 +1,222 @@
+-- =====================================================================
+--  Prüfungsbogen – Datenbank für Supabase
+--  Einmal komplett im Supabase "SQL Editor" ausführen (Run).
+--  Wer sich als ERSTES mit dem Namen "Azra Taskesen" registriert,
+--  wird automatisch Admin und freigegeben. Alle anderen warten auf Freigabe.
+-- =====================================================================
+
+-- ---------- Tabellen ----------
+create table if not exists public.profiles (
+  id            uuid primary key references auth.users(id) on delete cascade,
+  benutzername  text not null unique,
+  lehrjahr      int  not null default 1 check (lehrjahr between 1 and 4),
+  beruf         text not null default 'FI Anwendungsentwicklung',
+  rolle         text not null default 'azubi' check (rolle in ('azubi','ausbilder','admin')),
+  status        text not null default 'wartet' check (status in ('wartet','freigegeben','gesperrt')),
+  apt1          date,
+  apt2          date,
+  letzter_login timestamptz,
+  erstellt      timestamptz not null default now()
+);
+
+-- Privater Lernstand (Status, Notizen, Fehler-Gedächtnis …) – nur für die Person selbst
+create table if not exists public.lernstand (
+  user_id      uuid primary key references public.profiles(id) on delete cascade,
+  daten        jsonb not null default '{}'::jsonb,
+  aktualisiert timestamptz not null default now()
+);
+
+-- Geteilter Fortschritt (Prozente) – Pflicht, für alle Freigegebenen sichtbar
+create table if not exists public.fortschritt (
+  user_id      uuid primary key references public.profiles(id) on delete cascade,
+  daten        jsonb not null default '{}'::jsonb,
+  aktualisiert timestamptz not null default now()
+);
+
+create table if not exists public.logins (
+  id      bigint generated always as identity primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  zeit    timestamptz not null default now()
+);
+create index if not exists logins_user_zeit on public.logins(user_id, zeit desc);
+
+create table if not exists public.unterlagen (
+  id           uuid primary key default gen_random_uuid(),
+  owner        uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  titel        text not null,
+  fach         text,
+  themen       text[] not null default '{}',
+  beschreibung text,
+  dateipfad    text not null,
+  dateiname    text not null,
+  typ          text,
+  groesse      bigint,
+  erstellt     timestamptz not null default now()
+);
+
+create table if not exists public.termine (
+  id       uuid primary key default gen_random_uuid(),
+  owner    uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  titel    text not null,
+  art      text,
+  fach     text,
+  datum    date not null,
+  zeit     text,
+  notiz    text,
+  themen   text[] not null default '{}',
+  sichtbar text not null default 'privat' check (sichtbar in ('privat','mit','alle')),
+  mit      uuid[] not null default '{}',
+  erstellt timestamptz not null default now()
+);
+
+create table if not exists public.kudos (
+  von uuid not null references public.profiles(id) on delete cascade,
+  an  uuid not null references public.profiles(id) on delete cascade,
+  tag date not null default current_date,
+  primary key (von, an, tag),
+  check (von <> an)
+);
+
+-- Zähler für KI-Anfragen (Kostenschutz), nur die Edge Function schreibt hier
+create table if not exists public.ki_nutzung (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  tag     date not null default current_date,
+  anzahl  int  not null default 0,
+  primary key (user_id, tag)
+);
+
+-- ---------- Hilfsfunktionen ----------
+create or replace function public.ist_freigegeben() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from profiles where id = auth.uid() and status = 'freigegeben');
+$$;
+
+create or replace function public.ist_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from profiles where id = auth.uid() and status = 'freigegeben' and rolle = 'admin');
+$$;
+
+-- ---------- Neues Konto -> Profil anlegen ----------
+create or replace function public.neues_konto() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  n text := trim(coalesce(new.raw_user_meta_data->>'benutzername', ''));
+  admin_name text := 'Azra Taskesen';
+  erster_admin boolean;
+  lj int;
+begin
+  if length(n) < 2 then n := split_part(new.email, '@', 1); end if;
+  begin lj := (new.raw_user_meta_data->>'lehrjahr')::int; exception when others then lj := 1; end;
+  if lj is null or lj not between 1 and 4 then lj := 1; end if;
+  erster_admin := lower(n) = lower(admin_name) and not exists (select 1 from profiles where rolle = 'admin');
+  insert into profiles (id, benutzername, lehrjahr, beruf, rolle, status, apt1, apt2)
+  values (
+    new.id, n, lj,
+    coalesce(nullif(new.raw_user_meta_data->>'beruf', ''), 'FI Anwendungsentwicklung'),
+    case when erster_admin then 'admin'
+         when new.raw_user_meta_data->>'rolle' = 'ausbilder' then 'ausbilder'
+         else 'azubi' end,
+    case when erster_admin then 'freigegeben' else 'wartet' end,
+    nullif(new.raw_user_meta_data->>'apt1', '')::date,
+    nullif(new.raw_user_meta_data->>'apt2', '')::date
+  );
+  return new;
+end $$;
+
+drop trigger if exists beim_neuen_konto on auth.users;
+create trigger beim_neuen_konto after insert on auth.users
+  for each row execute function public.neues_konto();
+
+-- Nur die Admin darf Status, Rolle und Benutzernamen ändern
+create or replace function public.schutz_profil() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return new; end if;          -- SQL Editor / Server
+  if not public.ist_admin() then
+    if new.status is distinct from old.status
+       or new.rolle is distinct from old.rolle
+       or new.benutzername is distinct from old.benutzername
+       or new.id is distinct from old.id then
+      raise exception 'Nur die Admin darf Status, Rolle oder Benutzername ändern.';
+    end if;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists profil_schutz on public.profiles;
+create trigger profil_schutz before update on public.profiles
+  for each row execute function public.schutz_profil();
+
+-- ---------- Row Level Security ----------
+alter table public.profiles    enable row level security;
+alter table public.lernstand   enable row level security;
+alter table public.fortschritt enable row level security;
+alter table public.logins      enable row level security;
+alter table public.unterlagen  enable row level security;
+alter table public.termine     enable row level security;
+alter table public.kudos       enable row level security;
+alter table public.ki_nutzung  enable row level security;
+
+drop policy if exists "profil lesen"   on public.profiles;
+drop policy if exists "profil aendern" on public.profiles;
+drop policy if exists "profil loeschen" on public.profiles;
+create policy "profil lesen"    on public.profiles for select using (id = auth.uid() or public.ist_freigegeben());
+create policy "profil aendern"  on public.profiles for update using (id = auth.uid() or public.ist_admin()) with check (id = auth.uid() or public.ist_admin());
+create policy "profil loeschen" on public.profiles for delete using (public.ist_admin());
+
+drop policy if exists "lernstand eigen" on public.lernstand;
+create policy "lernstand eigen" on public.lernstand for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+drop policy if exists "fortschritt lesen"     on public.fortschritt;
+drop policy if exists "fortschritt schreiben" on public.fortschritt;
+drop policy if exists "fortschritt aendern"   on public.fortschritt;
+create policy "fortschritt lesen"     on public.fortschritt for select using (public.ist_freigegeben());
+create policy "fortschritt schreiben" on public.fortschritt for insert with check (user_id = auth.uid() and public.ist_freigegeben());
+create policy "fortschritt aendern"   on public.fortschritt for update using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+drop policy if exists "logins lesen"     on public.logins;
+drop policy if exists "logins schreiben" on public.logins;
+create policy "logins lesen"     on public.logins for select using (user_id = auth.uid() or public.ist_admin());
+create policy "logins schreiben" on public.logins for insert with check (user_id = auth.uid());
+
+drop policy if exists "unterlagen lesen"     on public.unterlagen;
+drop policy if exists "unterlagen anlegen"   on public.unterlagen;
+drop policy if exists "unterlagen aendern"   on public.unterlagen;
+drop policy if exists "unterlagen loeschen"  on public.unterlagen;
+create policy "unterlagen lesen"    on public.unterlagen for select using (public.ist_freigegeben());
+create policy "unterlagen anlegen"  on public.unterlagen for insert with check (owner = auth.uid() and public.ist_freigegeben());
+create policy "unterlagen aendern"  on public.unterlagen for update using (owner = auth.uid()) with check (owner = auth.uid());
+create policy "unterlagen loeschen" on public.unterlagen for delete using (owner = auth.uid() or public.ist_admin());
+
+drop policy if exists "termine lesen"     on public.termine;
+drop policy if exists "termine anlegen"   on public.termine;
+drop policy if exists "termine aendern"   on public.termine;
+drop policy if exists "termine loeschen"  on public.termine;
+create policy "termine lesen"    on public.termine for select using (owner = auth.uid() or (public.ist_freigegeben() and (sichtbar = 'alle' or auth.uid() = any(mit))));
+create policy "termine anlegen"  on public.termine for insert with check (owner = auth.uid() and public.ist_freigegeben());
+create policy "termine aendern"  on public.termine for update using (owner = auth.uid()) with check (owner = auth.uid());
+create policy "termine loeschen" on public.termine for delete using (owner = auth.uid());
+
+drop policy if exists "kudos lesen"   on public.kudos;
+drop policy if exists "kudos geben"   on public.kudos;
+create policy "kudos lesen" on public.kudos for select using (public.ist_freigegeben());
+create policy "kudos geben" on public.kudos for insert with check (von = auth.uid() and public.ist_freigegeben());
+-- ki_nutzung: keine Regeln = nur der Server (Edge Function) kommt ran
+
+-- ---------- Datei-Speicher ----------
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('unterlagen', 'unterlagen', false, 20971520)
+on conflict (id) do nothing;
+
+drop policy if exists "dateien lesen"     on storage.objects;
+drop policy if exists "dateien hochladen" on storage.objects;
+drop policy if exists "dateien loeschen"  on storage.objects;
+create policy "dateien lesen" on storage.objects for select
+  using (bucket_id = 'unterlagen' and public.ist_freigegeben());
+create policy "dateien hochladen" on storage.objects for insert
+  with check (bucket_id = 'unterlagen' and public.ist_freigegeben() and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "dateien loeschen" on storage.objects for delete
+  using (bucket_id = 'unterlagen' and ((storage.foldername(name))[1] = auth.uid()::text or public.ist_admin()));
+
+-- Fertig! Optional: Admin von Hand setzen (falls nötig):
+-- update public.profiles set rolle = 'admin', status = 'freigegeben' where benutzername = 'Azra Taskesen';
