@@ -5,7 +5,7 @@
 //  NIEMALS den "service_role" Schlüssel oder einen KI-Schlüssel hier eintragen!
 // =============================================================
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://DEIN-PROJEKT.supabase.co",
+  SUPABASE_URL: "https://jckwiihcezwfvjxcqywv.supabase.co",
   SUPABASE_ANON_KEY: "DEIN-ANON-KEY",
 
   // Nur intern: Aus "Azra Taskesen" wird beim Anmelden "azra.taskesen@<LOGIN_DOMAIN>".
