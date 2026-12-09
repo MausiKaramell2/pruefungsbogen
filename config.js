@@ -6,7 +6,7 @@
 // =============================================================
 window.APP_CONFIG = {
   SUPABASE_URL: "https://jckwiihcezwfvjxcqywv.supabase.co",
-  SUPABASE_ANON_KEY: "DEIN-ANON-KEY",
+  SUPABASE_ANON_KEY: "sb_publishable_fWGGDSabSTGsCtk5auSftQ_USUgt_nU",
 
   // Nur intern: Aus "Azra Taskesen" wird beim Anmelden "azra.taskesen@<LOGIN_DOMAIN>".
   // Es werden KEINE E-Mails verschickt. Nach dem ersten Konto nicht mehr ändern!
