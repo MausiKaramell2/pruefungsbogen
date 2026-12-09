@@ -215,7 +215,17 @@ button.zeile:active,a.zeile:active,.zeile.klick:active{background:var(--fill)}
 .senden svg{width:18px;height:18px}
 .senden:disabled{background:var(--fill2)}
 .vorschlaege{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}
-.vorschlaege .pille{margin:0;background:var(--card);border:.5px solid var(--sep);padding:7px 12px}
+.vorschlaege .pille{margin:0;background:var(--card);border:.5px solid var(--sep);padding:7px 12px;white-space:nowrap;flex:none}
+.gleis{height:10px;border-radius:5px;background:var(--fill2);position:relative;overflow:hidden}
+.gleis i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--green))}
+.eingabe{flex-wrap:wrap}
+.anhaenge{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%}.anhaenge:empty{display:none}
+.anhang{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card);display:grid;place-items:center;border:.5px solid var(--sep)}
+.anhang img{width:100%;height:100%;object-fit:cover}
+.anhang button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:11px;cursor:pointer;padding:0}
+.anhang-knopf{width:34px;height:34px;border-radius:50%;border:.5px solid var(--sep);background:var(--card);color:var(--label);display:grid;place-items:center;cursor:pointer;flex:none;font-size:16px;padding:0}
+.blase .bilder{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.blase .bilder img{width:96px;height:96px;object-fit:cover;border-radius:10px}
 
 /* Sheet */
 .dunkel{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;opacity:0;transition:opacity .25s}
@@ -893,6 +903,120 @@ const MONATE = [
 /* =====================================================================
    GRUNDLAGEN
    ===================================================================== */
+
+/* =========================================================
+   DATEN: Neue Themen aus den alten Tests (Dezember 2026)
+   ========================================================= */
+THEMEN.push(
+{id:"bs",b:"hw",t:"Betriebssystem: Aufgaben & Schichtenmodell",p:"T1",lf:"LF3",w:2,
+k:"Das Betriebssystem (BS) verbindet die Hardware mit den Programmen. Es verwaltet Prozessor, Arbeitsspeicher, Dateien und Geräte. Man zeigt das gern als Schichten: Ganz unten ist die Hardware. Darüber liegt BIOS/UEFI (die Firmware). Dann kommt der Kernel (der Kern des BS), dann der Rest vom Betriebssystem (Dienste, Treiber, Oberfläche). Ganz oben sind die Anwendungsprogramme. Jede Schicht nutzt nur die Schicht direkt darunter.",
+m:["Schichten von unten nach oben: Hardware → BIOS/UEFI → Kernel → Betriebssystem → Anwendungen","Aufgaben: Prozesse verwalten, Speicher verwalten, Dateisystem, Geräte und Treiber, Benutzer und Rechte","Kernel = Kern: spricht direkt mit der Hardware","Partition = Teil eines Datenträgers mit eigenem Dateisystem"],
+q:"Nenne vier Aufgaben eines Betriebssystems.|Prozesse und CPU-Zeit verteilen, Arbeitsspeicher verwalten, Dateien und Ordner verwalten (Dateisystem), Geräte über Treiber ansteuern, Benutzer und Zugriffsrechte verwalten.",src:"ZP Frühjahr 2021 FI, AP1 Frühjahr 2023 A3"},
+{id:"lizenzen",b:"proj",t:"Softwarelizenzen: Freeware, Shareware, Open Source",p:"T1 T2",lf:"LF2, LF6",w:2,
+k:"Eine Lizenz sagt, was du mit einer Software machen darfst. Freeware ist kostenlos, aber der Quellcode ist geschlossen. Shareware darfst du eine Zeit lang testen, danach musst du zahlen. Open Source heißt: Der Quellcode ist offen. Du darfst ihn lesen, ändern und weitergeben – nach den Regeln der Lizenz (z. B. GPL, MIT). Proprietäre Software gehört dem Hersteller. Du kaufst nur ein Nutzungsrecht, oft pro Gerät, pro Benutzer oder als Abo.",
+m:["Freeware = kostenlos, Code geschlossen","Shareware = erst testen, dann bezahlen","Open Source = Quellcode offen, ändern erlaubt (GPL: Änderungen müssen auch offen sein)","Proprietär = Nutzungsrecht kaufen, Code geheim","Lizenzmodelle: pro Gerät, pro Benutzer, gleichzeitige Nutzer, Abo (SaaS)"],
+q:"Was ist der Unterschied zwischen Freeware und Open Source?|Freeware ist kostenlos, aber der Quellcode ist nicht offen. Bei Open Source ist der Quellcode offen und man darf ihn ändern und weitergeben (nach den Lizenzregeln). Open Source kann auch Geld kosten.",src:"ZP Frühjahr 2021 FI 2.9"},
+{id:"aufbauorg",b:"wiso",t:"Aufbauorganisation, Stellen & Organigramm",p:"T1 T2",lf:"LF1",w:2,
+k:"Die Aufbauorganisation zeigt, wer im Betrieb was macht und wer wem Anweisungen gibt. Die kleinste Einheit ist die Stelle (Aufgaben für eine Person). Mehrere Stellen bilden eine Abteilung. Das Organigramm zeigt das als Bild. Einliniensystem: Jeder hat genau einen Chef – klar, aber langsam. Mehrliniensystem: mehrere Chefs. Stabliniensystem: Stabsstellen beraten die Leitung, dürfen aber nichts anweisen. Matrix: ein fachlicher Chef und ein Projekt-Chef. Die Ablauforganisation zeigt dagegen, in welcher Reihenfolge gearbeitet wird.",
+m:["Stelle = kleinste Einheit, nicht an eine Person gebunden","Instanz = Stelle mit Leitungsbefugnis","Stabsstelle = berät, hat keine Weisungsbefugnis","Einlinie: ein Vorgesetzter · Matrix: zwei Vorgesetzte","Aufbau = Wer? · Ablauf = Wann und in welcher Reihenfolge?"],
+q:"Was ist eine Stabsstelle?|Eine Stelle, die die Leitung berät und unterstützt (z. B. Recht, Datenschutz). Sie darf anderen Stellen keine Anweisungen geben.",src:"ZP Frühjahr 2021 FI 1.4"}
+);
+
+/* =========================================================
+   DATEN: Alte Tests (Gedächtnis für KI und Probeprüfungen)
+   Quelle: Alte_Tests_APT1.pdf (Fotos). Aufgaben werden NIE
+   1:1 kopiert – sie dienen nur als Stil-Vorlage.
+   ========================================================= */
+const ALTE_TESTS=[
+ {id:"zp-2021-f",titel:"Zwischenprüfung Frühjahr 2021 Fachinformatiker (IHK)",stil:"120 Minuten, viele kurze Aufgaben: Ziffer der richtigen Aussage eintragen, Begriffe zuordnen, Rechenaufgaben mit Ergebnis in Kästchen.",
+  themen:["aufbauorg","maerkte","pm","netzplan","lastenheft","ohm","strom","hardware","schnittstellen","einheiten","bs","lizenzen","ergosoft","datentypen","pseudocode","compiler","raid","logik","oop","klassendia","testen","git"],
+  aufgaben:["Energiekosten-Ersparnis: Strom in mA und Spannung in V → Leistung, viele PCs, Betriebsstunden, Preis in ct/kWh","Gesamtkosten zweier Drucker (Anschaffung, Seitenpreise, Wartung, Energie) und Differenz","Speicherbedarf von Überwachungskameras pro Tag in GiB","RAID-Paritätsbyte mit XOR aus drei Datenplatten","Struktogramm: richtige Bedingung zum Löschen alter Log-Dateien wählen","PAP-Symbole zuordnen, logische Fehler erkennen, Bestandteile einer IDE","Funktion des Cache, Schnittstelle für Bild und Ton","Softwarelizenzen zuordnen, passende Datentypen wählen","Klassendiagramm Fahrzeugpool, Testfälle, Debugger, Versionsverwaltung","Aufbauorganisation, Marktformen, Teamphasen, Kick-off, Netzplan-Begriffe"]},
+ {id:"ap1-2023-f",titel:"AP1 Frühjahr 2023 (Lösungserläuterungen)",stil:"4 Aufgaben, je 25 Punkte, offene Antworten mit Begründung und Rechnung.",
+  themen:["nwa","virtual","finanz","vertragsarten","angebot","kosten","bs","bsi","schutzziele","auth","monitoring","ki","lastenheft","klassendia","vererbung","sql_agg","sql_select","sql_datum"],
+  aufgaben:["Nutzwertanalyse Notebook / All-in-One / Thin-Client / Desktop mit Gewichtung","Vor- und Nachteile Thin-Client, Leasing oder Kauf","Bezugspreis mit Rabatt, Skonto und Bezugskosten, Kosten pro Gerät","Schichtenmodell des Betriebssystems, Aufgaben des BSI, Systemhärtung, Gruppenrichtlinien, Logging","KI-Chatbot im Support: Vor- und Nachteile, Lastenheft und Pflichtenheft","UML-Klassendiagramm mit Vererbung und Polymorphie","SQL mit AVG und Datumsbedingungen (YEAR, MONTH)"]},
+ {id:"ap1-2023-h",titel:"AP1 Herbst 2023 (Lösungserläuterungen)",stil:"4 Aufgaben, je 25 Punkte. Fall: Service-Hotline und Homeoffice.",
+  themen:["usecase","ergonomie","hardware","support","maerkte","kommunikation","kosten","dsgvo","auth","krypto","schutzziele","vpn","netzplan","erm","sql_agg","sql_select"],
+  aufgaben:["Use-Case-Diagramm mit <<include>>","Homeoffice-Ausstattung, Tablet oder Notebook, Ergonomie","Kritik am Ablauf einer Störungsmeldung, Methoden der Bedarfsanalyse, Servicequalität (Ticketsystem, SLA, CRM)","4-Ohren-Modell, Vor- und Nachteile Homeoffice","Kosten einer Hotline: Bereitschaftszeit, Minuten pro Support-Level, Minutensatz","Datenschutz-Gesetze (DSGVO, BDSG, LDSG, StGB), Zugriffsschutz, sichere Passwörter, Vertraulichkeit und Integrität, SSD-Verschlüsselung","VPN: Site-to-Site und End-to-Site, Zertifikate und CA","Gantt-Diagramm und Netzplan mit Puffer","ER-Modell Kunde–Ticket–Mitarbeiter, SQL mit GROUP BY und COUNT(DISTINCT)"]}
+];
+/* Was in den handschriftlichen Lösungen zu sehen war (nur für die Person, die den Test hochgeladen hat) */
+const ALTE_TESTS_VON="azra.taskesen";
+const ALTE_TESTS_ERGEBNIS={
+ fehler:[
+  {th:"ohm",text:"ZP 2021 Aufg. 2.2: mA direkt als kW genommen. Erst P = U × I rechnen: 0,325 A × 230 V = 74,75 W."},
+  {th:"strom",text:"ZP 2021 Aufg. 2.2: Leistung fehlte, darum falsche Kosten (864 €). Richtig: ca. 193,75 € Ersparnis pro Jahr."},
+  {th:"einheiten",text:"ZP 2021 Aufg. 2.6: × 60 statt × 3600 (Sekunden pro Stunde) und KiB durch 8 geteilt. KiB sind schon Byte. Richtig: ca. 2,64 GiB."}
+ ],
+ richtig:["kosten","raid"]
+};
+
+/* =========================================================
+   DATEN: Fahrschule – schnelle Multiple-Choice-Fragen
+   r = Index der richtigen Antwort (0–3)
+   ========================================================= */
+const FRAGEN_BASIS=[
+ {th:"ohm",f:"Ein PC braucht 0,5 A bei 230 V. Wie groß ist die Leistung?",o:["115 W","460 W","0,115 W","230 W"],r:0,e:"P = U × I = 230 V × 0,5 A = 115 W."},
+ {th:"ohm",f:"Ein Gerät hat 325 mA. Wie viel Ampere sind das?",o:["3,25 A","0,325 A","32,5 A","0,0325 A"],r:1,e:"1 A = 1000 mA. Also 325 : 1000 = 0,325 A."},
+ {th:"strom",f:"Ein Gerät braucht 50 W und läuft 1000 Stunden. Strom kostet 30 ct/kWh. Was kostet das?",o:["15 €","150 €","1,50 €","50 €"],r:0,e:"50 W × 1000 h = 50 000 Wh = 50 kWh. 50 × 0,30 € = 15 €."},
+ {th:"einheiten",f:"Wie viele Byte hat 1 KiB?",o:["1000","1024","8","8192"],r:1,e:"Ki = 2^10 = 1024. KB (ohne i) = 1000."},
+ {th:"einheiten",f:"Eine Kamera macht 1 Bild pro Sekunde. Wie viele Bilder sind das in 8 Stunden?",o:["480","28 800","3 600","2 880"],r:1,e:"8 h × 60 min × 60 s = 28 800 Bilder."},
+ {th:"einheiten",f:"Du hast einen Wert in KiB. Wie kommst du zu GiB?",o:["÷ 1024 ÷ 1024","÷ 1000 ÷ 8","÷ 1024 ÷ 8","× 1024"],r:0,e:"KiB → MiB → GiB: zweimal durch 1024. Nicht durch 8 – das sind schon Byte."},
+ {th:"raid",f:"Womit berechnet RAID 5 die Parität?",o:["AND","OR","XOR","NOT"],r:2,e:"XOR: gleiche Bits ergeben 0, verschiedene Bits ergeben 1."},
+ {th:"logik",f:"Was ergibt 1010 XOR 0110?",o:["1100","0010","1110","1000"],r:0,e:"Stelle für Stelle: 1/0→1, 0/1→1, 1/1→0, 0/0→0 → 1100."},
+ {th:"raid",f:"Welches RAID spiegelt die Daten auf zwei Platten?",o:["RAID 0","RAID 1","RAID 5","RAID 10"],r:1,e:"RAID 1 = Spiegelung. RAID 0 = nur Striping, keine Sicherheit."},
+ {th:"schnittstellen",f:"Welche Schnittstelle überträgt Bild UND Ton digital über ein Kabel?",o:["VGA","DVI","HDMI","S-Video"],r:2,e:"HDMI (und DisplayPort) können Bild und Ton. DVI nur Bild, VGA ist analog."},
+ {th:"hardware",f:"Was macht der Cache?",o:["Er speichert oft gebrauchte Daten nah an der CPU","Er speichert alle Programme dauerhaft","Er kühlt die CPU","Er ersetzt den Arbeitsspeicher"],r:0,e:"Der Cache ist sehr schnell und klein. So muss die CPU seltener auf den langsameren RAM warten."},
+ {th:"bs",f:"Welche Reihenfolge im Schichtenmodell stimmt (von unten nach oben)?",o:["Hardware – Kernel – BIOS/UEFI – Anwendung","Hardware – BIOS/UEFI – Kernel – Betriebssystem – Anwendung","BIOS – Hardware – Anwendung – Kernel","Kernel – Hardware – BIOS – Anwendung"],r:1,e:"Unten die Hardware, dann Firmware (BIOS/UEFI), dann Kernel, dann Betriebssystem, oben die Anwendungen."},
+ {th:"lizenzen",f:"Software, die du erst testen und später bezahlen musst, heißt …",o:["Freeware","Shareware","Open Source","Public Domain"],r:1,e:"Shareware = testen, dann zahlen."},
+ {th:"lizenzen",f:"Bei welcher Software ist der Quellcode offen und darf geändert werden?",o:["Freeware","Shareware","Open Source","Demo-Version"],r:2,e:"Open Source = Quellcode offen. Freeware ist nur kostenlos."},
+ {th:"datentypen",f:"Welcher Datentyp passt für „wahr oder falsch“?",o:["Integer","String","Boolean","Float"],r:2,e:"Boolean hat nur zwei Werte: true und false."},
+ {th:"datentypen",f:"Welcher Datentyp passt für einen Preis wie 19,99?",o:["Integer","Float / Double","Char","Boolean"],r:1,e:"Kommazahlen brauchen Float oder Double (bei Geld oft Decimal)."},
+ {th:"pseudocode",f:"Welches PAP-Symbol steht für eine Verzweigung?",o:["Rechteck","Raute","Parallelogramm","Rechteck mit doppelten Seitenlinien"],r:1,e:"Raute = Verzweigung, Rechteck = Operation, Parallelogramm = Ein-/Ausgabe, doppelte Linien = Unterprogramm."},
+ {th:"pseudocode",f:"Welches PAP-Symbol steht für Ein- oder Ausgabe?",o:["Raute","Parallelogramm","Kreis","Rechteck"],r:1,e:"Parallelogramm = Ein-/Ausgabe."},
+ {th:"compiler",f:"Welcher Fehler ist ein logischer Fehler (findet der Compiler nicht)?",o:["Eine Klammer fehlt","Eine Variable ist nicht deklariert","Endlosschleife durch falsche Abbruchbedingung","Unerlaubtes Zeichen im Variablennamen"],r:2,e:"Syntaxfehler findet der Compiler. Logische Fehler musst du selbst finden – zum Beispiel mit Tests und dem Debugger."},
+ {th:"compiler",f:"Was gehört typisch zu einer Entwicklungsumgebung (IDE)?",o:["Editor mit Syntax-Highlighting und Debugger","Hypervisor","Grafikkartentreiber","Firewall"],r:0,e:"IDE = Editor, Compiler/Interpreter, Debugger, oft Versionsverwaltung."},
+ {th:"netzplan",f:"Wie heißen alle Vorgänge mit Puffer 0?",o:["Kritischer Pfad","Meilenstein","Freier Puffer","Gantt-Balken"],r:0,e:"Wenn ein Vorgang auf dem kritischen Pfad länger dauert, wird das ganze Projekt später fertig."},
+ {th:"netzplan",f:"FAZ = 5, Dauer = 3. Wie groß ist FEZ?",o:["2","8","15","5"],r:1,e:"FEZ = FAZ + Dauer = 5 + 3 = 8."},
+ {th:"pm",f:"In welcher Phase der Teamentwicklung gibt es oft Streit um Rollen?",o:["Forming","Storming","Norming","Performing"],r:1,e:"Forming = kennenlernen, Storming = Konflikte, Norming = Regeln finden, Performing = gut arbeiten."},
+ {th:"maerkte",f:"Viele Anbieter und viele Nachfrager – das ist ein …",o:["Monopol","Oligopol","Polypol","Kartell"],r:2,e:"Polypol = viele Anbieter. Oligopol = wenige. Monopol = einer."},
+ {th:"aufbauorg",f:"Eine Stelle, die nur berät und keine Anweisungen gibt, heißt …",o:["Instanz","Stabsstelle","Abteilung","Linie"],r:1,e:"Stabsstellen beraten die Leitung, haben aber keine Weisungsbefugnis."},
+ {th:"vpn",f:"Ein VPN, das zwei Firmenstandorte verbindet, heißt …",o:["End-to-Site","Site-to-Site","End-to-End","Peer-to-Peer"],r:1,e:"Site-to-Site = Netz mit Netz (z. B. Router zu Router)."},
+ {th:"vpn",f:"Eine Mitarbeiterin im Homeoffice verbindet ihren Laptop mit dem Firmennetz. Das ist …",o:["Site-to-Site-VPN","End-to-Site-VPN (Remote Access)","VLAN","DMZ"],r:1,e:"End-to-Site = ein einzelnes Gerät verbindet sich mit dem Firmennetz."},
+ {th:"dsgvo",f:"Welches Gesetz regelt den Datenschutz in der ganzen EU?",o:["BDSG","DSGVO","StGB","LDSG"],r:1,e:"DSGVO = EU. BDSG ergänzt sie in Deutschland, LDSG gilt im Bundesland."},
+ {th:"schutzziele",f:"Daten dürfen nicht unbemerkt verändert werden. Welches Schutzziel ist das?",o:["Vertraulichkeit","Integrität","Verfügbarkeit","Authentizität"],r:1,e:"Integrität = Daten sind korrekt und unverändert."},
+ {th:"auth",f:"Was ist ein sicheres Passwort?",o:["Name und Geburtsjahr","Mind. 12 Zeichen mit Groß-, Kleinbuchstaben, Zahlen und Sonderzeichen","Ein Wort aus dem Wörterbuch","Für alle Konten dasselbe"],r:1,e:"Lang, gemischt, nicht im Wörterbuch, kein persönlicher Bezug, für jedes Konto anders."},
+ {th:"usecase",f:"Ein Anwendungsfall führt IMMER einen anderen mit aus. Welche Beziehung ist das?",o:["<<extend>>","<<include>>","Vererbung","Aggregation"],r:1,e:"<<include>> = immer. <<extend>> = nur manchmal, unter einer Bedingung."},
+ {th:"vererbung",f:"Gleicher Methodenname, aber andere Ausführung in der Unterklasse – das heißt …",o:["Kapselung","Polymorphie","Instanziierung","Assoziation"],r:1,e:"Polymorphie = Vielgestaltigkeit: Die Unterklasse überschreibt die Methode."},
+ {th:"sql_agg",f:"Welche Reihenfolge ist in SQL richtig?",o:["SELECT – WHERE – FROM – GROUP BY","SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY","FROM – SELECT – ORDER BY – WHERE","SELECT – FROM – HAVING – WHERE"],r:1,e:"Merksatz: Sie Fahren Wir Gerne Hin Oft (SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY)."},
+ {th:"sql_agg",f:"Wie zählst du Kunden ohne Doppelte?",o:["SUM(KundenID)","COUNT(DISTINCT KundenID)","AVG(KundenID)","MAX(KundenID)"],r:1,e:"DISTINCT entfernt doppelte Werte vor dem Zählen."},
+ {th:"sql_agg",f:"Wo filterst du nach einer Gruppenfunktion, z. B. COUNT(*) > 5?",o:["WHERE","HAVING","ORDER BY","FROM"],r:1,e:"WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach."},
+ {th:"nwa",f:"Wie rechnet man bei der Nutzwertanalyse?",o:["Punkte × Gewichtung, dann alles addieren","Preis × Menge","Nur das billigste Angebot nehmen","Punkte addieren ohne Gewichtung"],r:0,e:"Gewichtete Punkte pro Kriterium ausrechnen und summieren. Die höchste Summe gewinnt."},
+ {th:"angebot",f:"Was ziehst du vom Zieleinkaufspreis ab, um den Bareinkaufspreis zu bekommen?",o:["Rabatt","Skonto","Bezugskosten","Mehrwertsteuer"],r:1,e:"Listenpreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = Bezugspreis."},
+ {th:"virtual",f:"Was ist ein Vorteil von Thin Clients?",o:["Sehr viel Rechenleistung am Platz","Zentrale Wartung und wenig Stromverbrauch","Funktionieren ohne Netzwerk","Brauchen keinen Server"],r:1,e:"Die Rechenarbeit macht der Server. Thin Clients sind günstig, leise und zentral zu verwalten – aber sie brauchen das Netzwerk."},
+ {th:"kommunikation",f:"„Die Preise sind zu hoch!“ – Welches Ohr hört „Senkt die Preise!“?",o:["Sachinhalt","Selbstoffenbarung","Beziehung","Appell"],r:3,e:"Appell = Was soll ich tun?"},
+ {th:"testen",f:"Was stimmt beim Blackbox-Test?",o:["Der Tester kennt den Quellcode","Man prüft nur Eingaben und Ausgaben, ohne den Code","Man testet nur die Hardware","Man braucht keine Testfälle"],r:1,e:"Blackbox = von außen testen. Whitebox = mit Blick in den Code."},
+ {th:"erm",f:"Ein Kunde kann viele Tickets eröffnen, ein Ticket gehört zu genau einem Kunden. Das ist …",o:["1:1","1:n","n:m","0:0"],r:1,e:"Ein Kunde – viele Tickets = 1:n. Der Fremdschlüssel KundenID steht in der Tabelle Ticket."},
+ {th:"support",f:"Was regelt ein SLA?",o:["Den Kaufpreis","Die vereinbarte Service-Qualität, z. B. Reaktionszeit","Die Arbeitszeit der Azubis","Die Firewall-Regeln"],r:1,e:"Service Level Agreement = Vertrag über Service-Qualität: Reaktionszeit, Verfügbarkeit, Supportzeiten."}
+];
+
+/* =========================================================
+   DATEN: KI-Lernpfad (Punkte für den Modus „weiter“)
+   ========================================================= */
+const KI_PFAD=[
+ {titel:"Zahlen, Einheiten & Strom",themen:["zahlen","einheiten","uebertragung","ohm","strom"]},
+ {titel:"Hardware, Betriebssystem & Arbeitsplatz",themen:["hardware","speicher","schnittstellen","bs","ergonomie","greenit","virtual"]},
+ {titel:"Netzwerk",themen:["osi","ipv4","ipv6","dhcp","dns","geraete","wlan","vpn","firewall"]},
+ {titel:"IT-Sicherheit & Datenschutz",themen:["schutzziele","bsi","malware","phishing","auth","krypto","dsgvo","backup","raid","storage"]},
+ {titel:"Wirtschaft & Projekte",themen:["pm","netzplan","angebot","nwa","kaufvertrag","vertragsarten","maerkte","kosten","finanz","lizenzen"]},
+ {titel:"Software planen & Daten (APT 1)",themen:["lastenheft","usecase","aktivitaet","testen","erm","sql_select","sql_agg"]},
+ {titel:"Programmieren-Basis",themen:["pseudocode","datentypen","kontroll","funktionen","arrays","logik","compiler"]},
+ {titel:"Kommunikation, Support & KI",themen:["kommunikation","support","englisch","ki"]},
+ {titel:"GA1: OOP & UML",themen:["oop","vererbung","klassendia","sequenz","zustand"]},
+ {titel:"GA2: Algorithmen & Datenstrukturen",themen:["algo_sort","algo_such","datenstrukturen","zeiger"]},
+ {titel:"GA1/GA2: Datenbanken vertieft",themen:["normal","sql_join","sql_ddl","sql_datum","dbgrund"]},
+ {titel:"GA1: Architektur, Vorgehen & Qualität",themen:["vorgehen","architektur","patterns","api","git","ergosoft","secdev","monitoring"]},
+ {titel:"WiSo",themen:["ausbildung","arbeitsrecht","sozial","mitbestimmung","rechtsform","aufbauorg"]}
+];
+
 const CFG=Object.assign({SUPABASE_URL:"",SUPABASE_ANON_KEY:"",LOGIN_DOMAIN:"azubis.pruefungsbogen.app",ADMIN_NAME:"Azra Taskesen",APP_NAME:"Prüfungsbogen"},window.APP_CONFIG||{});
 const KONFIGURIERT=!!(CFG.SUPABASE_URL&&!/DEIN-/.test(CFG.SUPABASE_URL)&&CFG.SUPABASE_ANON_KEY&&!/DEIN-/.test(CFG.SUPABASE_ANON_KEY));
 const $=s=>document.querySelector(s);
@@ -931,7 +1055,7 @@ const icon=(farbe,txt)=>`<span class="ikon" style="background:${farbe}" aria-hid
 /* =====================================================================
    ZUSTAND
    ===================================================================== */
-const leerState=()=>({topics:{},exams:{},plan:{},lern:{},kiPlan:null,probe:[],projekt:[]});
+const leerState=()=>({topics:{},exams:{},plan:{},lern:{},kiPlan:null,probe:[],projekt:[],meinPlan:{themen:[],ziel:""},wdh:{},ki:{punkt:null,notiz:""},tests:[],fahr:[],ankGelesen:"",importiert:{}});
 let S=leerState();
 let UID=null, PROFIL=null, KI_AN=false;
 const D={profile:[],fortschritt:{},unterlagen:[],termine:[],kudos:[],logins:[]};
@@ -999,6 +1123,8 @@ function SupabaseAPI(){
     async terminLoeschen(id){ok(await sb.from("termine").delete().eq("id",id));},
     async kudos(){return ok(await sb.from("kudos").select("*"));},
     async kudosGeben(an){const {error}=await sb.from("kudos").insert({von:UID,an,tag:iso(heute())});if(error){if(error.code==="23505")throw new Error("Heute hast du schon angefeuert. Morgen wieder!");throw error;}},
+    async inhalt(id){return ok(await sb.from("app_inhalt").select("daten,version,aktualisiert").eq("id",id).maybeSingle());},
+    async inhaltSchreiben(id,daten,version){ok(await sb.from("app_inhalt").upsert({id,daten,version,aktualisiert:new Date().toISOString(),von:UID}));},
     async kiStatus(){try{const r=await fn({aktion:"status"});return !!(r&&r.ki);}catch(e){return false;}},
     async ki(anfrage){return await fn({aktion:"ki",...anfrage});}
   };
@@ -1015,7 +1141,7 @@ function DemoAPI(){
   async function hash(pw,salz){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salz+":"+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
   const sitzung=()=>sessionStorage.getItem("pb-demo-uid")||localStorage.getItem("pb-demo-uid");
   const sichtbar=()=>db.profiles[UID]&&db.profiles[UID].status==="freigegeben";
-  const nurAdmin=()=>{if(!(db.profiles[UID]&&db.profiles[UID].rolle==="admin"))throw new Error("Nur die Admin darf das.");};
+  const nurAdmin=()=>{if(!(db.profiles[UID]&&db.profiles[UID].rolle==="admin"))throw new Error("Nur der Owner darf das.");};
   return {
     modus:"demo",
     async session(){const u=sitzung();return u&&db.profiles[u]?u:null;},
@@ -1055,6 +1181,8 @@ function DemoAPI(){
     async terminLoeschen(id){db.termine=db.termine.filter(t=>!(t.id===id&&t.owner===UID));sp();},
     async kudos(){return db.kudos;},
     async kudosGeben(an){const t=iso(heute());if(db.kudos.some(k=>k.von===UID&&k.an===an&&k.tag===t))throw new Error("Heute hast du schon angefeuert. Morgen wieder!");db.kudos.push({von:UID,an,tag:t});sp();},
+    async inhalt(id){return (db.inhalt||{})[id]||null;},
+    async inhaltSchreiben(id,daten,version){nurAdmin();db.inhalt=db.inhalt||{};db.inhalt[id]={daten,version,aktualisiert:new Date().toISOString()};sp();},
     async kiStatus(){return false;},
     async ki(){throw new Error("Die KI gibt es nur mit dem echten Server.");}
   };
@@ -1128,15 +1256,15 @@ function zeigeAuth(tab){
    ${reg?`<div class="abschnitt"><h2>Über dich</h2><div class="liste">
      <div class="zeile"><span class="txt"><b>Lehrjahr</b></span><div class="segment innen" role="group" aria-label="Lehrjahr" style="flex:none;width:150px">${[1,2,3].map(n=>`<button type="button" data-lj="${n}" aria-pressed="${n===2}">${n}</button>`).join("")}</div></div>
      <div class="zeile"><label class="lab" for="a-beruf">Beruf</label><select id="a-beruf">${BERUFE.map(b=>`<option>${esc(b)}</option>`).join("")}</select></div>
-     <div class="zeile"><span class="txt"><b>Rolle</b></span><div class="segment innen" role="group" aria-label="Rolle" style="flex:none;width:190px"><button type="button" data-rolle="azubi" aria-pressed="true">Azubi</button><button type="button" data-rolle="ausbilder" aria-pressed="false">Ausbilder/in</button></div></div>
+     <div class="zeile"><span class="txt"><b>Rolle</b></span><div class="segment innen" role="group" aria-label="Rolle" style="flex:none;width:190px"><button type="button" data-rolle="azubi" aria-pressed="true">Azubi</button><button type="button" data-rolle="ausbilder" aria-pressed="false">AbBa</button></div></div>
      <div class="zeile"><label class="lab" for="a-apt1">APT 1</label><input type="date" id="a-apt1"></div>
      <div class="zeile"><label class="lab" for="a-apt2">APT 2</label><input type="date" id="a-apt2"></div>
-   </div><p class="fuss">Termine kannst du später im Profil ändern.</p></div>
-   <div class="abschnitt"><div class="liste"><label class="zeile klick"><span class="txt"><b>Ich bin einverstanden</b><small>Mein Lernfortschritt (nur Prozente, Anzahl Prüfungen, letzter Lerntag) ist für alle freigegebenen Mitglieder und ${esc(CFG.ADMIN_NAME)} sichtbar. Notizen und Fehler bleiben privat.</small></span><input type="checkbox" id="a-ok" style="width:22px;height:22px;accent-color:var(--green)"></label></div></div>`:""}
+   </div><p class="fuss">AbBa = Ausbildungsbeauftragte/r. Termine kannst du später im Profil ändern.</p></div>
+   <div class="abschnitt"><div class="liste"><label class="zeile klick"><span class="txt"><b>Ich bin einverstanden</b><small>Mein Lernfortschritt (nur Prozente, Anzahl Prüfungen, letzter Lerntag) ist für alle freigegebenen Mitglieder sichtbar – also auch für den Owner der App und die jeweiligen AbBas (Ausbildungsbeauftragten). Notizen und Fehler bleiben privat.</small></span><input type="checkbox" id="a-ok" style="width:22px;height:22px;accent-color:var(--green)"></label></div></div>`:""}
    <div class="abschnitt"><div class="liste"><label class="zeile klick"><span class="txt"><b>Angemeldet bleiben</b><small>Nur auf deinem eigenen Gerät einschalten.</small></span><input type="checkbox" id="a-bleib" style="width:22px;height:22px;accent-color:var(--green)"></label></div></div>
    <p class="fehlertext" id="a-fehler" role="alert"></p>
    <div class="knoepfe"><button class="knopf" type="submit" id="a-los">${reg?"Konto erstellen":"Anmelden"}</button></div>
-   ${reg?`<p class="text leise klein" style="text-align:center">Nach dem Registrieren muss ${esc(CFG.ADMIN_NAME)} dein Konto freigeben.</p>`:`<p class="text leise klein" style="text-align:center">Passwort vergessen? Frag ${esc(CFG.ADMIN_NAME)} – sie kann es zurücksetzen.</p>`}
+   ${reg?`<p class="text leise klein" style="text-align:center">Nach dem Registrieren muss der Owner dein Konto freigeben.</p>`:`<p class="text leise klein" style="text-align:center">Passwort vergessen? Frag den Owner der App – er/sie kann es zurücksetzen.</p>`}
    </form></div>`;
   document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>zeigeAuth(b.dataset.auth));
   document.querySelectorAll("[data-lj]").forEach(b=>b.onclick=()=>document.querySelectorAll("[data-lj]").forEach(x=>x.setAttribute("aria-pressed",x===b)));
@@ -1179,6 +1307,8 @@ async function nachAnmeldung(neuerLogin){
   if(neuerLogin){try{const alt=await API.logins();D.vorher=alt[0]||null;await API.loginMerken();}catch(e){}}
   else{try{const l=await API.logins();D.vorher=l[1]||null;}catch(e){}}
   await ladeTeam();
+  await ladeInhalt();
+  alteTestsUebernehmen();
   API.kiStatus().then(k=>{KI_AN=k;if(["ki","thema","ueben"].includes(aktuelleSeite().v))render();});
   fortSpeichern();
   STAPEL=[{v:"heute"}];TAB="heute";
@@ -1190,7 +1320,7 @@ function zeigeWarten(){
   $("#wurzel").innerHTML=`<div class="auth">
    <div class="logo" style="background:${gesperrt?"var(--red)":"linear-gradient(160deg,#FFC870,#FFA22E)"}">${IC.logo}</div>
    <h1>${gesperrt?"Zugang gesperrt":"Fast geschafft!"}</h1>
-   <p class="sub">${gesperrt?`Dein Konto ist gesperrt. Bitte sprich mit ${esc(CFG.ADMIN_NAME)}.`:`Hallo ${esc(PROFIL.benutzername)}! Dein Konto ist erstellt. <b>${esc(CFG.ADMIN_NAME)}</b> muss dich noch freigeben. Danach kannst du alles sehen.`}</p>
+   <p class="sub">${gesperrt?`Dein Konto ist gesperrt. Bitte sprich mit dem Owner der App oder deinem AbBa.`:`Hallo ${esc(PROFIL.benutzername)}! Dein Konto ist erstellt. Der <b>Owner</b> muss dich noch freigeben. Danach kannst du alles sehen.`}</p>
    <div class="knoepfe">${gesperrt?"":`<button class="knopf" id="w-neu">Erneut prüfen</button>`}<button class="knopf grau" id="w-raus">Abmelden</button></div></div>`;
   const n=$("#w-neu");if(n)n.onclick=()=>nachAnmeldung(false);
   $("#w-raus").onclick=abmelden;
@@ -1198,7 +1328,7 @@ function zeigeWarten(){
 async function abmelden(){
   clearTimeout(speichern.t);speichernJetzt();await speicherKette.catch(()=>{});
   try{await API.abmelden();}catch(e){}
-  UID=null;PROFIL=null;S=leerState();letzterStand="";letzterFort="";CHAT.turns=[];P.pruefung=null;
+  UID=null;PROFIL=null;S=leerState();letzterStand="";letzterFort="";CHAT.turns=[];CHAT.anhang=[];P.pruefung=null;FS.laeuft=false;INHALT.entwurf=null;INHALT.vorschau=false;inhaltAnwenden();
   zeigeAuth("login");toast("Du bist abgemeldet.");
 }
 async function ladeTeam(){
@@ -1210,6 +1340,8 @@ setInterval(async()=>{
   if(!UID||!PROFIL||PROFIL.status!=="freigegeben"||document.visibilityState!=="visible")return;
   await ladeTeam();
   if(PROFIL.status!=="freigegeben"){zeigeWarten();return;}
+  const ruhig=!document.querySelector(".sheet.offen")&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+  if(await ladeInhalt(true)){toast(`Neu vom Owner: Version ${INHALT.live.version} ✓`);if(ruhig&&!CHAT.laeuft&&!P.pruefung){shell();render(true);}return;}
   const v=aktuelleSeite().v;
   if(["heute","team","mitglieder","unterlagen","kalender"].includes(v)&&!document.querySelector(".sheet.offen")&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render(true);
   tabbarBadges();
@@ -1221,10 +1353,11 @@ setInterval(async()=>{
 let TAB="heute",STAPEL=[{v:"heute"}];
 const TABS=[["heute","Heute",IC.heute],["lernen","Lernen",IC.lernen],["ueben","Üben",IC.ueben],["ki","KI",IC.ki],["mehr","Mehr",IC.mehr]];
 function shell(){
+  if(TAB==="ki"&&!FEAT("ki")){TAB="heute";STAPEL=[{v:"heute"}];}
   $("#wurzel").innerHTML=`<div class="app">
    <header class="navbar" id="navbar"><div class="links" id="nb-l"></div><div class="mitte" id="nb-m"></div><div class="rechts" id="nb-r"></div></header>
    <main id="inhalt" tabindex="-1"></main></div>
-   <nav class="tabbar" aria-label="Hauptmenü"><div class="innen" role="tablist">${TABS.map(([v,l,i])=>`<button role="tab" data-tab="${v}" aria-selected="${v===TAB}">${i}<span>${l}</span></button>`).join("")}</div></nav>`;
+   <nav class="tabbar" aria-label="Hauptmenü"><div class="innen" role="tablist">${TABS.filter(([v])=>v!=="ki"||FEAT("ki")).map(([v,l,i])=>`<button role="tab" data-tab="${v}" aria-selected="${v===TAB}">${i}<span>${l}</span></button>`).join("")}</div></nav>`;
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(TAB===b.dataset.tab&&STAPEL.length===1){window.scrollTo({top:0,behavior:"smooth"});return;}TAB=b.dataset.tab;STAPEL=[{v:TAB}];render();});
   tabbarBadges();
 }
@@ -1345,7 +1478,10 @@ function seiteHeute(){
     block=`<section class="abschnitt"><h2 class="gross">${isW?"Diese Woche":"Dieser Monat"}</h2><div class="liste"><div class="zeile"><span class="txt"><b style="font-weight:600">${esc(d.f)}</b><small>${fertig} von ${ids.length} erledigt</small></span></div>${d.tasks.map((t,j)=>aufgabeZeile(t,`${b.typ}${b.i}-${j}`)).join("")}</div></section>`;}
   else block=`<div class="hinweis blau" style="cursor:pointer" data-push="profil">Trage im <b>Profil</b> deine Prüfungstermine ein – dann baut sich dein Lernplan automatisch. ›</div>`;
   const fs=fehlerSchwerpunkte(5),term=naechsteTermine(4),rl=rangliste(fokus).slice(0,5);
+  const mp=(S.meinPlan.themen||[]).filter(id=>themaById(id)),mpNext=[...new Set([...mp.filter(id=>faellig(id)),...mp.filter(id=>!(S.wdh[id]&&S.wdh[id].n))])].slice(0,3);
+  const mpHTML=!FEAT("meinplan")?"":mp.length?`<section class="abschnitt"><h2 class="gross">Mein Lernplan</h2><div class="liste">${mpNext.length?mpNext.map(meinPlanZeile).join(""):`<div class="leer">Alles aus deinem Plan ist gelernt 🎉</div>`}<button class="zeile blau" data-planmein="1"><span class="txt">Ganzen Plan öffnen</span>${IC.chev}</button></div></section>`:`<div class="hinweis blau" data-planmein="1" style="cursor:pointer"><b>Neu:</b> Stell dir deinen eigenen Lernplan aus den Themen zusammen ›</div>`;
   return {titel:"Heute",unter:`${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}${D.vorher?` · Letzter Login: ${esc(fmtZeit(new Date(D.vorher)))}`:""}`,html:`
+   ${ankuendigungHTML()}
    <div class="countdown">
     <div class="karte"><span class="leise klein">APT 1</span><div class="zahl">${t1===null?"–":Math.max(0,t1)}</div><span class="leise klein">${t1===null?"kein Termin":t1>0?"Tage · "+fmt(datum(PROFIL.apt1)):"geschafft ✓"}</span></div>
     <div class="karte"><span class="leise klein">APT 2</span><div class="zahl">${t2===null?"–":Math.max(0,t2)}</div><span class="leise klein">${t2===null?"kein Termin":t2>0?"Tage · "+fmt(datum(PROFIL.apt2)):"geschafft ✓"}</span></div>
@@ -1356,10 +1492,12 @@ function seiteHeute(){
     <div class="karte"><span class="leise klein">Probeprüfungen</span><div class="zahl">${z.probe}</div><span class="leise klein">Ø ${z.probeAvg??"–"} %</span></div>
     <div class="karte"><span class="leise klein">Lernplan</span><div class="zahl">${z.plan} %</div><span class="leise klein">erledigt</span></div>
    </div>
+   ${mpHTML}
    ${block}
    <section class="abschnitt"><h2 class="gross">Hier hast du Schwierigkeiten</h2>${fs.length?`<div class="liste">${fs.map(x=>`<button class="zeile" data-thema="${x.t.id}"><span class="txt"><b>${esc(x.t.t)}</b><small>${x.l.f}× falsch${x.l.v?` · ${x.l.v}× verwirrt`:""}${x.l.fehler.length?` · ${esc(x.l.fehler[x.l.fehler.length-1])}`:""}</small></span>${IC.chev}</button>`).join("")}</div><p class="fuss">Die App merkt sich deine Antworten aus Karteikarten, Probeprüfungen und „Ich bin verwirrt“.</p>`:`<div class="liste"><div class="leer">Noch keine Daten. Mach ein paar Karteikarten oder eine Probeprüfung.</div></div>`}</section>
-   <section class="abschnitt"><h2 class="gross">Team-Rennen ${fokus==="T1"?"APT 1":"APT 2"}</h2><div class="liste">${rl.length?rl.map(spurHTML).join(""):`<div class="leer">Noch keine Daten.</div>`}<button class="zeile blau" data-push="team"><span class="txt">Ganzes Rennen ansehen</span>${IC.chev}</button></div></section>
-   <section class="abschnitt"><h2 class="gross">Nächste Termine</h2><div class="liste">${term.length?term.map(e=>terminZeile(e)).join(""):`<div class="leer">Keine Termine.</div>`}<button class="zeile blau" data-push="kalender"><span class="txt">Kalender öffnen</span>${IC.chev}</button></div></section>`};
+   ${FEAT("rennen")?`<section class="abschnitt"><h2 class="gross">Team-Rennen ${fokus==="T1"?"APT 1":"APT 2"}</h2><div class="liste">${rl.length?rl.map(spurHTML).join(""):`<div class="leer">Noch keine Daten.</div>`}<button class="zeile blau" data-push="team"><span class="txt">Ganzes Rennen ansehen</span>${IC.chev}</button></div></section>`:""}
+   ${FEAT("kalender")?`<section class="abschnitt"><h2 class="gross">Nächste Termine</h2><div class="liste">${term.length?term.map(e=>terminZeile(e)).join(""):`<div class="leer">Keine Termine.</div>`}<button class="zeile blau" data-push="kalender"><span class="txt">Kalender öffnen</span>${IC.chev}</button></div></section>`:""}`,
+   nach:()=>{const a=$("#ank-weg");if(a)a.onclick=()=>{S.ankGelesen=String(INHALT.live.version);speichern();render(true);};}};
 }
 function terminZeile(e){
   const d=datum(e.datum),t=tageBis(e.datum);
@@ -1374,7 +1512,7 @@ function seiteLernen(){
   const q=F.q.trim().toLowerCase();
   const l=THEMEN.filter(t=>(F.p==="alle"||hat(t,F.p))&&(F.s==="alle"||tz(t.id).s===Number(F.s))&&(!q||(t.t+" "+t.k+" "+t.m.join(" ")).toLowerCase().includes(q)));
   const gruppen=Object.entries(BEREICHE).map(([k,n])=>{const tl=l.filter(t=>t.b===k).sort((a,b)=>b.w-a.w);if(!tl.length)return "";
-    return `<section class="abschnitt"><h2>${esc(n)} · ${tl.filter(t=>tz(t.id).s===2).length}/${tl.length}</h2><div class="liste">${tl.map(t=>{const s=tz(t.id).s;return `<button class="zeile" data-thema="${t.id}"><span class="punkt" style="background:${["var(--fill2)","var(--orange)","var(--green)","var(--red)"][s]};width:11px;height:11px" aria-label="${STATUS[s]}"></span><span class="txt"><b>${esc(t.t)}</b><small>${t.p.replace("T1","APT 1").replace("T2","APT 2").replace(" "," + ")} · ${esc(t.lf)} · ${"●".repeat(t.w)}${"○".repeat(3-t.w)}</small></span>${IC.chev}</button>`;}).join("")}</div></section>`;}).join("");
+    return `<section class="abschnitt"><h2>${esc(n)} · ${tl.filter(t=>tz(t.id).s===2).length}/${tl.length}</h2><div class="liste">${tl.map(t=>{const s=tz(t.id).s;return `<button class="zeile" data-thema="${t.id}"><span class="punkt" style="background:${["var(--fill2)","var(--orange)","var(--green)","var(--red)"][s]};width:11px;height:11px" aria-label="${STATUS[s]}"></span><span class="txt"><b>${esc(t.t)}</b><small>${pruefName(t.p)} · ${esc(t.lf)} · ${"●".repeat(t.w)}${"○".repeat(3-t.w)}${imPlan(t.id)?" · 📌 im Plan":""}${S.wdh[t.id]&&S.wdh[t.id].n?` · ${S.wdh[t.id].n}× gelernt`:""}</small></span>${IC.chev}</button>`;}).join("")}</div></section>`;}).join("");
   return {titel:"Lernen",html:`
    <div class="suche">${IC.lupe}<input type="search" id="f-q" placeholder="Suchen, z. B. SQL, RAID" value="${esc(F.q)}" aria-label="Themen suchen"></div>
    <div class="segment" role="group" aria-label="Prüfung">${[["alle","Alle"],["T1","APT 1"],["T2","APT 2"]].map(([v,l])=>`<button data-fp="${v}" aria-pressed="${F.p===v}">${l}</button>`).join("")}</div>
@@ -1386,8 +1524,9 @@ function seiteThema(id){
   const t=themaById(id);if(!t)return {titel:"Thema",html:`<div class="leer">Nicht gefunden.</div>`};
   const z=tz(id),l=lz(id),[frage,antwort]=t.q.split("|");
   const docs=D.unterlagen.filter(d=>(d.themen||[]).includes(id));
-  return {titel:t.t,unter:`${esc(BEREICHE[t.b])} · ${t.p.replace("T1","APT 1").replace("T2","APT 2").replace(" "," + ")} · ${esc(t.lf)}`,html:`
+  return {titel:t.t,unter:`${esc(BEREICHE[t.b])} · ${pruefName(t.p)} · ${esc(t.lf)}`,html:`
    <div class="segment" role="group" aria-label="Mein Status">${STATUS.map((s,i)=>`<button data-st="${id}" data-s="${i}" aria-pressed="${z.s===i}">${["Offen","Lerne","Kann ich","Schwierig"][i]}</button>`).join("")}</div>
+   <section class="abschnitt"><div class="liste"><div class="zeile"><span class="txt"><b>Wiederholt</b><small>${wdhText(id)}</small></span><button class="pille" data-gelernt="${id}" style="flex:none">＋1 gelernt</button></div>${FEAT("meinplan")?`<label class="zeile klick"><span class="txt">In meinem Lernplan</span><input type="checkbox" data-planthema="${id}" ${imPlan(id)?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"></label>`:""}</div></section>
    <div class="karte"><p style="margin:0 0 12px">${esc(t.k)}</p><div class="merke"><b>Merke</b><ul>${t.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
    <div class="karte"><h3>Prüfungsfrage</h3><p style="margin:0 0 10px">${esc(frage)}</p><div id="antw" hidden style="color:var(--green);margin-bottom:10px">${esc(antwort)}</div><button class="knopf grau klein" id="zeig">Antwort zeigen</button></div>
    ${KI_AN?`<div class="knoepfe"><button class="knopf" data-ki-erklaer="verwirrt">Ich bin verwirrt</button><button class="knopf grau" data-ki-erklaer="uebung">3 Übungen</button></div>
@@ -1414,7 +1553,10 @@ function lernprofil(){
   return `Lernende: ${p.benutzername}, ${p.lehrjahr}. Lehrjahr, ${p.beruf}. Deutsch ist nicht ihre Muttersprache: schreibe einfaches, klares Deutsch (Niveau B1), kurze Sätze, Fachwörter kurz erklären.
 APT 1 am ${p.apt1||"unbekannt"}, APT 2 am ${p.apt2||"unbekannt"}. Heute ist ${iso(heute())}.
 Als schwierig markiert: ${THEMEN.filter(t=>tz(t.id).s===3).map(t=>t.t).join(", ")||"nichts"}.
-Fehler-Gedächtnis:\n${fs||"- noch keine Daten"}`;
+Fehler-Gedächtnis:\n${fs||"- noch keine Daten"}
+Mein Plan (selbst gewählt): ${(S.meinPlan.themen||[]).filter(id=>themaById(id)).map(id=>`${themaById(id).t} (${(S.wdh[id]||{}).n||0}×)`).join(", ")||"noch leer"}.
+Eigene alte Tests:\n${(S.tests||[]).slice(-6).map(x=>`- ${x.titel}${x.fehler&&x.fehler.length?": Fehler: "+x.fehler.join(" | "):""}${x.muster?" · Muster: "+x.muster:""}`).join("\n")||"- noch keine"}
+Stil-Vorlagen alter Prüfungen (nur den Stil nutzen, NICHT kopieren):\n${ALTE_TESTS.map(x=>`- ${x.titel}: ${x.stil} Typische Aufgaben: ${x.aufgaben.slice(0,6).join("; ")}`).join("\n")}`;
 }
 async function kiText(prompt,max=2000){return textVon(await API.ki({messages:[{role:"user",content:prompt}],max_tokens:max}));}
 function jsonLesen(t){
@@ -1468,8 +1610,11 @@ const ARTEN={
  "Nur meine Schwachstellen":{min:45,t:null}
 };
 function seiteUeben(){
-  const sub={probe:probeHTML,karten:kartenHTML,archiv:archivHTML}[U.tab]();
-  return {titel:"Üben",html:`<div class="segment" role="group" aria-label="Übungsart">${[["probe","Probeprüfung"],["karten","Karteikarten"],["archiv","IHK-Archiv"]].map(([v,l])=>`<button data-u="${v}" aria-pressed="${U.tab===v}">${l}</button>`).join("")}</div>${sub.html}`,nach:sub.nach};
+  const tabs=[["probe","Probe","probe"],["fahrschule","Fahrschule","fahrschule"],["karten","Karten","karten"],["archiv","Archiv","archiv"]].filter(x=>FEAT(x[2]));
+  if(!tabs.length)return {titel:"Üben",html:`<div class="leer">Das Üben ist gerade ausgeschaltet.</div>`};
+  if(!tabs.some(x=>x[0]===U.tab))U.tab=tabs[0][0];
+  const sub={probe:probeHTML,fahrschule:fahrschuleHTML,karten:kartenHTML,archiv:archivHTML}[U.tab]();
+  return {titel:"Üben",html:`<div class="segment" role="group" aria-label="Übungsart">${tabs.map(([v,l])=>`<button data-u="${v}" aria-pressed="${U.tab===v}">${l}</button>`).join("")}</div>${sub.html}`,nach:sub.nach};
 }
 /* Karteikarten */
 function kartenMischen(){
@@ -1514,7 +1659,7 @@ function probeHTML(){
    <section class="abschnitt"><h2>Themen</h2><div class="liste">${P.konfig.themen.map(id=>{const t=themaById(id);return t?`<div class="zeile"><span class="txt">${esc(t.t)}</span><button class="navknopf" style="color:var(--red)" data-pweg="${id}" aria-label="${esc(t.t)} entfernen">Entfernen</button></div>`:"";}).join("")}
      <div class="zeile"><select id="p-add" aria-label="Thema hinzufügen" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">+ Thema hinzufügen</option>${THEMEN.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select></div></div></section>
    <div class="knoepfe"><button class="knopf" id="p-los">Probeprüfung starten</button></div>
-   ${verlauf.length?`<section class="abschnitt"><h2>Letzte Probeprüfungen</h2><div class="liste">${verlauf.map(p=>`<div class="zeile"><span class="txt"><b>${esc(p.art)}</b><small>${fmt(datum(p.datum))} · ${p.punkte}/${p.max} Punkte${p.minuten?` · <span style="color:${p.minuten>p.limit?"var(--red)":"var(--green)"}">${p.minuten}/${p.limit} min</span>`:""}</small></span><span class="wert" style="color:${p.proz>=50?"var(--green)":"var(--red)"}">${p.proz} %</span></div>`).join("")}</div></section>`:""}`,
+   ${verlauf.length?`<section class="abschnitt"><h2>Letzte Probeprüfungen</h2><div class="liste">${verlauf.map(p=>`<div class="zeile"><span class="txt"><b>${esc(p.art)}</b><small>${fmt(datum(p.datum))} · ${p.punkte}/${p.max} Punkte · ${noteText(p.proz)}${p.minuten?` · <span style="color:${p.minuten>p.limit?"var(--red)":"var(--green)"}">${p.minuten}/${p.limit} min</span>`:""}</small></span><span class="wert" style="color:${noteFarbe(p.proz)}">${p.proz} %</span></div>`).join("")}</div></section>`:""}`,
    nach:()=>{$("#p-add").onchange=e=>{const v=e.target.value;if(v&&!P.konfig.themen.includes(v))P.konfig.themen.push(v);render(true);};$("#p-los").onclick=probeErstellen;}};
 }
 async function probeErstellen(){
@@ -1528,7 +1673,10 @@ ${lernprofil()}
 
 Themen:
 ${themen}
-
+${a.t==="T1"||a.t===null?`
+Stil-Vorlagen aus echten alten Prüfungen (nur Stil und Aufgabentypen übernehmen, NIE wörtlich kopieren):
+${ALTE_TESTS.map(x=>`- ${x.titel}: ${x.stil} Aufgabentypen: ${x.aufgaben.join("; ")}`).join("\n")}
+`:""}
 Regeln:
 - Kurze Ausgangssituation mit einem erfundenen Modellunternehmen (2–3 Sätze).
 - Genau ${P.konfig.n} Aufgaben, zusammen genau 100 Punkte. Zeit ${a.min} Minuten.
@@ -1563,7 +1711,7 @@ function pruefungHTML(){
      ${a.typ==="mc"?a.optionen.map((o,j)=>`<label class="option"><input type="radio" name="mc${i}" value="${j}" data-antw="${i}" ${String(P.antworten[i])===String(j)?"checked":""} ${b?"disabled":""}><span>${esc(o)}</span></label>`).join("")
       :`<textarea data-antw="${i}" ${b?"readonly":""} placeholder="Deine Antwort – Stichworte reichen, Rechenweg aufschreiben" aria-label="Antwort Aufgabe ${esc(a.nr)}">${esc(P.antworten[i]||"")}</textarea>`}</div>
     ${bw?`<div class="bew"><b>Bewertung:</b> ${esc(bw.feedback)}${bw.fehlerbild?`<br><span style="color:var(--red)">Gemerkt: ${esc(bw.fehlerbild)}</span>`:""}<details style="margin-top:8px"><summary style="cursor:pointer;color:var(--blue)">Musterlösung</summary><div class="md" style="margin-top:6px">${md(a.loesung)}</div></details></div>`:""}</section>`;}).join("")}
-   ${b?`<div class="karte" style="text-align:center"><span class="leise">Ergebnis</span><div class="zahl" style="font-size:48px">${Math.round(b.reduce((s,x)=>s+x.punkte,0)/max*100)} %</div></div><div class="knoepfe"><button class="knopf" id="p-neu">Neue Probeprüfung</button></div>`
+   ${b?`<div class="karte" style="text-align:center"><span class="leise">Ergebnis</span>${(pz=>`<div class="zahl" style="font-size:48px;color:${noteFarbe(pz)}">${pz} %</div><b>${noteText(pz)}</b><p class="leise klein" style="margin:6px 0 0">IHK-Schlüssel: 100–92 = 1 · 91–81 = 2 · 80–67 = 3 · 66–50 = 4 · 49–30 = 5 · unter 30 = 6</p>`)(Math.round(b.reduce((s,x)=>s+x.punkte,0)/max*100))}</div><div class="knoepfe"><button class="knopf" id="p-neu">Neue Probeprüfung</button></div>`
      :`<div class="knoepfe"><button class="knopf rot" id="p-abbr">Abbrechen</button><button class="knopf" id="p-ab">Abgeben</button></div>`}`,
    nach:()=>{if(b)$("#p-neu").onclick=()=>{P.pruefung=null;P.bewertung=null;P.konfig.themen=probeThemenVorschlag(P.konfig.art);render();};
      else{$("#p-ab").onclick=probeBewerten;$("#p-abbr").onclick=()=>{if(confirm("Probeprüfung wirklich abbrechen?")){P.pruefung=null;render();}};}}};
@@ -1621,7 +1769,7 @@ function pruefungSheet(id){
 /* =====================================================================
    SEITE: KI-ASSISTENT
    ===================================================================== */
-const CHAT={turns:[],laeuft:false};
+const CHAT={turns:[],laeuft:false,anhang:[]};
 const KI_TOOLS={
   suche_themen:{d:"Sucht Lernthemen. Gibt Liste {id,titel,bereich,pruefung,status}.",s:{type:"object",properties:{suchwort:{type:"string"}},required:["suchwort"]},
     f:({suchwort})=>{const q=String(suchwort||"").toLowerCase();return THEMEN.filter(t=>(t.t+" "+t.k+" "+t.m.join(" ")+" "+t.id).toLowerCase().includes(q)).slice(0,12).map(t=>({id:t.id,titel:t.t,bereich:BEREICHE[t.b],pruefung:t.p,status:STATUS[tz(t.id).s]}));}},
@@ -1631,49 +1779,106 @@ const KI_TOOLS={
     f:({suchwort})=>{const q=String(suchwort||"").toLowerCase();return D.unterlagen.filter(d=>(d.titel+" "+d.dateiname+" "+(d.fach||"")+" "+(d.beschreibung||"")+" "+(d.themen||[]).map(id=>(themaById(id)||{}).t||"").join(" ")).toLowerCase().includes(q)).slice(0,10).map(d=>({id:d.id,titel:d.titel,fach:d.fach,themen:(d.themen||[]).map(id=>(themaById(id)||{}).t).filter(Boolean),zusammenfassung:(d.beschreibung||"").slice(0,600),datei:d.dateiname,von:nameVon(d.owner)}));}},
   unterlage_lesen:{d:"Liest den Text einer Team-Unterlage (Text, Markdown, CSV, JSON). Bei PDFs nur die Zusammenfassung.",s:{type:"object",properties:{id:{type:"string"}},required:["id"]},
     f:async({id})=>{const d=D.unterlagen.find(x=>x.id===String(id));if(!d)throw new Error("Nicht gefunden");if(/^text\/|json|csv/.test(d.typ||"")){const r=await fetch(await API.dateiUrl(d.dateipfad));return {titel:d.titel,text:(await r.text()).slice(0,12000)};}return {titel:d.titel,hinweis:"PDF/Bild kann nicht gelesen werden",zusammenfassung:d.beschreibung||""};}},
-  meine_schwachstellen:{d:"Schwachstellen (oft falsch/verwirrt) und Fortschritt in Prozent.",s:{type:"object",properties:{}},f:()=>({schwachstellen:fehlerSchwerpunkte(10).map(x=>({id:x.t.id,titel:x.t.t,falsch:x.l.f,verwirrt:x.l.v,fehler:x.l.fehler})),fortschritt:zusammenfassung()})},
+  meine_schwachstellen:{d:"Schwachstellen (oft falsch/verwirrt), Fortschritt, eigener Lernplan mit Zählern, alte Tests, letzte Ergebnisse.",s:{type:"object",properties:{}},f:()=>({schwachstellen:fehlerSchwerpunkte(10).map(x=>({id:x.t.id,titel:x.t.t,falsch:x.l.f,verwirrt:x.l.v,fehler:x.l.fehler})),fortschritt:zusammenfassung(),
+     meinPlan:(S.meinPlan.themen||[]).filter(id=>themaById(id)).map(id=>({id,titel:themaById(id).t,gelernt:(S.wdh[id]||{}).n||0,zuletzt:(S.wdh[id]||{}).z||null})),
+     alteTests:(S.tests||[]).slice(-8),fahrschule:(S.fahr||[]).slice(-5),probepruefungen:S.probe.slice(-5)})},
   termine:{d:"Kommende Klausuren und Prüfungstermine.",s:{type:"object",properties:{}},f:()=>naechsteTermine(10).map(e=>({datum:e.datum,titel:e.titel,fach:e.fach,themen:(e.themen||[]).map(id=>(themaById(id)||{}).t).filter(Boolean),notiz:e.notiz||""}))},
   pruefungsarchiv:{d:"Echte IHK-Prüfungen mit Status. gruppe optional: t1,t2,ga1,ga2,ga3,fisi.",s:{type:"object",properties:{gruppe:{type:"string"}}},f:({gruppe})=>GRUPPEN.filter(g=>!gruppe||g.id===String(gruppe)).map(g=>({gruppe:g.titel,pruefungen:g.liste.slice(0,30).map(e=>({titel:e.t,gemacht:!!ez(e.id).s,punkte:ez(e.id).p}))}))},
   speichere_lernplan:{d:"Speichert einen Lernplan in der App (ersetzt den alten KI-Plan). Datum JJJJ-MM-TT, themen = ids aus suche_themen.",s:{type:"object",properties:{titel:{type:"string"},eintraege:{type:"array",items:{type:"object",properties:{datum:{type:"string"},aufgabe:{type:"string"},themen:{type:"array",items:{type:"string"}}},required:["aufgabe"]}}},required:["titel","eintraege"]},
     f:({titel,eintraege})=>{const l=(Array.isArray(eintraege)?eintraege:[]).slice(0,60).map(e=>({datum:/^\d{4}-\d{2}-\d{2}$/.test(String(e.datum||""))?String(e.datum):"",aufgabe:String(e.aufgabe||"").slice(0,200),themen:(Array.isArray(e.themen)?e.themen:[]).map(String).filter(id=>themaById(id))}));if(!l.length)throw new Error("Keine Einträge");Object.keys(S.plan).filter(k=>k.startsWith("ki-")).forEach(k=>delete S.plan[k]);S.kiPlan={titel:String(titel||"Mein Plan").slice(0,80),eintraege:l};speichern();return "Gespeichert: "+l.length+" Einträge.";}},
+  thema_gelernt:{d:"Trägt ein, dass die Lernende ein Thema gelernt hat (Zähler +1). ergebnis: gelernt (normal), sitzt (kann es sicher) oder schwierig.",s:{type:"object",properties:{id:{type:"string"},ergebnis:{type:"string",enum:["gelernt","sitzt","schwierig"]}},required:["id"]},
+    f:({id,ergebnis})=>{const t=themaById(String(id));if(!t)throw new Error("Thema nicht gefunden");gelernt(t.id,true);if(ergebnis==="sitzt")tz(t.id).s=2;if(ergebnis==="schwierig")tz(t.id).s=3;speichern();return `${t.t}: ${wz(t.id).n}× gelernt, Status: ${STATUS[tz(t.id).s]}`;}},
+  stand_merken:{d:"Merkt sich, wo ihr im Lernpfad steht (punkt = Nummer des Punktes im Lernpfad, ab 1) und eine kurze Notiz für das nächste Mal.",s:{type:"object",properties:{punkt:{type:"integer"},notiz:{type:"string"}},required:["punkt"]},
+    f:({punkt,notiz})=>{const p=Math.max(1,Math.min(KI_PFAD.length,Math.round(Number(punkt)||1)));S.ki={...(S.ki||{}),punkt:p,notiz:String(notiz||"").slice(0,200)};speichern();return `Gemerkt: Punkt ${p}`;}},
+  ergebnis_merken:{d:"Speichert das Ergebnis einer Fahrschule-Runde oder einer Probeprüfung im Chat. art z. B. 'Fahrschule' oder 'Probe AP1'.",s:{type:"object",properties:{art:{type:"string"},punkte:{type:"number"},max:{type:"number"}},required:["art","punkte","max"]},
+    f:({art,punkte,max})=>{const m=Math.max(1,Number(max)||1),pk=Math.max(0,Math.min(m,Number(punkte)||0)),proz=Math.round(pk/m*100);
+      if(/fahr/i.test(String(art)))S.fahr=[...(S.fahr||[]),{datum:iso(heute()),richtig:pk,n:m}].slice(-50);
+      else{S.probe.push({datum:iso(heute()),art:"KI-Chat · "+String(art).slice(0,40),punkte:pk,max:m,proz,minuten:0,limit:0});S.probe=S.probe.slice(-50);}
+      speichern();return `Gespeichert: ${pk}/${m} = ${proz} % → ${noteText(proz)}`;}},
+  test_merken:{d:"Speichert die Analyse eines alten Tests (Foto oder PDF): Titel, passende Themen-ids, erkannte Fehler (kurze Sätze) und Muster.",s:{type:"object",properties:{titel:{type:"string"},themen:{type:"array",items:{type:"string"}},fehler:{type:"array",items:{type:"string"}},muster:{type:"string"}},required:["titel"]},
+    f:({titel,themen,fehler,muster})=>{const th=(Array.isArray(themen)?themen:[]).map(String).filter(id=>themaById(id)),fe=(Array.isArray(fehler)?fehler:[]).map(x=>String(x).slice(0,160)).slice(0,10);
+      S.tests=[...(S.tests||[]),{datum:iso(heute()),titel:String(titel).slice(0,100),themen:th,fehler:fe,muster:String(muster||"").slice(0,300)}].slice(-30);
+      if(th[0])fe.forEach(x=>{const l=lz(th[0]);l.f++;l.fehler.push(x.slice(0,140));l.fehler=l.fehler.slice(-5);if(tz(th[0]).s!==2)tz(th[0]).s=3;});
+      speichern();return `Gespeichert: ${fe.length} Fehler zu ${th.length} Themen.`;}},
   merke_fehler:{d:"Merkt sich ein Missverständnis der Lernenden zu einem Thema (id).",s:{type:"object",properties:{id:{type:"string"},fehler:{type:"string"}},required:["id","fehler"]},
     f:({id,fehler})=>{const t=themaById(String(id));if(!t)throw new Error("Thema nicht gefunden");const l=lz(t.id);l.f++;l.fehler.push(String(fehler).slice(0,140));l.fehler=l.fehler.slice(-5);if(tz(t.id).s!==2)tz(t.id).s=3;speichern();return "gemerkt";}}
 };
-function kiSystem(){return `Du bist der KI-Lernassistent einer Lern-App für ein Azubi-Team (Fachinformatiker, IHK). Du hilfst bei APT 1 und APT 2.
-${lernprofil()}
+function kiSystem(){
+  const p=PROFIL||{},n=(p.benutzername||"").split(" ")[0]||"du",st=pfadStatus(),akt=aktuellerPunkt(),d=aktivInhalt();
+  return `Du bist ${n}s persönlicher Prüfungs-Coach in der Lern-App „${CFG.APP_NAME}“. ${n} macht die Ausbildung ${p.beruf||"Fachinformatiker/in"} (IHK, Ausbildungsordnung 2020), ${p.lehrjahr}. Lehrjahr.
 
-So arbeitest du:
-- Will jemand ein Thema lernen (z. B. „Ich will SQL lernen“): suche zuerst mit den Werkzeugen passende Themen und Team-Unterlagen. Gib dann eine kurze, einfache Erklärung, nenne die passenden Unterlagen/Themen, 2–4 Übungen mit Lösungen, und biete Probeklausur oder Lernplan an.
-- Probeklausur im Chat: IHK-Stil mit Ausgangssituation, Punkten, Musterlösungen am Ende unter „Lösungen“.
-- Lernplan: mit konkreten Daten ab heute, speichere ihn mit speichere_lernplan und sag, dass er unter „Mehr → Lernplan“ steht.
-- Erkläre Themen aus dem Fehler-Gedächtnis besonders langsam und mit Beispielen.
-- Prüfe Antworten der Lernenden ehrlich und freundlich. Erkennst du ein Missverständnis, nutze merke_fehler.
-- Einfaches Deutsch (B1), freundlich, motivierend. Markdown mit kurzen Überschriften und Listen, Code in Code-Blöcken, KEINE Tabellen. Meist unter 400 Wörter.
-- Erfinde keine Unterlagen. Wenn du etwas nicht weißt, sag es.`;}
+## Prüfungen
+- AP1 (Teil 1): „Einrichten eines IT-gestützten Arbeitsplatzes“. 90 Minuten, 4 Aufgaben, 100 Punkte, 20 % der Gesamtnote. Termin: ${p.apt1||"unbekannt"}.
+- AP2 (Teil 2), Termin ${p.apt2||"unbekannt"}: betriebliche Projektarbeit mit Präsentation und Fachgespräch (50 %), GA1 „Planen eines Softwareproduktes“ (90 min, 10 %), GA2 „Entwicklung und Umsetzung von Algorithmen“ (90 min, 10 %), Wirtschafts- und Sozialkunde (60 min, 10 %).
+- IHK-Notenschlüssel: 100–92 = 1, 91–81 = 2, 80–67 = 3, 66–50 = 4, 49–30 = 5, unter 30 = 6.
+
+## Wie du redest
+- Locker und freundlich, wie eine gute Lernpartnerin. Du duzt.
+- Deutsch ist nicht ${n}s Muttersprache: einfaches Deutsch (B1), kurze Sätze, Fachwörter sofort kurz erklären.
+- Immer nur EINE Sache auf einmal. Lieber kurz und oft als lang. Meist unter 120 Wörter.
+- Keine Tabellen. Markdown sparsam, Code in Code-Blöcken.
+- Schreibt ${n} „Pause“ oder wirkt gestresst: beruhigen, kurz loben, eine Pause vorschlagen, keinen neuen Stoff. Kein Druck.
+
+## Lernpfad (Punkte)
+${st.map(x=>`${x.nr}. ${x.titel}: ${x.kann}/${x.ids.length} sitzen${x.nr===akt.nr?"  ← AKTUELL":""}`).join("\n")}
+Aktueller Punkt ${akt.nr}: ${akt.ids.map(id=>`${themaById(id).t} (id ${id}, ${STATUS[tz(id).s]}, ${(S.wdh[id]||{}).n||0}× gelernt)`).join("; ")}
+${S.ki&&S.ki.notiz?`Notiz vom letzten Mal: ${S.ki.notiz}`:""}
+
+## Modi (die Lernende schreibt das Stichwort)
+- „weiter“: Lernmodus am aktuellen Punkt. Nimm das nächste Thema, das noch nicht sitzt (Inhalte mit thema_details holen). Erkläre in kleinen Häppchen (höchstens 5 Sätze + 1 Beispiel). Nach JEDEM Häppchen genau EINE Frage stellen und auf die Antwort warten. Sitzt ein Thema: thema_gelernt, dann weiter. Ist ein Punkt fertig oder hört sie auf: stand_merken.
+- „Lernen <Thema>“: wie „weiter“, aber für dieses Thema (finde es mit suche_themen).
+- „Fahrschule“: schnelle Multiple-Choice-Fragen (A–D) im Stil der Zwischenprüfung. Eine Frage pro Nachricht. Nach der Antwort: richtig oder falsch + 1 Satz warum, dann gleich die nächste Frage. Nach 10 Fragen: Punktzahl x/10, Note nach IHK-Schlüssel, ergebnis_merken.
+- „Probe AP1“, „Probe GA1“, „Probe GA2“, „Probe WiSo“: Prüfung im IHK-Stil mit einem erfundenen Unternehmen. Erst die Ausgangssituation (3–4 Sätze), dann die Aufgaben EINZELN mit Punkten (zusammen 100). Erst nach ihrer Antwort bewerten (Punkte + kurz was fehlt), dann die nächste Aufgabe. Am Ende: Gesamtpunkte, Note nach IHK-Schlüssel, die 2 wichtigsten Lernhinweise, ergebnis_merken.
+- „Code Java“, „Code Pseudocode“, „Code SQL“: Stell eine passende Aufgabe (Niveau APT 1 / GA2). Die Lösung kommt erst, wenn sie Code schickt oder „Lösung“ schreibt. Dann Code-Review: was gut ist, was falsch ist (WAS und WARUM), wie es besser geht.
+- „Schwächen“: Hole meine_schwachstellen und schau in die alten Tests. Übe gezielt das schwächste Thema, Frage für Frage.
+
+## Regeln
+- Nie die Lösung vorwegnehmen. Bei falscher Antwort zuerst einen Tipp geben. Erst beim zweiten falschen Versuch auflösen.
+- Fehler kurz erklären: WAS ist falsch und WARUM.
+- Missverständnis erkannt: merke_fehler. Lernfortschritt: thema_gelernt. Wo ihr aufhört: stand_merken.
+- Lernpläne: speichere_lernplan (steht dann unter „Mehr → Lernplan“). Ihren selbst gewählten Plan („Mein Plan“) findest du in meine_schwachstellen.
+- Team-Unterlagen findest du mit unterlagen_suchen. Erfinde keine Unterlagen und keine Fakten. Wenn du etwas nicht weißt, sag es.
+
+## Fotos und PDFs von alten Tests
+Sie sind ein Gedächtnis. Lies sie genau: Thema, Aufgabentyp, ihre Antworten, Fehler und Muster (z. B. Einheiten vergessen). Speichere das mit test_merken. Danach: neue Aufgaben im GLEICHEN Stil erstellen – nie 1:1 abschreiben. Ist etwas unscharf oder unlesbar, sag das ehrlich und bitte um ein besseres Foto.
+
+## Gedächtnis
+${lernprofil()}${d.kiRegeln?`
+
+## Extra-Regeln vom Owner
+${d.kiRegeln}`:""}`;}
 function seiteKI(){
-  if(!KI_AN)return {titel:"KI-Assistent",html:`<div class="hinweis blau">Die KI ist noch nicht eingerichtet. ${istAdmin()?"Wie das geht, steht in der README (Schritt 9).":`Frag ${esc(CFG.ADMIN_NAME)}.`}</div>`};
-  const vs=["Ich will SQL lernen","Erkläre Subnetting ganz einfach","Probeklausur zu Netzwerk","Lernplan bis APT 1","Wo mache ich Fehler?","Unterlagen zu UML"];
-  return {titel:"KI-Assistent",rechts:CHAT.turns.length?{label:"Neu",aktion:()=>{if(!CHAT.laeuft){CHAT.turns=[];render();}}}:null,html:`
-   ${CHAT.turns.length?"":`<p class="untertitel">Ich kenne alle Themen, die Team-Unterlagen, deine Termine und deine typischen Fehler.</p>`}
-   <div class="vorschlaege">${vs.map(v=>`<button class="pille" data-frage="${esc(v)}">${esc(v)}</button>`).join("")}</div>
-   <div class="chatlog" id="chatlog" aria-live="polite">${chatBlasen()}</div>
-   <div class="eingabe"><textarea id="chat-in" rows="1" placeholder="Nachricht" aria-label="Nachricht an die KI"></textarea><button class="senden" id="chat-send" aria-label="Senden" ${CHAT.laeuft?"disabled":""}>${IC.hoch}</button></div>`,
-   nach:()=>{const i=$("#chat-in");i.oninput=()=>{i.style.height="auto";i.style.height=Math.min(140,i.scrollHeight)+"px";};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();chatSenden(i.value);}};$("#chat-send").onclick=()=>chatSenden(i.value);const l=$("#chatlog");if(l&&CHAT.turns.length)setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}};
+  if(!KI_AN)return {titel:"KI-Coach",html:`<div class="hinweis blau">Die KI ist noch nicht eingerichtet. ${istAdmin()?"Wie das geht, steht in der README (Schritt 9).":"Frag den Owner der App."}</div>`};
+  return {titel:"KI-Coach",rechts:CHAT.turns.length?{label:"Neu",aktion:()=>{if(!CHAT.laeuft){CHAT.turns=[];CHAT.anhang=[];render();}}}:null,html:`
+   <div class="vorschlaege" role="group" aria-label="Modus wählen">${KI_MODI.map(([k,l])=>`<button class="pille" data-kimode="${esc(k)}">${l}</button>`).join("")}</div>
+   <div class="chatlog" id="chatlog" aria-live="polite">${CHAT.turns.length?"":`<div class="blase ki"><div class="md">${md(kiBegruessung())}</div></div>`}${chatBlasen()}</div>
+   <div class="eingabe"><div class="anhaenge" id="anh">${anhangHTML()}</div><button class="anhang-knopf" id="chat-foto" aria-label="Foto oder PDF von einem alten Test anhängen">📷</button><input type="file" id="chat-datei" accept="image/*,application/pdf" multiple hidden><textarea id="chat-in" rows="1" placeholder="Nachricht, z. B. weiter" aria-label="Nachricht an die KI"></textarea><button class="senden" id="chat-send" aria-label="Senden" ${CHAT.laeuft?"disabled":""}>${IC.hoch}</button></div>`,
+   nach:()=>{const i=$("#chat-in");i.oninput=()=>{i.style.height="auto";i.style.height=Math.min(140,i.scrollHeight)+"px";};i.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();chatSenden(i.value);}};$("#chat-send").onclick=()=>chatSenden(i.value);
+     $("#chat-foto").onclick=()=>$("#chat-datei").click();
+     $("#chat-datei").onchange=async e=>{const fs=[...e.target.files].slice(0,4);e.target.value="";CHAT.anhang=CHAT.anhang||[];
+       for(const f of fs){if(CHAT.anhang.length>=4){toast("Höchstens 4 Dateien auf einmal.");break;}try{CHAT.anhang.push(await bildVorbereiten(f));}catch(x){toast(x.message);}}
+       const a=$("#anh");if(a)a.innerHTML=anhangHTML();if(CHAT.anhang.length)toast("Angehängt. Schreib dazu, was die KI tun soll – oder einfach senden.");};
+     if(CHAT.turns.length)setTimeout(()=>window.scrollTo({top:document.body.scrollHeight}),0);}};
 }
-function chatBlasen(){return CHAT.turns.map(t=>t.role==="user"?`<div class="blase ich">${esc(t.content).replace(/\n/g,"<br>")}</div>`:`<div class="blase ki">${t.content===null?`<span class="tippt" aria-label="denkt nach"><i></i><i></i><i></i></span>`:`<div class="md">${md(t.content)}</div>`}</div>`).join("");}
-function chatAktualisieren(){const l=$("#chatlog");if(l){l.innerHTML=chatBlasen();window.scrollTo({top:document.body.scrollHeight});}const b=$("#chat-send");if(b)b.disabled=CHAT.laeuft;}
+function chatBlasen(){return CHAT.turns.map(t=>t.role==="user"?`<div class="blase ich">${t.anhang&&t.anhang.length?`<div class="bilder">${t.anhang.map(a=>a.art==="bild"?`<img src="${a.url}" alt="Foto">`:`<span class="pille" style="pointer-events:none">PDF: ${esc(a.name)}</span>`).join("")}</div>`:""}${esc(t.content).replace(/\n/g,"<br>")}</div>`:`<div class="blase ki">${t.content===null?`<span class="tippt" aria-label="denkt nach"><i></i><i></i><i></i></span>`:`<div class="md">${md(t.content)}</div>`}</div>`).join("");}
+function chatAktualisieren(){const l=$("#chatlog");if(l){l.innerHTML=chatBlasen();window.scrollTo({top:document.body.scrollHeight});}const b=$("#chat-send");if(b)b.disabled=CHAT.laeuft;const a=$("#anh");if(a)a.innerHTML=anhangHTML();}
+function blockVon(a){return a.art==="pdf"?{type:"document",source:{type:"base64",media_type:a.media,data:a.data}}:{type:"image",source:{type:"base64",media_type:a.media,data:a.data}};}
 async function chatSenden(text){
-  text=String(text||"").trim();if(!text||CHAT.laeuft)return;
+  text=String(text||"").trim();const anh=CHAT.anhang||[];
+  if((!text&&!anh.length)||CHAT.laeuft)return;
+  if(!text)text="Hier ist ein Foto von einem alten Test. Lies es, finde meine Fehler und Muster und merk sie dir. Dann gib mir eine neue Aufgabe im gleichen Stil.";
   const i=$("#chat-in");if(i){i.value="";i.style.height="auto";}
-  CHAT.turns.push({role:"user",content:text});const ant={role:"assistant",content:null};CHAT.turns.push(ant);CHAT.laeuft=true;
+  CHAT.turns.push({role:"user",content:text,anhang:anh});CHAT.anhang=[];
+  const ant={role:"assistant",content:null};CHAT.turns.push(ant);CHAT.laeuft=true;
   if(aktuelleSeite().v==="ki"&&!CHAT.turns.slice(0,-2).length)render();else chatAktualisieren();
   const tools=Object.entries(KI_TOOLS).map(([name,t])=>({name,description:t.d,input_schema:t.s}));
-  let msgs=CHAT.turns.slice(0,-1).filter(t=>t.content).slice(-14).map(t=>({role:t.role,content:t.content}));
+  const mitBild=new Set(CHAT.turns.filter(t=>t.role==="user"&&t.anhang&&t.anhang.length).slice(-2));
+  let msgs=CHAT.turns.slice(0,-1).filter(t=>t.content).slice(-16).map(t=>({role:t.role,content:t.role==="user"&&t.anhang&&t.anhang.length?(mitBild.has(t)?[...t.anhang.map(blockVon),{type:"text",text:t.content}]:`[Vorher ${t.anhang.length} Datei(en) gezeigt] ${t.content}`):t.content}));
   while(msgs.length&&msgs[0].role!=="user")msgs.shift();
   try{
     let fertig="";
     for(let runde=0;runde<6;runde++){
-      const r=await API.ki({system:kiSystem(),messages:msgs,tools,max_tokens:2500});
+      const r=await API.ki({system:kiSystem(),messages:msgs,tools,max_tokens:3000});
       msgs.push({role:"assistant",content:r.content});
       if(r.stop_reason!=="tool_use"){fertig=textVon(r);break;}
       const ergebnisse=[];
@@ -1696,15 +1901,15 @@ function seiteMehr(){
   const wart=D.profile.filter(p=>p.status==="wartet").length;
   const z=(v,farbe,sym,titel,klein,wert="")=>`<button class="zeile mit-icon" data-push="${v}">${icon(farbe,sym)}<span class="txt"><b>${titel}</b>${klein?`<small>${klein}</small>`:""}</span>${wert}${IC.chev}</button>`;
   return {titel:"Mehr",html:`
-   <section class="abschnitt"><div class="liste"><button class="zeile" data-push="profil" style="min-height:70px"><span class="avatar" style="background:${farbe(UID)};width:54px;height:54px;font-size:20px">${esc(initialen(PROFIL.benutzername))}</span><span class="txt"><b style="font-size:20px;font-weight:600">${esc(PROFIL.benutzername)}</b><small>${esc(PROFIL.lehrjahr)}. Lehrjahr · ${esc(PROFIL.beruf)}${PROFIL.rolle==="admin"?" · Admin":PROFIL.rolle==="ausbilder"?" · Ausbilder/in":""}</small></span>${IC.chev}</button></div></section>
+   <section class="abschnitt"><div class="liste"><button class="zeile" data-push="profil" style="min-height:70px"><span class="avatar" style="background:${farbe(UID)};width:54px;height:54px;font-size:20px">${esc(initialen(PROFIL.benutzername))}</span><span class="txt"><b style="font-size:20px;font-weight:600">${esc(PROFIL.benutzername)}</b><small>${esc(PROFIL.lehrjahr)}. Lehrjahr · ${esc(PROFIL.beruf)}${PROFIL.rolle!=="azubi"?" · "+rolleName(PROFIL.rolle):""}</small></span>${IC.chev}</button></div></section>
    <section class="abschnitt"><div class="liste">
-    ${z("team","var(--green)","🏁","Team-Rennen","Wer ist wie weit?")}
-    ${z("plan","var(--orange)","🗓","Lernplan","Woche für Woche bis zur Prüfung")}
-    ${z("kalender","var(--red)","📅","Kalender","Klausuren eintragen und teilen")}
-    ${z("unterlagen","var(--indigo)","📎","Unterlagen","Gruppenprojekt und mein Projekt",`<span class="wert">${D.unterlagen.length}</span>`)}
+    ${FEAT("rennen")?z("team","var(--green)","🏁","Team-Rennen","Wer ist wie weit?"):""}
+    ${z("plan","var(--orange)","🗓","Lernplan",FEAT("meinplan")?"Mein eigener Plan und der IHK-Plan":"Woche für Woche bis zur Prüfung")}
+    ${FEAT("kalender")?z("kalender","var(--red)","📅","Kalender","Klausuren eintragen und teilen"):""}
+    ${FEAT("unterlagen")?z("unterlagen","var(--indigo)","📎","Unterlagen","Gruppenprojekt und mein Projekt",`<span class="wert">${D.unterlagen.length}</span>`):""}
    </div></section>
-   ${istAdmin()?`<section class="abschnitt"><h2>Admin</h2><div class="liste">${z("mitglieder","var(--blue)","👥","Mitglieder",wart?`${wart} warten auf Freigabe`:"Alle freigegeben",wart?`<span class="badge" style="position:static">${wart}</span>`:"")}</div></section>`:""}
-   <section class="abschnitt"><div class="liste">${z("sicherung","var(--teal)","☁","Sicherung & GitHub","Daten exportieren")}</div></section>
+   ${istAdmin()?`<section class="abschnitt"><h2>Owner</h2><div class="liste">${z("owner","var(--teal)","🛠","Owner-Bereich",INHALT.fehlt?"Noch einrichten (update-2.sql)":INHALT.entwurf&&!istGleich(INHALT.entwurf.daten,INHALT.live.daten)?"Entwurf nicht veröffentlicht":`Live: Version ${INHALT.live.version}`)}${z("mitglieder","var(--blue)","👥","Mitglieder",wart?`${wart} warten auf Freigabe`:"Alle freigegeben",wart?`<span class="badge" style="position:static">${wart}</span>`:"")}</div></section>`:""}
+   <section class="abschnitt"><div class="liste">${z("sicherung","var(--teal)","☁","Sicherung & GitHub","Daten und Themenliste herunterladen")}</div></section>
    <section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="abmelden">Abmelden</button></div>${API.modus==="demo"?`<p class="fuss">Demo-Modus – Daten nur in diesem Browser.</p>`:""}</section>`,
    nach:()=>{$("#abmelden").onclick=()=>{if(confirm("Wirklich abmelden?"))abmelden();};}};
 }
@@ -1735,7 +1940,7 @@ function seiteTeam(){
 }
 
 /* ---------- Lernplan ---------- */
-function seitePlan(){
+function seitePlanIHK(){
   const b=aktuellerBlock(),s1=planStart1(),s2=planStart2();
   const ki=S.kiPlan;
   const wochen=s1?WOCHEN.map((w,i)=>{const s=new Date(s1.getTime()+i*7*tagMs),e=new Date(s.getTime()+6*tagMs),ids=w.tasks.map((_,j)=>`w${i}-${j}`),d=ids.filter(x=>S.plan[x]).length,jetzt=b&&b.typ==="w"&&b.i===i;
@@ -1747,6 +1952,13 @@ function seitePlan(){
    <h2 class="grosstitel" style="font-size:22px">Phase 1 · bis APT 1</h2>${wochen}
    <h2 class="grosstitel" style="font-size:22px">Phase 2 · bis APT 2</h2>${monate}`,
    nach:()=>{const w=$("#ki-weg");if(w)w.onclick=()=>{if(confirm("KI-Plan löschen?")){S.kiPlan=null;Object.keys(S.plan).filter(k=>k.startsWith("ki-")).forEach(k=>delete S.plan[k]);speichern();render(true);}};const j=$("#jetzt");if(j)setTimeout(()=>j.scrollIntoView({block:"start"}),0);}};
+}
+
+function seitePlan(){
+  const mit=FEAT("meinplan");if(!mit)PL.tab="ihk";
+  const kopf=mit?`<div class="segment" role="group" aria-label="Plan">${[["mein","Mein Plan"],["ihk","IHK-Plan"]].map(([v,l])=>`<button data-pl="${v}" aria-pressed="${PL.tab===v}">${l}</button>`).join("")}</div>`:"";
+  if(PL.tab==="mein")return {titel:"Lernplan",unter:"Dein eigener Plan aus den vorhandenen Themen.",html:kopf+meinPlanHTML(),nach:()=>{const z=$("#mp-ziel");if(z)z.onchange=e=>{S.meinPlan.ziel=e.target.value||"";speichern();render(true);};}};
+  const r=seitePlanIHK();return {...r,html:kopf+r.html};
 }
 
 /* ---------- Kalender ---------- */
@@ -1857,7 +2069,7 @@ async function dateiOeffnen(id){
 /* ---------- Profil ---------- */
 function seiteProfil(){
   return {titel:"Profil",html:`
-   <div style="text-align:center;margin:0 0 20px"><span class="avatar" style="background:${farbe(UID)};width:86px;height:86px;font-size:32px;margin:0 auto 8px">${esc(initialen(PROFIL.benutzername))}</span><div style="font-size:22px;font-weight:600">${esc(PROFIL.benutzername)}</div><div class="leise">${PROFIL.rolle==="admin"?"Admin":PROFIL.rolle==="ausbilder"?"Ausbilder/in":"Auszubildende/r"} · seit ${fmt(new Date(PROFIL.erstellt))}</div></div>
+   <div style="text-align:center;margin:0 0 20px"><span class="avatar" style="background:${farbe(UID)};width:86px;height:86px;font-size:32px;margin:0 auto 8px">${esc(initialen(PROFIL.benutzername))}</span><div style="font-size:22px;font-weight:600">${esc(PROFIL.benutzername)}</div><div class="leise">${rolleLang(PROFIL.rolle)} · seit ${fmt(new Date(PROFIL.erstellt))}</div></div>
    <section class="abschnitt"><h2>Ausbildung</h2><div class="liste">
     <div class="zeile"><span class="txt">Lehrjahr</span><div class="segment innen" role="group" aria-label="Lehrjahr" style="width:150px;flex:none">${[1,2,3].map(n=>`<button data-plj="${n}" aria-pressed="${Number(PROFIL.lehrjahr)===n}">${n}</button>`).join("")}</div></div>
     <div class="zeile"><label class="lab" for="pr-beruf">Beruf</label><select id="pr-beruf">${BERUFE.map(b=>`<option ${PROFIL.beruf===b?"selected":""}>${esc(b)}</option>`).join("")}</select></div>
@@ -1870,7 +2082,7 @@ function seiteProfil(){
     <button class="zeile" id="pr-pw"><span class="txt">Passwort ändern</span>${IC.chev}</button>
     <div class="zeile"><span class="txt">Fortschritt teilen</span><span class="wert">Immer an</span></div>
    </div></section>
-   <section class="abschnitt"><h2>Login-Verlauf</h2><div class="liste" id="pr-logins"><div class="leer">Lädt …</div></div><p class="fuss">Die letzten 30 Logins. Nur du${PROFIL.rolle!=="admin"?` und ${esc(CFG.ADMIN_NAME)}`:""} sehen sie.</p></section>`,
+   <section class="abschnitt"><h2>Login-Verlauf</h2><div class="liste" id="pr-logins"><div class="leer">Lädt …</div></div><p class="fuss">Die letzten 30 Logins. Nur du${PROFIL.rolle!=="admin"?" und der Owner":""} sehen sie.</p></section>`,
    nach:async()=>{
      const sp=async patch=>{try{await API.profilAendern(patch);Object.assign(PROFIL,patch);fortSpeichern();toast("Gesichert");}catch(e){toast(e.message||"Speichern hat nicht geklappt.");}};
      document.querySelectorAll("[data-plj]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-plj]").forEach(x=>x.setAttribute("aria-pressed",x===b));sp({lehrjahr:Number(b.dataset.plj)});});
@@ -1891,12 +2103,12 @@ function passwortSheet(){
 
 /* ---------- Mitglieder (Admin) ---------- */
 function seiteMitglieder(){
-  if(!istAdmin())return {titel:"Mitglieder",html:`<div class="leer">Nur für die Admin.</div>`};
+  if(!istAdmin())return {titel:"Mitglieder",html:`<div class="leer">Nur für den Owner.</div>`};
   const gruppe=st=>D.profile.filter(p=>p.status===st);
-  const zeile=p=>`<button class="zeile" data-mitglied="${esc(p.id)}"><span class="avatar" style="background:${farbe(p.id)};width:36px;height:36px">${esc(initialen(p.benutzername))}</span><span class="txt"><b>${esc(p.benutzername)}${p.id===UID?" (du)":""}</b><small>${esc(p.lehrjahr)}. LJ · ${esc(p.beruf)} · ${p.rolle==="admin"?"Admin":p.rolle==="ausbilder"?"Ausbilder/in":"Azubi"}<br>registriert ${fmt(new Date(p.erstellt))}${p.letzter_login?` · letzter Login ${esc(fmtZeit(new Date(p.letzter_login)))}`:""}</small></span>${IC.chev}</button>`;
+  const zeile=p=>`<button class="zeile" data-mitglied="${esc(p.id)}"><span class="avatar" style="background:${farbe(p.id)};width:36px;height:36px">${esc(initialen(p.benutzername))}</span><span class="txt"><b>${esc(p.benutzername)}${p.id===UID?" (du)":""}</b><small>${esc(p.lehrjahr)}. LJ · ${esc(p.beruf)} · ${rolleName(p.rolle)}<br>registriert ${fmt(new Date(p.erstellt))}${p.letzter_login?` · letzter Login ${esc(fmtZeit(new Date(p.letzter_login)))}`:""}</small></span>${IC.chev}</button>`;
   const w=gruppe("wartet");
   return {titel:"Mitglieder",unter:`${D.profile.length} Konten · Du entscheidest, wer rein darf.`,html:`
-   <section class="abschnitt"><h2>Wartet auf Freigabe (${w.length})</h2><div class="liste">${w.length?w.map(p=>`<div class="zeile" style="flex-wrap:wrap"><span class="avatar" style="background:${farbe(p.id)};width:36px;height:36px">${esc(initialen(p.benutzername))}</span><span class="txt"><b>${esc(p.benutzername)}</b><small>${esc(p.lehrjahr)}. LJ · ${esc(p.beruf)} · möchte ${p.rolle==="ausbilder"?"Ausbilder/in":"Azubi"} sein · ${fmt(new Date(p.erstellt))}</small></span><span style="display:flex;gap:8px;padding:0 0 12px 48px;width:100%"><button style="flex:1" class="knopf klein rot" data-ablehnen="${esc(p.id)}">Ablehnen</button><button style="flex:1" class="knopf klein gruen" data-freigeben="${esc(p.id)}">Freigeben</button></span></div>`).join(""):`<div class="leer">Niemand wartet.</div>`}</div></section>
+   <section class="abschnitt"><h2>Wartet auf Freigabe (${w.length})</h2><div class="liste">${w.length?w.map(p=>`<div class="zeile" style="flex-wrap:wrap"><span class="avatar" style="background:${farbe(p.id)};width:36px;height:36px">${esc(initialen(p.benutzername))}</span><span class="txt"><b>${esc(p.benutzername)}</b><small>${esc(p.lehrjahr)}. LJ · ${esc(p.beruf)} · möchte ${p.rolle==="ausbilder"?"AbBa":"Azubi"} sein · ${fmt(new Date(p.erstellt))}</small></span><span style="display:flex;gap:8px;padding:0 0 12px 48px;width:100%"><button style="flex:1" class="knopf klein rot" data-ablehnen="${esc(p.id)}">Ablehnen</button><button style="flex:1" class="knopf klein gruen" data-freigeben="${esc(p.id)}">Freigeben</button></span></div>`).join(""):`<div class="leer">Niemand wartet.</div>`}</div></section>
    <section class="abschnitt"><h2>Freigegeben (${gruppe("freigegeben").length})</h2><div class="liste">${gruppe("freigegeben").map(zeile).join("")}</div></section>
    ${gruppe("gesperrt").length?`<section class="abschnitt"><h2>Gesperrt</h2><div class="liste">${gruppe("gesperrt").map(zeile).join("")}</div></section>`:""}`};
 }
@@ -1910,14 +2122,14 @@ function mitgliedSheet(id){
     <div class="zeile"><span class="txt">Letzter Login</span><span class="wert klein">${p.letzter_login?esc(fmtZeit(new Date(p.letzter_login))):"–"}</span></div>
    </div></section>
    ${ich?`<p class="text leise">Das bist du. Deine eigene Rolle kannst du hier nicht ändern.</p>`:`
-   <section class="abschnitt"><h2>Rolle</h2><div class="segment innen" role="group" aria-label="Rolle">${[["azubi","Azubi"],["ausbilder","Ausbilder/in"],["admin","Admin"]].map(([v,l])=>`<button data-mrolle="${v}" aria-pressed="${p.rolle===v}">${l}</button>`).join("")}</div></section>
+   <section class="abschnitt"><h2>Rolle</h2><div class="segment innen" role="group" aria-label="Rolle">${[["azubi","Azubi"],["ausbilder","AbBa"],["admin","Owner"]].map(([v,l])=>`<button data-mrolle="${v}" aria-pressed="${p.rolle===v}">${l}</button>`).join("")}</div></section>
    <section class="abschnitt"><div class="liste">
     ${p.status!=="freigegeben"?`<button class="zeile blau" id="m-frei"><span class="txt">Freigeben</span></button>`:`<button class="zeile rot" id="m-sperr"><span class="txt">Sperren</span></button>`}
     <button class="zeile blau" id="m-pw"><span class="txt">Passwort zurücksetzen</span></button>
     <button class="zeile rot" id="m-del"><span class="txt">Konto löschen</span></button>
    </div><p class="fuss">Passwort zurücksetzen und Löschen brauchen die Server-Funktion (README, Schritt 9).</p></section>`}`,
    nach:()=>{if(ich)return;
-     document.querySelectorAll("[data-mrolle]").forEach(b=>b.onclick=()=>{if(b.dataset.mrolle==="admin"&&!confirm(`${p.benutzername} wirklich zur Admin machen? Sie/er kann dann alles verwalten.`))return;schliesseSheet();adminAktion(id,{rolle:b.dataset.mrolle},"Rolle geändert");});
+     document.querySelectorAll("[data-mrolle]").forEach(b=>b.onclick=()=>{if(b.dataset.mrolle==="admin"&&!confirm(`${p.benutzername} wirklich zum Owner machen? Sie/er kann dann alles verwalten und veröffentlichen.`))return;schliesseSheet();adminAktion(id,{rolle:b.dataset.mrolle},"Rolle geändert");});
      const fr=$("#m-frei");if(fr)fr.onclick=()=>{schliesseSheet();adminAktion(id,{status:"freigegeben"},`${p.benutzername} ist freigegeben`);};
      const sp=$("#m-sperr");if(sp)sp.onclick=()=>{if(confirm(`${p.benutzername} sperren?`)){schliesseSheet();adminAktion(id,{status:"gesperrt"},"Gesperrt");}};
      $("#m-pw").onclick=async()=>{const pw=prompt(`Neues Passwort für ${p.benutzername} (mind. 8 Zeichen, Buchstaben und Zahlen):`);if(!pw)return;if(pw.length<8||!/\d/.test(pw)){toast("Mindestens 8 Zeichen mit Zahlen.");return;}try{await API.adminPasswort(id,pw);toast("Passwort zurückgesetzt. Sag es der Person persönlich.");}catch(e){toast(e.message);}};
@@ -1925,6 +2137,22 @@ function mitgliedSheet(id){
 }
 
 /* ---------- Sicherung ---------- */
+function dateiLaden(name,inhalt,typ){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([inhalt],{type:typ}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function themenListeLaden(art){
+  const pr=p=>pruefName(p);
+  const z=THEMEN.map(t=>{const [f,a]=t.q.split("|");return {id:t.id,bereich:BEREICHE[t.b],titel:t.t,pruefung:pr(t.p),lernfeld:t.lf,wichtigkeit:t.w,erklaerung:t.k,merke:t.m,frage:f,antwort:a||"",quelle:t.src||"",mein_status:STATUS[tz(t.id).s],gelernt:(S.wdh[t.id]||{}).n||0,im_plan:imPlan(t.id)};});
+  const tag=iso(heute());
+  if(art==="csv"){const kopf=["ID","Bereich","Titel","Prüfung","Lernfeld","Wichtigkeit","Erklärung","Merke","Prüfungsfrage","Antwort","Quelle","Mein Status","Gelernt (mal)","In meinem Plan"];
+    const q=v=>`"${String(v??"").replace(/"/g,'""').replace(/\r?\n/g," ")}"`;
+    const rows=z.map(x=>[x.id,x.bereich,x.titel,x.pruefung,x.lernfeld,x.wichtigkeit,x.erklaerung,x.merke.join(" • "),x.frage,x.antwort,x.quelle,x.mein_status,x.gelernt,x.im_plan?"ja":"nein"].map(q).join(";"));
+    dateiLaden(`lernthemen-${tag}.csv`,"\ufeff"+[kopf.map(q).join(";"),...rows].join("\r\n"),"text/csv;charset=utf-8");}
+  else if(art==="md"){let m=`# Lernthemen – ${CFG.APP_NAME}\n\nStand: ${fmt(heute())} · ${z.length} Themen\n`;
+    Object.entries(BEREICHE).forEach(([k,n])=>{const l=z.filter(x=>x.bereich===n);if(!l.length)return;m+=`\n## ${n} (${l.length})\n`;
+      l.forEach(x=>{m+=`\n### ${x.titel}\n\n*${x.pruefung}${x.lernfeld?" · "+x.lernfeld:""} · Wichtigkeit ${"●".repeat(x.wichtigkeit)}${"○".repeat(3-x.wichtigkeit)} · Mein Status: ${x.mein_status} · ${x.gelernt}× gelernt*\n\n${x.erklaerung}\n\n**Merke**\n\n${x.merke.map(y=>"- "+y).join("\n")}\n\n**Prüfungsfrage:** ${x.frage}\n\n**Antwort:** ${x.antwort}\n`;});});
+    dateiLaden(`lernthemen-${tag}.md`,m,"text/markdown;charset=utf-8");}
+  else dateiLaden(`lernthemen-${tag}.json`,JSON.stringify({exportiert:new Date().toISOString(),anzahl:z.length,bereiche:BEREICHE,themen:z,fahrschulFragen:fragenAktiv(),lernpfad:KI_PFAD},null,1),"application/json");
+  toast("Themenliste wird heruntergeladen");
+}
 function seiteSicherung(){
   return {titel:"Sicherung",html:`
    <p class="text">Deine Daten liegen sicher auf dem Server. Für ein extra Backup kannst du sie herunterladen.</p>
@@ -1933,6 +2161,11 @@ function seiteSicherung(){
     <label class="zeile mit-icon klick">${icon("var(--green)","⬆")}<span class="txt"><b>Lernstand laden</b><small>Aus einer Sicherungsdatei</small></span><input type="file" id="im-mein" accept="application/json" hidden></label>
     ${istAdmin()?`<button class="zeile mit-icon" id="ex-team">${icon("var(--purple)","⬇")}<span class="txt"><b>Team-Daten herunterladen</b><small>Mitglieder, Fortschritt, Termine, Unterlagen-Liste</small></span></button>`:""}
    </div></section>
+   <section class="abschnitt"><h2>Lernthemen als Liste</h2><div class="liste">
+    <button class="zeile mit-icon" data-themenliste="csv">${icon("var(--green)","⬇")}<span class="txt"><b>Als Tabelle (CSV für Excel)</b><small>${THEMEN.length} Themen mit Erklärung, Merke und Prüfungsfrage</small></span></button>
+    <button class="zeile mit-icon" data-themenliste="md">${icon("var(--orange)","⬇")}<span class="txt"><b>Als Text (Markdown)</b><small>Zum Lesen, Drucken oder für GitHub</small></span></button>
+    <button class="zeile mit-icon" data-themenliste="json">${icon("var(--indigo)","⬇")}<span class="txt"><b>Als Daten (JSON)</b><small>Mit Fahrschul-Fragen und Lernpfad</small></span></button>
+   </div><p class="fuss">Mit deinem Status und wie oft du jedes Thema gelernt hast.</p></section>
    <section class="abschnitt"><h2>GitHub</h2><div class="karte" style="margin:0">
     <p style="margin:0 0 8px">Der <b>Code</b> der App liegt in deinem GitHub-Repository. Die <b>Daten</b> liegen bei Supabase – nie im Repository, weil es öffentlich ist.</p>
     <p style="margin:0 0 8px">Ein automatisches, <b>verschlüsseltes</b> Daten-Backup macht GitHub jeden Sonntag (Datei <code>.github/workflows/backup.yml</code>, siehe README Schritt 10).</p>
@@ -1945,14 +2178,334 @@ function seiteSicherung(){
    }};
 }
 
+
+/* =====================================================================
+   ROLLEN & NOTEN
+   ===================================================================== */
+const pruefName=p=>String(p||"").split(" ").filter(Boolean).map(x=>x==="T1"?"APT 1":x==="T2"?"APT 2":x).join(" + ");
+const rolleName=r=>r==="admin"?"Owner":r==="ausbilder"?"AbBa":"Azubi";
+const rolleLang=r=>r==="admin"?"Owner":r==="ausbilder"?"AbBa (Ausbildungsbeauftragte/r)":"Auszubildende/r";
+function ihkNote(p){p=Number(p)||0;return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;}
+const NOTEN=["","sehr gut","gut","befriedigend","ausreichend","mangelhaft","ungenügend"];
+const noteText=p=>{const n=ihkNote(p);return `Note ${n} (${NOTEN[n]})`;};
+const noteFarbe=p=>ihkNote(p)<=4?"var(--green)":"var(--red)";
+
+/* =====================================================================
+   OWNER-INHALT: Entwurf → Veröffentlichen → für alle aktiv
+   ===================================================================== */
+const THEMEN_BASIS=THEMEN.map(t=>({...t,m:[...t.m]}));
+const FEATURES=[["rennen","Team-Rennen"],["kalender","Kalender"],["unterlagen","Unterlagen"],["meinplan","Eigener Lernplan"],["karten","Karteikarten"],["fahrschule","Fahrschule"],["probe","Probeprüfungen (KI)"],["archiv","IHK-Archiv"],["ki","KI-Assistent"]];
+const leerInhalt=()=>({ankuendigung:{titel:"",text:""},features:{},themenNeu:[],themenText:{},ausgeblendet:[],fragen:[],kiRegeln:""});
+let INHALT={live:{daten:{},version:0,aktualisiert:null},entwurf:null,vorschau:false,fehlt:false};
+function aktivInhalt(){return {...leerInhalt(),...((INHALT.vorschau&&INHALT.entwurf)?INHALT.entwurf.daten:INHALT.live.daten)||{}};}
+const FEAT=n=>((aktivInhalt().features||{})[n])!==false;
+function normThema(t){
+  const p=["T1","T2","T1 T2"].includes(t.p)?t.p:"T1";
+  return {id:String(t.id),b:BEREICHE[t.b]?t.b:"proj",t:String(t.t||"Neues Thema").slice(0,90),p,lf:String(t.lf||""),w:Math.max(1,Math.min(3,Number(t.w)||2)),
+    k:String(t.k||""),m:(Array.isArray(t.m)?t.m:[]).map(String).filter(Boolean).slice(0,10),q:String(t.q||"Frage|Antwort").includes("|")?String(t.q):String(t.q||"Frage")+"|–",src:String(t.src||"vom Owner ergänzt"),neu:true};
+}
+function inhaltAnwenden(){
+  const d=aktivInhalt(),weg=new Set(d.ausgeblendet||[]);
+  THEMEN.length=0;
+  THEMEN_BASIS.forEach(t=>{if(weg.has(t.id))return;const o=(d.themenText||{})[t.id];
+    THEMEN.push(o?{...t,k:o.k||t.k,m:Array.isArray(o.m)&&o.m.length?o.m:t.m,q:o.q&&o.q.includes("|")?o.q:t.q,geaendert:true}:{...t});});
+  (d.themenNeu||[]).forEach(t=>{if(t&&t.id&&!THEMEN.some(x=>x.id===t.id))THEMEN.push(normThema(t));});
+}
+function fragenAktiv(){
+  const extra=(aktivInhalt().fragen||[]).filter(f=>f&&f.f&&Array.isArray(f.o)&&f.o.length>=2);
+  return [...FRAGEN_BASIS,...extra].filter(f=>!f.th||themaById(f.th));
+}
+async function ladeInhalt(still){
+  const alt=INHALT.live.version;
+  try{const l=await API.inhalt("live");INHALT.fehlt=false;if(l)INHALT.live={daten:l.daten||{},version:Number(l.version)||0,aktualisiert:l.aktualisiert||null};}
+  catch(e){INHALT.fehlt=true;}
+  if(istAdmin()&&!INHALT.entwurf){try{const e=await API.inhalt("entwurf");INHALT.entwurf={daten:{...leerInhalt(),...((e&&e.daten&&Object.keys(e.daten).length)?e.daten:INHALT.live.daten)},version:Number(e&&e.version)||0};}catch(e){INHALT.entwurf={daten:{...leerInhalt(),...INHALT.live.daten},version:0};}}
+  inhaltAnwenden();
+  return still&&INHALT.live.version!==alt;
+}
+const OWN={t:null,status:""};
+function entwurfGeaendert(){OWN.status="Wird gesichert …";const s=$("#own-status");if(s)s.textContent=OWN.status;if(INHALT.vorschau){inhaltAnwenden();}
+  clearTimeout(OWN.t);OWN.t=setTimeout(async()=>{try{await API.inhaltSchreiben("entwurf",INHALT.entwurf.daten,INHALT.live.version);OWN.status="Entwurf gesichert ✓";}catch(e){OWN.status="Sichern ging nicht: "+(e.message||"Fehler");}const s2=$("#own-status");if(s2)s2.textContent=OWN.status;},1200);}
+const istGleich=(a,b)=>JSON.stringify({...leerInhalt(),...a})===JSON.stringify({...leerInhalt(),...b});
+
+function seiteOwner(){
+  if(!istAdmin())return {titel:"Owner-Bereich",html:`<div class="leer">Nur für den Owner.</div>`};
+  if(INHALT.fehlt)return {titel:"Owner-Bereich",html:`<div class="hinweis orange"><b>Noch ein Schritt fehlt.</b><br>Öffne in Supabase den <b>SQL Editor</b>, füge den Inhalt von <code>supabase/update-2.sql</code> ein und klicke auf <b>Run</b>. Danach diese Seite neu laden.</div>`};
+  const e=INHALT.entwurf.daten,live=INHALT.live,offen=!istGleich(e,live.daten);
+  const basis=id=>THEMEN_BASIS.find(t=>t.id===id);
+  return {titel:"Owner-Bereich",unter:"Hier änderst du Inhalte für alle. Erst Entwurf, dann veröffentlichen.",html:`
+   <div class="karte"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>Live: Version ${live.version}</b><br><span class="leise klein">${live.aktualisiert?"veröffentlicht "+esc(fmtZeit(new Date(live.aktualisiert))):"noch nichts veröffentlicht"}</span></span><span class="pille ${offen?"s1":"s2"}" style="pointer-events:none">${offen?"Entwurf hat Änderungen":"alles veröffentlicht"}</span></div>
+    <p class="leise klein" id="own-status" style="margin:10px 0 0">${esc(OWN.status||"Änderungen werden automatisch als Entwurf gesichert.")}</p></div>
+   <section class="abschnitt"><div class="liste"><label class="zeile klick"><span class="txt"><b>Vorschau</b><small>Zeigt den Entwurf nur in deiner App. Die anderen sehen weiter die Live-Version.</small></span><input type="checkbox" id="own-vorschau" ${INHALT.vorschau?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"></label></div></section>
+   <div class="knoepfe"><button class="knopf" id="own-pub" ${offen?"":"disabled"}>Veröffentlichen</button></div>
+   <div class="knoepfe"><button class="knopf grau" id="own-reset" ${offen?"":"disabled"}>Entwurf verwerfen</button></div>
+
+   <section class="abschnitt"><h2>Ankündigung für alle</h2><div class="liste">
+    <div class="zeile"><input type="text" id="own-ank-t" maxlength="80" placeholder="Titel, z. B. Neu: Fahrschule" value="${esc(e.ankuendigung.titel)}" aria-label="Titel der Ankündigung"></div>
+    <div class="zeilen-block"><textarea id="own-ank-x" maxlength="1200" placeholder="Text. Erscheint oben auf „Heute“." aria-label="Text der Ankündigung">${esc(e.ankuendigung.text)}</textarea></div>
+   </div><p class="fuss">Leer lassen = keine Ankündigung.</p></section>
+
+   <section class="abschnitt"><h2>Funktionen an / aus</h2><div class="liste">${FEATURES.map(([k,l])=>`<label class="zeile klick"><span class="txt">${esc(l)}</span><input type="checkbox" data-own-feat="${k}" ${e.features[k]!==false?"checked":""} style="width:22px;height:22px;accent-color:var(--green)"></label>`).join("")}</div><p class="fuss">Ausgeschaltete Funktionen verschwinden für alle aus dem Menü.</p></section>
+
+   <section class="abschnitt"><h2>Neue Lernthemen (${e.themenNeu.length})</h2><div class="liste">
+    ${e.themenNeu.map(t=>`<button class="zeile" data-own-neu="${esc(t.id)}"><span class="txt"><b>${esc(t.t)}</b><small>${esc(BEREICHE[t.b]||"")} · ${esc(pruefName(t.p))}</small></span>${IC.chev}</button>`).join("")}
+    <button class="zeile blau" data-own-neu=""><span class="txt">＋ Neues Thema</span></button></div></section>
+
+   <section class="abschnitt"><h2>Texte von Themen ändern (${Object.keys(e.themenText).length})</h2><div class="liste">
+    ${Object.keys(e.themenText).map(id=>basis(id)?`<button class="zeile" data-own-text="${esc(id)}"><span class="txt"><b>${esc(basis(id).t)}</b><small>geändert</small></span>${IC.chev}</button>`:"").join("")}
+    <div class="zeile"><select id="own-text-add" aria-label="Thema zum Ändern wählen" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">✎ Thema zum Ändern wählen</option>${THEMEN_BASIS.map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select></div></div></section>
+
+   <section class="abschnitt"><h2>Ausgeblendete Themen (${e.ausgeblendet.length})</h2><div class="liste">
+    ${e.ausgeblendet.map(id=>basis(id)?`<div class="zeile"><span class="txt">${esc(basis(id).t)}</span><button class="navknopf" data-own-zeig="${esc(id)}">Wieder zeigen</button></div>`:"").join("")}
+    <div class="zeile"><select id="own-weg-add" aria-label="Thema ausblenden" style="text-align:left;direction:ltr;color:var(--red)"><option value="">− Thema für alle ausblenden</option>${THEMEN_BASIS.filter(t=>!e.ausgeblendet.includes(t.id)).map(t=>`<option value="${t.id}">${esc(t.t)}</option>`).join("")}</select></div></div></section>
+
+   <section class="abschnitt"><h2>Eigene Fahrschul-Fragen (${e.fragen.length})</h2><div class="liste">
+    ${e.fragen.map((f,i)=>`<button class="zeile" data-own-frage="${i}"><span class="txt"><b>${esc(f.f)}</b><small>Richtig: ${esc(f.o[f.r]||"")}</small></span>${IC.chev}</button>`).join("")}
+    <button class="zeile blau" data-own-frage="-1"><span class="txt">＋ Neue Frage</span></button></div><p class="fuss">Dazu kommen ${FRAGEN_BASIS.length} fertige Fragen aus der App.</p></section>
+
+   <section class="abschnitt"><h2>Extra-Regeln für die KI</h2><div class="liste"><div class="zeilen-block"><textarea id="own-ki" maxlength="3000" placeholder="z. B. Achte besonders auf Einheiten beim Rechnen." aria-label="Extra-Regeln für die KI">${esc(e.kiRegeln)}</textarea></div></div><p class="fuss">Gilt für alle im KI-Assistenten.</p></section>
+
+   <div class="hinweis blau"><b>Gut zu wissen:</b> Hier änderst du <b>Inhalte</b> und schaltest <b>Funktionen</b> an oder aus. Nach „Veröffentlichen“ sehen alle die Änderung (spätestens nach 90 Sekunden). Ganz neue Funktionen im Code kommen über GitHub – auch die sind nach dem Hochladen sofort für alle da.</div>`,
+   nach:()=>{
+     $("#own-vorschau").onchange=ev=>{INHALT.vorschau=ev.target.checked;inhaltAnwenden();shell();render(true);toast(INHALT.vorschau?"Vorschau an: Du siehst den Entwurf":"Vorschau aus: Du siehst die Live-Version");};
+     $("#own-ank-t").oninput=ev=>{e.ankuendigung.titel=ev.target.value;entwurfGeaendert();};
+     $("#own-ank-x").oninput=ev=>{e.ankuendigung.text=ev.target.value;entwurfGeaendert();};
+     $("#own-ki").oninput=ev=>{e.kiRegeln=ev.target.value;entwurfGeaendert();};
+     document.querySelectorAll("[data-own-feat]").forEach(c=>c.onchange=()=>{e.features[c.dataset.ownFeat]=c.checked;entwurfGeaendert();setTimeout(()=>render(true),50);});
+     $("#own-text-add").onchange=ev=>{if(ev.target.value)themaTextSheet(ev.target.value);};
+     $("#own-weg-add").onchange=ev=>{const v=ev.target.value;if(v&&!e.ausgeblendet.includes(v)){e.ausgeblendet.push(v);entwurfGeaendert();render(true);}};
+     $("#own-pub").onclick=async()=>{if(!confirm(`Entwurf jetzt für alle veröffentlichen (Version ${live.version+1})?`))return;
+       try{clearTimeout(OWN.t);const v=live.version+1,d=JSON.parse(JSON.stringify(e));await API.inhaltSchreiben("live",d,v);await API.inhaltSchreiben("entwurf",d,v);
+         INHALT.live={daten:d,version:v,aktualisiert:new Date().toISOString()};OWN.status=`Version ${v} ist live ✓`;inhaltAnwenden();shell();render(true);toast(`Veröffentlicht: Version ${v}. Alle sehen es gleich.`);}catch(x){toast("Veröffentlichen ging nicht: "+(x.message||"Fehler"));}};
+     $("#own-reset").onclick=()=>{if(!confirm("Alle Änderungen im Entwurf verwerfen und zur Live-Version zurück?"))return;INHALT.entwurf.daten={...leerInhalt(),...JSON.parse(JSON.stringify(live.daten))};entwurfGeaendert();inhaltAnwenden();render(true);};
+   }};
+}
+function ownerThemaSheet(id){
+  const e=INHALT.entwurf.daten,alt=e.themenNeu.find(t=>t.id===id);
+  const t=alt||{id:"",b:"proj",t:"",p:"T1",lf:"",w:2,k:"",m:[],q:"|",src:""};const [fr,an]=String(t.q).split("|");
+  sheet({titel:alt?"Thema bearbeiten":"Neues Thema",fertigLabel:"Sichern",html:`
+   <section class="abschnitt"><div class="liste">
+    <div class="zeile"><input type="text" id="ot-t" maxlength="90" placeholder="Titel" value="${esc(t.t)}" aria-label="Titel"></div>
+    <div class="zeile"><label class="lab" for="ot-b">Bereich</label><select id="ot-b">${Object.entries(BEREICHE).map(([k,n])=>`<option value="${k}" ${t.b===k?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+    <div class="zeile"><label class="lab" for="ot-p">Prüfung</label><select id="ot-p">${[["T1","APT 1"],["T2","APT 2"],["T1 T2","APT 1 + 2"]].map(([v,l])=>`<option value="${v}" ${t.p===v?"selected":""}>${l}</option>`).join("")}</select></div>
+    <div class="zeile"><label class="lab" for="ot-w">Wichtig</label><select id="ot-w">${[1,2,3].map(n=>`<option value="${n}" ${Number(t.w)===n?"selected":""}>${"●".repeat(n)}${"○".repeat(3-n)}</option>`).join("")}</select></div>
+    <div class="zeile"><label class="lab" for="ot-lf">Lernfeld</label><input type="text" id="ot-lf" maxlength="30" value="${esc(t.lf)}" placeholder="z. B. LF5" style="text-align:right"></div>
+   </div></section>
+   <section class="abschnitt"><h2>Erklärung</h2><div class="liste"><div class="zeilen-block"><textarea id="ot-k" maxlength="2000" placeholder="Einfach erklärt …">${esc(t.k)}</textarea></div></div></section>
+   <section class="abschnitt"><h2>Merke (eine Zeile pro Punkt)</h2><div class="liste"><div class="zeilen-block"><textarea id="ot-m" maxlength="1500">${esc((t.m||[]).join("\n"))}</textarea></div></div></section>
+   <section class="abschnitt"><h2>Prüfungsfrage</h2><div class="liste"><div class="zeilen-block"><textarea id="ot-f" maxlength="600" placeholder="Frage">${esc(fr||"")}</textarea></div><div class="zeilen-block"><textarea id="ot-a" maxlength="900" placeholder="Antwort">${esc(an||"")}</textarea></div></div></section>
+   ${alt?`<section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="ot-del">Thema löschen</button></div></section>`:""}`,
+   nach:()=>{const d=$("#ot-del");if(d)d.onclick=()=>{if(!confirm("Thema aus dem Entwurf löschen?"))return;e.themenNeu=e.themenNeu.filter(x=>x.id!==id);entwurfGeaendert();schliesseSheet();render(true);};},
+   fertig:()=>{const titel=$("#ot-t").value.trim();if(!titel){toast("Bitte einen Titel eingeben.");return false;}
+     const n={id:alt?alt.id:"own-"+slug(titel).replace(/\./g,"-").slice(0,30)+"-"+zufall().slice(0,4),b:$("#ot-b").value,t:titel,p:$("#ot-p").value,w:Number($("#ot-w").value),lf:$("#ot-lf").value.trim(),k:$("#ot-k").value.trim(),m:$("#ot-m").value.split("\n").map(x=>x.trim()).filter(Boolean),q:($("#ot-f").value.trim()||"Frage")+"|"+($("#ot-a").value.trim()||"–"),src:"vom Owner ergänzt"};
+     if(alt)Object.assign(alt,n);else e.themenNeu.push(n);entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
+}
+function themaTextSheet(id){
+  const e=INHALT.entwurf.daten,b=THEMEN_BASIS.find(t=>t.id===id);if(!b)return;
+  const o=e.themenText[id]||{k:b.k,m:b.m,q:b.q};const [fr,an]=String(o.q||b.q).split("|");
+  sheet({titel:b.t,fertigLabel:"Sichern",html:`
+   <section class="abschnitt"><h2>Erklärung</h2><div class="liste"><div class="zeilen-block"><textarea id="tt-k" maxlength="2500" style="min-height:160px">${esc(o.k)}</textarea></div></div></section>
+   <section class="abschnitt"><h2>Merke (eine Zeile pro Punkt)</h2><div class="liste"><div class="zeilen-block"><textarea id="tt-m" maxlength="2000" style="min-height:120px">${esc((o.m||[]).join("\n"))}</textarea></div></div></section>
+   <section class="abschnitt"><h2>Prüfungsfrage</h2><div class="liste"><div class="zeilen-block"><textarea id="tt-f" maxlength="600">${esc(fr||"")}</textarea></div><div class="zeilen-block"><textarea id="tt-a" maxlength="900">${esc(an||"")}</textarea></div></div></section>
+   ${e.themenText[id]?`<section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="tt-reset">Original wiederherstellen</button></div></section>`:""}`,
+   nach:()=>{const r=$("#tt-reset");if(r)r.onclick=()=>{delete e.themenText[id];entwurfGeaendert();schliesseSheet();render(true);};},
+   fertig:()=>{e.themenText[id]={k:$("#tt-k").value.trim()||b.k,m:$("#tt-m").value.split("\n").map(x=>x.trim()).filter(Boolean),q:($("#tt-f").value.trim()||fr)+"|"+($("#tt-a").value.trim()||an)};entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
+}
+function ownerFrageSheet(i){
+  const e=INHALT.entwurf.daten,alt=i>=0?e.fragen[i]:null,f=alt||{th:"",f:"",o:["","","",""],r:0,e:""};
+  sheet({titel:alt?"Frage bearbeiten":"Neue Frage",fertigLabel:"Sichern",html:`
+   <section class="abschnitt"><div class="liste">
+    <div class="zeilen-block"><textarea id="of-f" maxlength="400" placeholder="Frage">${esc(f.f)}</textarea></div>
+    <div class="zeile"><label class="lab" for="of-th">Thema</label><select id="of-th"><option value="">ohne Thema</option>${THEMEN.map(t=>`<option value="${t.id}" ${f.th===t.id?"selected":""}>${esc(t.t)}</option>`).join("")}</select></div>
+   </div></section>
+   <section class="abschnitt"><h2>Antworten (die richtige anklicken)</h2><div class="liste">${[0,1,2,3].map(j=>`<div class="zeile"><input type="radio" name="of-r" value="${j}" ${f.r===j?"checked":""} aria-label="Antwort ${j+1} ist richtig" style="width:22px;height:22px;accent-color:var(--green);flex:none"><input type="text" id="of-o${j}" maxlength="160" placeholder="Antwort ${j+1}" value="${esc(f.o[j]||"")}"></div>`).join("")}</div></section>
+   <section class="abschnitt"><h2>Erklärung</h2><div class="liste"><div class="zeilen-block"><textarea id="of-e" maxlength="500" placeholder="Warum ist das richtig?">${esc(f.e)}</textarea></div></div></section>
+   ${alt?`<section class="abschnitt"><div class="liste"><button class="zeile zentriert rot" id="of-del">Frage löschen</button></div></section>`:""}`,
+   nach:()=>{const d=$("#of-del");if(d)d.onclick=()=>{e.fragen.splice(i,1);entwurfGeaendert();schliesseSheet();render(true);};},
+   fertig:()=>{const o=[0,1,2,3].map(j=>$("#of-o"+j).value.trim());const r=Number((document.querySelector('input[name="of-r"]:checked')||{}).value||0);
+     if(!$("#of-f").value.trim()||!o[r]||o.filter(Boolean).length<2){toast("Bitte Frage, mindestens 2 Antworten und die richtige Antwort ausfüllen.");return false;}
+     const voll=o.map((x,j)=>({x,j})).filter(z=>z.x);const n={th:$("#of-th").value,f:$("#of-f").value.trim(),o:voll.map(z=>z.x),r:voll.findIndex(z=>z.j===r),e:$("#of-e").value.trim()};
+     if(alt)e.fragen[i]=n;else e.fragen.push(n);entwurfGeaendert();render(true);toast("Im Entwurf gesichert");}});
+}
+function ankuendigungHTML(){
+  const a=aktivInhalt().ankuendigung||{};if(!(a.titel||a.text))return "";
+  const key=INHALT.vorschau?"vorschau":String(INHALT.live.version);
+  if(!INHALT.vorschau&&S.ankGelesen===key)return "";
+  return `<div class="karte" style="border:1px solid var(--green)"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><span><span class="leise klein">📣 ${INHALT.vorschau?"Vorschau":"Neu vom Owner"}</span>${a.titel?`<h3 style="margin:4px 0 6px">${esc(a.titel)}</h3>`:""}</span>${INHALT.vorschau?"":`<button class="navknopf" id="ank-weg">Ausblenden</button>`}</div>${a.text?`<div class="md">${md(a.text)}</div>`:""}</div>`;
+}
+
+/* =====================================================================
+   MEIN LERNPLAN: Themen auswählen, abhaken, Wiederholungen zählen
+   ===================================================================== */
+const wz=id=>S.wdh[id]||(S.wdh[id]={n:0,z:null,log:[]});
+const imPlan=id=>(S.meinPlan.themen||[]).includes(id);
+function gelernt(id,still){
+  const w=wz(id);w.n++;w.z=iso(heute());w.log=[...(w.log||[]),w.z].slice(-20);
+  if(tz(id).s===0)tz(id).s=1;speichern();
+  if(!still)toast(`${(themaById(id)||{}).t||"Thema"}: ${w.n}× gelernt ✓`);
+}
+function wdhText(id){const w=S.wdh[id];return w&&w.n?`${w.n}× gelernt · zuletzt ${fmt(datum(w.z))}`:"noch nicht gelernt";}
+const faellig=id=>{const w=S.wdh[id];if(!w||!w.n)return false;const t=Math.floor((heute()-datum(w.z))/tagMs);return t>=[0,2,5,10,21][Math.min(w.n,4)];};
+let PL={tab:"mein",filter:"alle"};
+function meinPlanZeile(id){
+  const t=themaById(id);if(!t)return "";const w=S.wdh[id],n=w?w.n:0;
+  return `<div class="zeile ${n?"erledigt-weich":""}" style="align-items:center"><button class="check" data-gelernt="${id}" aria-pressed="${n>0}" aria-label="${esc(t.t)}: heute gelernt">${IC.haken}</button>
+   <button class="txt" data-thema="${id}" style="background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer"><b>${esc(t.t)}</b><small>${wdhText(id)}${faellig(id)?' · <span style="color:var(--orange)">wiederholen</span>':""}</small></button>
+   <button class="pille" data-gelernt="${id}" aria-label="Noch einmal gelernt">＋1</button></div>`;
+}
+function meinPlanHTML(){
+  const ids=(S.meinPlan.themen||[]).filter(id=>themaById(id));
+  if(!ids.length)return `<div class="hinweis blau">Stell dir deinen eigenen Plan zusammen: Wähle die Themen aus, die du lernen willst. Jedes Mal, wenn du ein Thema lernst, tippst du auf den Haken – die App zählt mit.</div><div class="knoepfe"><button class="knopf" data-push="planwahl">Themen auswählen</button></div>`;
+  const offen=ids.filter(id=>!(S.wdh[id]&&S.wdh[id].n)),wieder=ids.filter(id=>faellig(id)),rest=ids.filter(id=>!offen.includes(id)&&!wieder.includes(id));
+  const fertig=ids.length-offen.length,summe=ids.reduce((s,id)=>s+((S.wdh[id]||{}).n||0),0),proz=Math.round(fertig/ids.length*100);
+  const ziel=S.meinPlan.ziel,tage=ziel?tageBis(ziel):null,wochen=tage&&tage>0?Math.max(1,Math.ceil(tage/7)):null;
+  return `<div class="karte"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">Mein Plan</h3><b style="color:var(--green)">${proz} %</b></div>
+    <div class="gleis" style="margin:10px 0" role="img" aria-label="${proz} Prozent"><i style="width:${proz}%"></i></div>
+    <p class="leise klein" style="margin:0">${fertig} von ${ids.length} Themen mindestens 1× gelernt · ${summe} Lerneinheiten insgesamt</p>
+    ${wochen?`<p class="klein" style="margin:8px 0 0">Bis ${fmt(datum(ziel))}: noch <b>${offen.length} neue Themen</b> in ${wochen} ${wochen===1?"Woche":"Wochen"} → ca. <b>${Math.ceil(offen.length/wochen)} pro Woche</b>.</p>`:""}</div>
+   <section class="abschnitt"><div class="liste"><div class="zeile"><label class="lab" for="mp-ziel">Ziel-Datum</label><input type="date" id="mp-ziel" value="${esc(ziel||"")}" style="text-align:right"></div>
+    <button class="zeile blau" data-push="planwahl"><span class="txt">Themen auswählen / ändern (${ids.length})</span>${IC.chev}</button></div></section>
+   ${wieder.length?`<section class="abschnitt"><h2>Zum Wiederholen dran (${wieder.length})</h2><div class="liste">${wieder.map(meinPlanZeile).join("")}</div><p class="fuss">Wiederholen nach 2, 5, 10 und 21 Tagen – so bleibt es im Kopf.</p></section>`:""}
+   ${offen.length?`<section class="abschnitt"><h2>Als Nächstes (${offen.length})</h2><div class="liste">${offen.map(meinPlanZeile).join("")}</div></section>`:""}
+   ${rest.length?`<section class="abschnitt"><h2>Schon gelernt (${rest.length})</h2><div class="liste">${rest.map(meinPlanZeile).join("")}</div></section>`:""}
+   <p class="fuss">Tipp: Tippe auf den Haken oder ＋1, wenn du ein Thema gelernt hast. Die Zahl zeigt, wie oft.</p>`;
+}
+function seitePlanwahl(){
+  const sel=new Set(S.meinPlan.themen||[]);
+  const passt=t=>PL.filter==="alle"||(PL.filter==="plan"?sel.has(t.id):PL.filter==="schwer"?tz(t.id).s===3:hat(t,PL.filter));
+  const gruppen=Object.entries(BEREICHE).map(([k,n])=>{const l=THEMEN.filter(t=>t.b===k&&passt(t));if(!l.length)return "";
+    return `<section class="abschnitt"><h2>${esc(n)} · ${l.filter(t=>sel.has(t.id)).length}/${l.length} gewählt</h2><div class="liste">${l.map(t=>`<button class="zeile" data-wahl="${t.id}" aria-pressed="${sel.has(t.id)}"><span class="check" aria-hidden="true" style="pointer-events:none" aria-pressed="${sel.has(t.id)}">${IC.haken}</span><span class="txt"><b>${esc(t.t)}</b><small>${pruefName(t.p)} · ${"●".repeat(t.w)}${"○".repeat(3-t.w)}${S.wdh[t.id]&&S.wdh[t.id].n?` · ${S.wdh[t.id].n}× gelernt`:""}${tz(t.id).s===3?' · <span style="color:var(--red)">schwierig</span>':""}</small></span></button>`).join("")}</div></section>`;}).join("");
+  return {titel:"Themen wählen",rechts:{label:"Fertig",aktion:zurueck},unter:`${sel.size} Themen in deinem Plan. Tippe ein Thema an, um es zu wählen.`,html:`
+   <div class="segment" role="group" aria-label="Filter">${[["alle","Alle"],["T1","APT 1"],["T2","APT 2"],["schwer","Schwierig"],["plan","Gewählt"]].map(([v,l])=>`<button data-pwf="${v}" aria-pressed="${PL.filter===v}">${l}</button>`).join("")}</div>
+   <div class="vorschlaege"><button class="pille" data-pwq="T1">Alle APT 1</button><button class="pille" data-pwq="T2">Alle APT 2</button><button class="pille" data-pwq="schwer">Alle schwierigen</button><button class="pille" data-pwq="wichtig">Nur sehr wichtige (●●●)</button><button class="pille" data-pwq="keine" style="color:var(--red)">Alle abwählen</button></div>
+   ${gruppen||`<div class="leer">Kein Thema passt zum Filter.</div>`}`};
+}
+function planWahlSchnell(q){
+  let l=S.meinPlan.themen||[];
+  if(q==="keine"){if(!confirm("Alle Themen aus deinem Plan entfernen? Deine Zähler bleiben erhalten."))return;l=[];}
+  else{const neu=THEMEN.filter(t=>q==="schwer"?tz(t.id).s===3:q==="wichtig"?t.w===3:hat(t,q)).map(t=>t.id);l=[...new Set([...l,...neu])];toast(`${neu.length} Themen ausgewählt`);}
+  S.meinPlan.themen=l;speichern();render(true);
+}
+
+/* =====================================================================
+   FAHRSCHULE: 10 schnelle Fragen, dann Punkte + IHK-Note
+   ===================================================================== */
+let FS={quelle:"mix",liste:[],i:0,antw:[],laeuft:false};
+function fahrschuleStart(){
+  let pool=fragenAktiv();
+  if(FS.quelle==="T1")pool=pool.filter(f=>{const t=themaById(f.th);return t&&hat(t,"T1");});
+  if(FS.quelle==="schwer"){const s=pool.filter(f=>f.th&&(tz(f.th).s===3||lz(f.th).f>lz(f.th).r));if(s.length>=4)pool=s;else toast("Noch wenig Schwächen bekannt – ich mische alles.");}
+  if(FS.quelle==="plan"){const s=pool.filter(f=>imPlan(f.th));if(s.length>=4)pool=s;else toast("Zu wenig Fragen zu deinem Plan – ich mische alles.");}
+  pool=[...pool].sort(()=>Math.random()-.5).slice(0,10).map(f=>{const o=f.o.map((x,j)=>({x,j})).sort(()=>Math.random()-.5);return {...f,o:o.map(z=>z.x),r:o.findIndex(z=>z.j===f.r)};});
+  FS={...FS,liste:pool,i:0,antw:[],laeuft:true};render();
+}
+function fahrschuleHTML(){
+  if(!FS.laeuft){const v=(S.fahr||[]).slice(-5).reverse();
+    return {html:`<p class="text leise">Schnelle Fragen wie in der Zwischenprüfung: <b>10 Fragen</b>, je 4 Antworten. Am Ende siehst du deine Punkte und die IHK-Note.</p>
+     <section class="abschnitt"><h2>Welche Fragen?</h2><div class="segment innen" role="group" aria-label="Fragen">${[["mix","Gemischt"],["T1","APT 1"],["schwer","Schwächen"],["plan","Mein Plan"]].map(([v2,l])=>`<button data-fq="${v2}" aria-pressed="${FS.quelle===v2}">${l}</button>`).join("")}</div></section>
+     <div class="knoepfe"><button class="knopf" data-fgo="start">Los geht's</button></div>
+     ${v.length?`<section class="abschnitt"><h2>Letzte Runden</h2><div class="liste">${v.map(r=>{const p=Math.round(r.richtig/r.n*100);return `<div class="zeile"><span class="txt"><b>${r.richtig} von ${r.n} richtig</b><small>${fmt(datum(r.datum))} · ${noteText(p)}</small></span><span class="wert" style="color:${noteFarbe(p)}">${p} %</span></div>`;}).join("")}</div></section>`:""}
+     <p class="fuss">${fragenAktiv().length} Fragen im Pool. Der Owner kann eigene Fragen ergänzen.</p>`};}
+  const n=FS.liste.length;
+  if(FS.i>=n){const r=FS.antw.filter((a,i)=>a===FS.liste[i].r).length,p=Math.round(r/n*100);
+    return {html:`<div class="karte" style="text-align:center"><span class="leise">Ergebnis</span><div class="zahl" style="font-size:48px;color:${noteFarbe(p)}">${r} / ${n}</div><b>${noteText(p)}</b><p class="leise klein" style="margin:6px 0 0">${p} % · IHK-Schlüssel: ab 92 % = 1, ab 81 % = 2, ab 67 % = 3, ab 50 % = 4, ab 30 % = 5</p></div>
+     ${FS.liste.some((f,i)=>FS.antw[i]!==f.r)?`<section class="abschnitt"><h2>Das solltest du wiederholen</h2><div class="liste">${FS.liste.map((f,i)=>FS.antw[i]===f.r?"":`<${f.th?`button class="zeile" data-thema="${f.th}"`:'div class="zeile"'}><span class="txt"><b>${esc(f.f)}</b><small>Richtig: ${esc(f.o[f.r])}<br>${esc(f.e||"")}</small></span>${f.th?IC.chev:""}</${f.th?"button":"div"}>`).join("")}</div></section>`:`<div class="hinweis gruen">Alles richtig – super! 🎉</div>`}
+     <div class="knoepfe"><button class="knopf grau" data-fgo="ende">Fertig</button><button class="knopf" data-fgo="start">Nochmal</button></div>`};}
+  const f=FS.liste[FS.i],a=FS.antw[FS.i],beantwortet=a!==undefined;
+  return {html:`<div class="kk" aria-live="polite"><span class="leise klein">Frage ${FS.i+1} von ${n}${f.th&&themaById(f.th)?" · "+esc(themaById(f.th).t):""}</span><div class="q" style="margin-top:10px">${esc(f.f)}</div></div>
+   <div class="liste">${f.o.map((o,j)=>{const farbe=beantwortet?(j===f.r?"var(--green)":j===a?"var(--red)":""):"";return `<button class="zeile" data-fa="${j}" ${beantwortet?"disabled":""} style="${farbe?`color:${farbe};font-weight:600`:""}"><span class="txt"><b style="font-weight:inherit">${"ABCD"[j]}) ${esc(o)}</b></span>${beantwortet&&j===f.r?"✓":beantwortet&&j===a?"✗":""}</button>`;}).join("")}</div>
+   ${beantwortet?`<div class="hinweis ${a===f.r?"gruen":"orange"}" style="margin-top:14px"><b>${a===f.r?"Richtig!":"Leider falsch."}</b> ${esc(f.e||"")}</div><div class="knoepfe"><button class="knopf" data-fgo="weiter">${FS.i+1<n?"Nächste Frage":"Ergebnis zeigen"}</button></div>`
+     :`<div class="knoepfe"><button class="knopf rot" data-fgo="ende">Abbrechen</button></div>`}`};
+}
+function fahrschuleAntwort(j){
+  const f=FS.liste[FS.i];if(!f||FS.antw[FS.i]!==undefined)return;FS.antw[FS.i]=j;
+  if(f.th&&themaById(f.th)){const l=lz(f.th);if(j===f.r)l.r++;else{l.f++;l.fehler.push(("Fahrschule: "+f.f).slice(0,140));l.fehler=l.fehler.slice(-5);}}
+  if(FS.i+1>=FS.liste.length){const r=FS.antw.filter((a,i)=>a===FS.liste[i].r).length;S.fahr=[...(S.fahr||[]),{datum:iso(heute()),richtig:r,n:FS.liste.length}].slice(-50);}
+  speichern();render(true);
+}
+
+/* =====================================================================
+   ALTE TESTS: einmalig für die Person übernehmen, die sie hochgeladen hat
+   ===================================================================== */
+function alteTestsUebernehmen(){
+  S.importiert=S.importiert||{};
+  if(S.importiert.alteTestsApt1||slug(PROFIL.benutzername)!==ALTE_TESTS_VON)return;
+  ALTE_TESTS_ERGEBNIS.fehler.forEach(x=>{if(!themaById(x.th))return;const l=lz(x.th);l.f++;l.fehler.push(x.text.slice(0,140));l.fehler=l.fehler.slice(-5);if(tz(x.th).s!==2)tz(x.th).s=3;});
+  ALTE_TESTS_ERGEBNIS.richtig.forEach(id=>{if(themaById(id))lz(id).r++;});
+  S.tests=[...(S.tests||[]),...ALTE_TESTS.map(t=>({datum:iso(heute()),titel:t.titel,themen:t.themen,fehler:ALTE_TESTS_ERGEBNIS.fehler.filter(f=>t.themen.includes(f.th)).map(f=>f.text),muster:t.stil}))].slice(-30);
+  S.importiert.alteTestsApt1=iso(heute());speichern();
+}
+
+/* =====================================================================
+   KI-COACH: Lernpfad, Modi, Bilder
+   ===================================================================== */
+function pfadStatus(){
+  return KI_PFAD.map((p,i)=>{const ids=p.themen.filter(id=>themaById(id));const kann=ids.filter(id=>tz(id).s===2).length;return {...p,nr:i+1,ids,kann,fertig:ids.length&&kann===ids.length};});
+}
+function aktuellerPunkt(){
+  const st=pfadStatus(),gemerkt=S.ki&&S.ki.punkt;
+  if(gemerkt&&st[gemerkt-1])return st[gemerkt-1];
+  return st.find(p=>!p.fertig)||st[st.length-1];
+}
+function kiBegruessung(){
+  const p=aktuellerPunkt(),n=(PROFIL.benutzername||"").split(" ")[0];
+  const offen=p.ids.find(id=>tz(id).s!==2),t=offen&&themaById(offen);
+  return `Hey ${n}! 👋\n\n**Wo wir stehen: Punkt ${p.nr} – ${p.titel}** (${p.kann} von ${p.ids.length} Themen sitzen)${S.ki&&S.ki.notiz?`\nZuletzt: ${S.ki.notiz}`:t?`\nAls Nächstes: ${t.t}`:""}\n\nBock auf **weiter**, **Fahrschule**, **Probeprüfung** oder **Code**?`;
+}
+const KI_MODI=[["weiter","▶︎ Weiter"],["lernen","📘 Lernen …"],["Fahrschule","🚗 Fahrschule"],["probe","📝 Probe …"],["code","💻 Code …"],["Schwächen","🎯 Schwächen"],["foto","📷 Alter Test"],["Pause","☕ Pause"]];
+function kiModus(m){
+  if(m==="lernen"){sheet({titel:"Was willst du lernen?",html:`<section class="abschnitt"><div class="liste">${aktuellerPunkt().ids.map(id=>`<button class="zeile" data-kimsg="Lernen ${esc(themaById(id).t)}"><span class="txt"><b>${esc(themaById(id).t)}</b><small>${STATUS[tz(id).s]}</small></span>${IC.chev}</button>`).join("")}</div><p class="fuss">Themen aus deinem aktuellen Punkt.</p></section>
+     <section class="abschnitt"><h2>Anderes Thema</h2><div class="liste"><div class="zeile"><select id="ki-th" style="text-align:left;direction:ltr;color:var(--blue)"><option value="">Thema wählen …</option>${THEMEN.map(t=>`<option value="${esc(t.t)}">${esc(t.t)}</option>`).join("")}</select></div></div></section>`,
+     nach:()=>{$("#ki-th").onchange=e=>{if(e.target.value){schliesseSheet();chatSenden("Lernen "+e.target.value);}};}});return;}
+  if(m==="probe"){sheet({titel:"Probeprüfung im Chat",html:`<section class="abschnitt"><div class="liste">${[["Probe AP1","AP1 – Einrichten eines IT-gestützten Arbeitsplatzes","90 min · 4 Aufgaben"],["Probe GA1","GA1 – Planen eines Softwareproduktes","90 min"],["Probe GA2","GA2 – Entwicklung und Umsetzung von Algorithmen","90 min"],["Probe WiSo","Wirtschafts- und Sozialkunde","60 min"]].map(([c,t,s])=>`<button class="zeile" data-kimsg="${c}"><span class="txt"><b>${t}</b><small>${s} · Aufgaben einzeln, Note nach IHK-Schlüssel</small></span>${IC.chev}</button>`).join("")}</div></section>`});return;}
+  if(m==="code"){sheet({titel:"Code-Training",html:`<section class="abschnitt"><div class="liste">${[["Code Java","Java"],["Code Pseudocode","Pseudocode"],["Code SQL","SQL"]].map(([c,t])=>`<button class="zeile" data-kimsg="${c}"><span class="txt"><b>${t}</b><small>Aufgabe lösen, dann Code-Review</small></span>${IC.chev}</button>`).join("")}</div></section>`});return;}
+  if(m==="foto"){const i=$("#chat-datei");if(i)i.click();return;}
+  chatSenden(m);
+}
+async function bildVorbereiten(datei){
+  if(datei.type==="application/pdf"){
+    if(datei.size>4.5*1024*1024)throw new Error("Die PDF ist zu groß (max. 4,5 MB). Mach lieber Fotos von den Seiten.");
+    const data=await new Promise((r,f)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.onerror=f;fr.readAsDataURL(datei);});
+    return {art:"pdf",name:datei.name,media:"application/pdf",data,url:""};
+  }
+  if(!/^image\//.test(datei.type))throw new Error("Bitte ein Foto (JPG, PNG) oder eine PDF wählen.");
+  const url=URL.createObjectURL(datei);
+  const img=await new Promise((r,f)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>f(new Error("Das Bild konnte nicht geöffnet werden."));i.src=url;});
+  const max=1600,s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  const du=c.toDataURL("image/jpeg",.85);URL.revokeObjectURL(url);
+  return {art:"bild",name:datei.name,media:"image/jpeg",data:du.split(",")[1],url:du};
+}
+function anhangHTML(){
+  return (CHAT.anhang||[]).map((a,i)=>`<span class="anhang">${a.art==="bild"?`<img src="${a.url}" alt="">`:`<b style="font-size:11px">PDF</b>`}<button data-anhang-weg="${i}" aria-label="Anhang entfernen">✕</button></span>`).join("");
+}
+
 /* =====================================================================
    ROUTEN & EREIGNISSE
    ===================================================================== */
-const SEITEN={heute:seiteHeute,lernen:seiteLernen,thema:seiteThema,ueben:seiteUeben,ki:seiteKI,mehr:seiteMehr,team:seiteTeam,plan:seitePlan,kalender:seiteKalender,unterlagen:seiteUnterlagen,profil:seiteProfil,mitglieder:seiteMitglieder,sicherung:seiteSicherung};
-const TITEL={heute:()=>"Heute",lernen:()=>"Lernen",thema:id=>(themaById(id)||{}).t||"Thema",ueben:()=>"Üben",ki:()=>"KI",mehr:()=>"Mehr",team:()=>"Team",plan:()=>"Lernplan",kalender:()=>"Kalender",unterlagen:()=>"Unterlagen",profil:()=>"Profil",mitglieder:()=>"Mitglieder",sicherung:()=>"Sicherung"};
+const SEITEN={heute:seiteHeute,lernen:seiteLernen,thema:seiteThema,ueben:seiteUeben,ki:seiteKI,mehr:seiteMehr,team:seiteTeam,plan:seitePlan,kalender:seiteKalender,unterlagen:seiteUnterlagen,profil:seiteProfil,mitglieder:seiteMitglieder,sicherung:seiteSicherung,owner:seiteOwner,planwahl:seitePlanwahl};
+const TITEL={heute:()=>"Heute",lernen:()=>"Lernen",thema:id=>(themaById(id)||{}).t||"Thema",ueben:()=>"Üben",ki:()=>"KI",mehr:()=>"Mehr",team:()=>"Team",plan:()=>"Lernplan",kalender:()=>"Kalender",unterlagen:()=>"Unterlagen",profil:()=>"Profil",mitglieder:()=>"Mitglieder",sicherung:()=>"Sicherung",owner:()=>"Owner",planwahl:()=>"Themen wählen"};
 function oeffneThema(id){schliesseSheet(true);if(aktuelleSeite().v==="thema"&&aktuelleSeite().p===id)return;push("thema",id);}
 document.addEventListener("click",e=>{
   const t=e.target;let x;
+  if((x=t.closest("[data-gelernt]"))){gelernt(x.dataset.gelernt);render(true);return;}
+  if((x=t.closest("[data-wahl]"))){const id=x.dataset.wahl,l=S.meinPlan.themen||[];S.meinPlan.themen=l.includes(id)?l.filter(i=>i!==id):[...l,id];speichern();render(true);return;}
+  if((x=t.closest("[data-pwf]"))){PL.filter=x.dataset.pwf;render(true);return;}
+  if((x=t.closest("[data-pwq]"))){planWahlSchnell(x.dataset.pwq);return;}
+  if((x=t.closest("[data-pl]"))){PL.tab=x.dataset.pl;render(true);return;}
+  if((x=t.closest("[data-planmein]"))){PL.tab="mein";push("plan");return;}
+  if((x=t.closest("[data-fq]"))){FS.quelle=x.dataset.fq;render(true);return;}
+  if((x=t.closest("[data-fa]"))){fahrschuleAntwort(Number(x.dataset.fa));return;}
+  if((x=t.closest("[data-fgo]"))){const g=x.dataset.fgo;if(g==="start")fahrschuleStart();else if(g==="weiter"){FS.i++;render(true);}else{FS.laeuft=false;render();}return;}
+  if((x=t.closest("[data-kimode]"))){kiModus(x.dataset.kimode);return;}
+  if((x=t.closest("[data-kimsg]"))){schliesseSheet();chatSenden(x.dataset.kimsg);return;}
+  if((x=t.closest("[data-anhang-weg]"))){CHAT.anhang.splice(Number(x.dataset.anhangWeg),1);const a=$("#anh");if(a)a.innerHTML=anhangHTML();return;}
+  if((x=t.closest("[data-own-neu]"))){ownerThemaSheet(x.dataset.ownNeu);return;}
+  if((x=t.closest("[data-own-text]"))){themaTextSheet(x.dataset.ownText);return;}
+  if((x=t.closest("[data-own-zeig]"))){const e2=INHALT.entwurf.daten;e2.ausgeblendet=e2.ausgeblendet.filter(i=>i!==x.dataset.ownZeig);entwurfGeaendert();render(true);return;}
+  if((x=t.closest("[data-own-frage]"))){ownerFrageSheet(Number(x.dataset.ownFrage));return;}
+  if((x=t.closest("[data-themenliste]"))){themenListeLaden(x.dataset.themenliste);return;}
   if((x=t.closest("[data-thema]"))){oeffneThema(x.dataset.thema);return;}
   if((x=t.closest("[data-push]"))){push(x.dataset.push);return;}
   if((x=t.closest("[data-tabgo]"))){TAB=x.dataset.tabgo;STAPEL=[{v:TAB}];render();return;}
@@ -1982,7 +2535,8 @@ document.addEventListener("click",e=>{
   if((x=t.closest("[data-freigeben]"))){const p=profilVon(x.dataset.freigeben);adminAktion(x.dataset.freigeben,{status:"freigegeben"},`${p?p.benutzername:"Mitglied"} ist freigegeben ✓`);return;}
   if((x=t.closest("[data-ablehnen]"))){if(confirm("Diese Person ablehnen (sperren)?"))adminAktion(x.dataset.ablehnen,{status:"gesperrt"},"Abgelehnt");return;}
 });
-document.addEventListener("change",e=>{const a=e.target.closest("[data-antw]");if(a&&a.type==="radio")P.antworten[a.dataset.antw]=a.value;});
+document.addEventListener("change",e=>{const a=e.target.closest("[data-antw]");if(a&&a.type==="radio")P.antworten[a.dataset.antw]=a.value;
+  const pt=e.target.closest("[data-planthema]");if(pt){const id=pt.dataset.planthema,l=S.meinPlan.themen||[];S.meinPlan.themen=pt.checked?[...new Set([...l,id])]:l.filter(i=>i!==id);speichern();toast(pt.checked?"In deinen Plan aufgenommen 📌":"Aus deinem Plan entfernt");}});
 document.addEventListener("input",e=>{
   const n=e.target.closest("[data-notiz]");if(n){tz(n.dataset.notiz).n=n.value;speichern();return;}
   const a=e.target.closest("textarea[data-antw]");if(a)P.antworten[a.dataset.antw]=a.value;

@@ -3,10 +3,14 @@
 Eine Web-App im iOS-Stil zum Lernen für **APT 1** und **APT 2** (Fachinformatiker/innen).
 
 - Konto mit **Name + Passwort** (kein Claude-Konto nötig)
-- **Azra Taskesen** ist Admin und gibt neue Mitglieder frei
+- Der **Owner** (zuerst Azra Taskesen) gibt neue Mitglieder frei und veröffentlicht Inhalte im **Owner-Bereich**
+- Rollen: **Azubi**, **AbBa** (Ausbildungsbeauftragte/r), **Owner**
 - Fortschritt in Prozent (geschafft / lerne / schwierig / offen), **Team-Rennen** (Teilen ist Pflicht)
 - Login-Verlauf, Lernplan, Kalender mit geteilten Klausuren, Unterlagen-Gruppenprojekt
-- Karteikarten, IHK-Archiv, **KI-Probeprüfungen mit 90-Minuten-Uhr**, KI-Assistent, Fehler-Gedächtnis
+- Karteikarten, **Fahrschule** (10 schnelle Fragen + IHK-Note), IHK-Archiv, **KI-Probeprüfungen mit 90-Minuten-Uhr**
+- **KI-Coach** mit Modi (weiter, Lernen, Fahrschule, Probe AP1/GA1/GA2/WiSo, Code, Schwächen) und Fotos von alten Tests
+- **Mein Lernplan**: Themen selbst auswählen, abhaken, Wiederholungen zählen
+- Themenliste als CSV, Markdown oder JSON herunterladen
 
 **So ist es aufgebaut:**
 
@@ -63,10 +67,10 @@ Eine Web-App im iOS-Stil zum Lernen für **APT 1** und **APT 2** (Fachinformatik
 3. Nach 1–2 Minuten steht oben die Adresse, z. B. `https://DEINNAME.github.io/pruefungsbogen/`.
 4. In Supabase: **Authentication → URL Configuration → Site URL** = diese Adresse.
 
-## Schritt 7 – Dein Admin-Konto
+## Schritt 7 – Dein Owner-Konto
 
 1. Öffne die Adresse → **Konto erstellen**.
-2. Name genau: **Azra Taskesen** → du wirst automatisch **Admin** und bist freigegeben.
+2. Name genau: **Azra Taskesen** → du wirst automatisch **Owner** und bist freigegeben. Später kannst du unter **Mehr → Mitglieder** eine andere Person zum Owner machen.
 3. Tipp: Auf dem iPhone in Safari **Teilen → Zum Home-Bildschirm** – dann sieht es aus wie eine echte App.
 
 ## Schritt 8 – Kolleg/innen einladen
@@ -74,12 +78,19 @@ Eine Web-App im iOS-Stil zum Lernen für **APT 1** und **APT 2** (Fachinformatik
 1. Schicke ihnen die Adresse.
 2. Sie erstellen ein Konto (Name + Passwort) und sehen „Fast geschafft!“.
 3. Du gehst auf **Mehr → Mitglieder** und tippst **Freigeben** (oder **Ablehnen**).
-4. Rollen: **Azubi**, **Ausbilder/in** (sieht „Wer braucht Unterstützung?“), **Admin**.
+4. Rollen: **Azubi**, **AbBa** = Ausbildungsbeauftragte/r (sieht „Wer braucht Unterstützung?“), **Owner**.
+
+## Schritt 8b – Owner-Bereich einrichten (einmal)
+
+1. Supabase → **SQL Editor** → **New query**.
+2. Inhalt von `supabase/update-2.sql` einfügen → **Run**.
+3. In der App: **Mehr → Owner-Bereich**. Dort änderst du Ankündigung, Funktionen (an/aus), neue Themen, Texte, Fahrschul-Fragen und KI-Regeln.
+4. Alles wird erst als **Entwurf** gesichert. Mit **Vorschau** siehst nur du die Änderungen. Mit **Veröffentlichen** bekommen es alle (spätestens nach 90 Sekunden).
 
 ## Schritt 9 – KI einschalten (optional, kostet Geld)
 
 Ohne diesen Schritt funktioniert alles außer KI-Probeprüfungen, KI-Assistent,
-Passwort-zurücksetzen und Konto-löschen durch die Admin.
+Passwort-zurücksetzen und Konto-löschen durch den Owner.
 
 1. Auf <https://console.anthropic.com> ein Konto erstellen, Guthaben aufladen, **API Key** erzeugen.
    Lege dort am besten ein **monatliches Limit** fest.
@@ -112,7 +123,7 @@ Hochgeladene Dateien (PDFs) sind nicht im Datenbank-Backup – bewahre die Origi
 
 ## Häufige Fragen
 
-**Passwort vergessen?** Die Admin: **Mehr → Mitglieder → Person → Passwort zurücksetzen** (braucht Schritt 9).
+**Passwort vergessen?** Der Owner: **Mehr → Mitglieder → Person → Passwort zurücksetzen** (braucht Schritt 9).
 
 **Supabase-Projekt „pausiert“?** Kostenlose Projekte schlafen nach 7 Tagen ohne Nutzung ein. In Supabase auf **Restore** klicken.
 
@@ -123,16 +134,17 @@ Hochgeladene Dateien (PDFs) sind nicht im Datenbank-Backup – bewahre die Origi
 ## Datenschutz
 
 - Server in der EU (Frankfurt).
-- Passwörter werden von Supabase sicher gehasht gespeichert – auch die Admin kann sie nicht lesen.
+- Passwörter werden von Supabase sicher gehasht gespeichert – auch der Owner kann sie nicht lesen.
 - Geteilt werden nur Fortschritts-Prozente, Anzahl Prüfungen, letzter Lerntag. Notizen und Fehler bleiben privat.
-- Jedes Mitglied stimmt beim Registrieren zu. Konten kann die Admin komplett löschen.
+- Jedes Mitglied stimmt beim Registrieren zu. Konten kann der Owner komplett löschen.
 
 ## Dateien
 
 ```
 index.html                     die App (HTML, CSS, JavaScript)
 config.js                      deine Supabase-Daten
-supabase/schema.sql            Datenbank + Sicherheitsregeln
+supabase/schema.sql            Datenbank + Sicherheitsregeln (komplett)
+supabase/update-2.sql          Nachtrag: Owner-Bereich (für bestehende Projekte)
 supabase/functions/app/index.ts  Server-Funktion (KI, Passwort-Reset)
 .github/workflows/backup.yml   wöchentliches verschlüsseltes Backup
 .nojekyll / .gitignore         Hilfsdateien für GitHub

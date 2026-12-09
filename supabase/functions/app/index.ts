@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
   }
 
   // Ab hier nur Admin
-  if (profil.rolle !== "admin") return antwort({ fehler: "Nur die Admin darf das." }, 403);
+  if (profil.rolle !== "admin") return antwort({ fehler: "Nur der Owner darf das." }, 403);
 
   if (body.aktion === "passwort_reset") {
     const id = String(body.user_id ?? "");
